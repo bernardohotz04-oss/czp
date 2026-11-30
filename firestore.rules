@@ -2,8 +2,14 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
     function signed() { return request.auth != null; }
+    function isMember(g, uid) {
+      return exists(/databases/$(database)/documents/grupos/$(g)/membros/$(uid));
+    }
     function member(g) {
-      return signed() && exists(/databases/$(database)/documents/grupos/$(g)/membros/$(request.auth.uid));
+      return signed() && isMember(g, request.auth.uid);
+    }
+    function groupExistsAfter(g) {
+      return existsAfter(/databases/$(database)/documents/grupos/$(g));
     }
 
     // dados de cada pessoa: só ela lê e escreve
@@ -23,7 +29,7 @@ service cloud.firestore {
       match /membros/{uid} {
         allow read: if member(g);
         allow create, update: if signed() && request.auth.uid == uid
-          && existsAfter(/databases/$(database)/documents/grupos/$(g))
+          && groupExistsAfter(g)
           && request.resource.data.nome is string
           && request.resource.data.nome.size() > 0
           && request.resource.data.nome.size() <= 20;
@@ -64,9 +70,7 @@ service cloud.firestore {
         allow read: if member(g);
         // cada um registra o próprio copo, ou a parte de outro morador numa bebida dividida
         allow create, update: if member(g)
-          && (request.resource.data.uid == request.auth.uid
-              || (request.resource.data.por == request.auth.uid
-                  && exists(/databases/$(database)/documents/grupos/$(g)/membros/$(request.resource.data.uid))))
+          && (request.resource.data.uid == request.auth.uid || (request.resource.data.get('por', '') == request.auth.uid && isMember(g, request.resource.data.uid)))
           && request.resource.data.vol is number && request.resource.data.vol <= 5000
           && request.resource.data.g is number && request.resource.data.g <= 1000
           && request.resource.data.dia is string;
