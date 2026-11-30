@@ -1,0 +1,45 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signed() { return request.auth != null; }
+    function member(g) {
+      return signed() && exists(/databases/$(database)/documents/grupos/$(g)/membros/$(request.auth.uid));
+    }
+
+    // dados de cada pessoa: só ela lê e escreve
+    match /users/{uid} {
+      allow read, write: if signed() && request.auth.uid == uid;
+      match /registros/{id} {
+        allow read, write: if signed() && request.auth.uid == uid;
+      }
+    }
+
+    match /grupos/{g} {
+      allow read: if member(g);
+      allow create: if signed() && g.size() == 6
+        && request.resource.data.criadoPor == request.auth.uid;
+
+      // entrar no grupo = criar o próprio membro (só quem sabe o código)
+      match /membros/{uid} {
+        allow read: if member(g);
+        allow create, update: if signed() && request.auth.uid == uid
+          && existsAfter(/databases/$(database)/documents/grupos/$(g))
+          && request.resource.data.nome is string
+          && request.resource.data.nome.size() > 0
+          && request.resource.data.nome.size() <= 20;
+        allow delete: if signed() && request.auth.uid == uid;
+      }
+
+      // copos do rolê: todo membro lê, cada um mexe só nos seus
+      match /registros/{id} {
+        allow read: if member(g);
+        allow create, update: if member(g)
+          && request.resource.data.uid == request.auth.uid
+          && request.resource.data.vol is number && request.resource.data.vol <= 5000
+          && request.resource.data.g is number && request.resource.data.g <= 1000
+          && request.resource.data.dia is string;
+        allow delete: if member(g) && resource.data.uid == request.auth.uid;
+      }
+    }
+  }
+}
