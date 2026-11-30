@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CZP</title>
-<meta name="theme-color" content="#FFF8E7">
+<meta name="theme-color" content="#FFF3D4">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -25,15 +25,15 @@
 }
 [data-theme=dark]{
   --surface-0:#1A1714;--surface-1:#25211D;--surface-2:#312C26;--line:#453E36;
-  --ink:#F7F1E6;--ink-muted:#B9AE9F;--brand:#FFC72C;--brand-ink:#FFD45C;--brand-soft:#3D3318;
-  --cat-cerveja:#FFC72C;--cat-vinho:#F08AA0;--cat-destilado:#E2B86A;--cat-drink:#9BE37F;--cat-agua:#6EC6F5;
+  --ink:#F7F1E6;--ink-muted:#B9AE9F;--brand:#FFC20E;--brand-ink:#FFD03D;--brand-soft:#3D3318;
+  --cat-cerveja:#FFBE0B;--cat-vinho:#F08AA0;--cat-destilado:#E2B86A;--cat-drink:#9BE37F;--cat-agua:#6EC6F5;
   --success:#7BDB9C;--warning:#FFA25C;--danger:#FF7A6B;--red:#D9392B;color-scheme:dark;
 }
 [data-theme=light]{
-  --surface-0:#FFF8E7;--surface-1:#FFFFFF;--surface-2:#FCEFCC;--line:#EBDDB8;
-  --ink:#1F1A14;--ink-muted:#6B5F50;--brand:#FFC72C;--brand-ink:#875800;--brand-soft:#FFEDB0;
-  --cat-cerveja:#F6B91E;--cat-vinho:#9B2C48;--cat-destilado:#D7A24E;--cat-drink:#3E7A1F;--cat-agua:#1B6FA3;
-  --success:#2E7D46;--warning:#B4500A;--danger:#B8312A;--red:#C2301F;color-scheme:light;
+  --surface-0:#FFF3D4;--surface-1:#FFFDF6;--surface-2:#FFE6A8;--line:#F0D592;
+  --ink:#1F1608;--ink-muted:#6A5636;--brand:#FFC20E;--brand-ink:#8A5200;--brand-soft:#FFE07A;
+  --cat-cerveja:#FFB700;--cat-vinho:#B4173F;--cat-destilado:#E8961C;--cat-drink:#2E9A14;--cat-agua:#0A7BD0;
+  --success:#1E8A44;--warning:#C24E00;--danger:#CC2A1A;--red:#DE3418;color-scheme:light;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--surface-0);color:var(--ink);font:400 16px/24px var(--sans)}
@@ -214,8 +214,8 @@ details.box .in{padding:0 var(--space-4) var(--space-4)}
 .est.low b{color:var(--warning)}
 
 /* ===== detalhes simples ===== */
-[data-theme=light]{--grid:rgba(31,26,20,.045);--mostarda:#E9A825;--tijolo:#C8402E;--verde:#2F7A4A}
-[data-theme=dark]{--grid:rgba(255,255,255,.035);--mostarda:#F2B630;--tijolo:#E2604C;--verde:#5DB07A}
+[data-theme=light]{--grid:rgba(60,40,0,.05);--mostarda:#F5A800;--tijolo:#DE3418;--verde:#16894A}
+[data-theme=dark]{--grid:rgba(255,255,255,.035);--mostarda:#FFB300;--tijolo:#F2503A;--verde:#3DBF6E}
 body{background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px}
 header.top{position:relative}
 .ficha{position:absolute;right:2px;top:12px;width:58px;height:58px;transform:rotate(-14deg)}
@@ -532,7 +532,7 @@ let view = "hoje";
 
 function applyTheme(){
   document.documentElement.dataset.theme = S.settings.theme;
-  document.querySelector('meta[name=theme-color]').content = S.settings.theme==="dark" ? "#1A1714" : "#FFF8E7";
+  document.querySelector('meta[name=theme-color]').content = S.settings.theme==="dark" ? "#1A1714" : "#FFF3D4";
 }
 function curAbv(){
   const c = S.settings.cat;
