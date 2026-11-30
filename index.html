@@ -199,6 +199,21 @@ details.box .in{padding:0 var(--space-4) var(--space-4)}
 .sheet{max-height:85dvh;overflow:auto}
 .split-info{font:600 14px var(--sans);color:var(--ink-muted);margin:var(--space-2) 0 var(--space-4)}
 .pos{color:var(--brand-ink);margin-right:2px}
+
+.again{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;margin:0 0 var(--space-4);border-radius:var(--radius-pill);background:var(--brand);color:var(--on-brand);font:600 16px/20px var(--sans)}
+.again b{font:400 22px var(--display)}
+.tag{flex:none;font:600 12px/16px var(--sans);padding:6px 10px;border-radius:var(--radius-pill);background:var(--surface-2);color:var(--ink-muted);min-height:32px}
+.tag.set{color:var(--ink)}
+.retro{background:var(--brand-soft);border-radius:var(--radius-md);padding:var(--space-4);margin-top:var(--space-3)}
+.retro h3{font:400 20px/26px var(--display);text-transform:uppercase;letter-spacing:.03em;margin:0 0 var(--space-2)}
+.retro .l{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-top:1px solid var(--line);font-size:15px}
+.retro .l:first-of-type{border-top:0}.retro .l span{color:var(--ink-muted)}
+.evt{font:400 28px/32px var(--display);text-transform:uppercase;letter-spacing:.02em;margin-bottom:2px}
+.est{display:flex;align-items:center;gap:8px;min-height:52px;border-top:1px solid var(--line)}
+.est:first-child{border-top:0}.est .what{flex:1}
+.est button{width:40px;height:40px;border-radius:50%;background:var(--surface-2);font:600 20px var(--sans)}
+.est b{font:400 24px var(--display);min-width:36px;text-align:center}
+.est.low b{color:var(--warning)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -216,6 +231,7 @@ details.box .in{padding:0 var(--space-4) var(--space-4)}
       <div class="sub" id="cSub">Nada registrado hoje</div>
       <div class="meta" id="metaBox" hidden><div class="bar"><i id="metaBar"></i></div><div class="lbl" id="metaLbl"></div></div>
     </div>
+    <button class="again" id="againBtn" hidden></button>
     <div class="chips" id="chips" role="tablist" aria-label="Bebida"></div>
     <div class="marca" id="marcaBox" hidden>Marca <select id="marcaSel" aria-label="Marca da cerveja"></select></div>
     <div class="opts">
@@ -242,6 +258,7 @@ details.box .in{padding:0 var(--space-4) var(--space-4)}
       <div class="stat"><b id="sAvg">0</b><span>média por dia que bebeu</span></div>
     </div>
     <div class="card" style="margin-top:var(--space-3)"><div class="week" id="weekChart"></div></div>
+    <div id="retro"></div>
     <h2>Noites</h2>
     <div id="histList"></div>
   </section>
@@ -254,6 +271,7 @@ details.box .in{padding:0 var(--space-4) var(--space-4)}
     <div class="field"><label for="agua">Lembrete de água a cada</label><select id="agua"><option value="0">Nunca</option><option value="2">2 bebidas</option><option value="3">3 bebidas</option><option value="4">4 bebidas</option></select></div>
     <details class="box"><summary>Marcas de cerveja</summary><div class="in"><div class="hint" style="margin-bottom:8px">Teor alcoólico aproximado (%). Ajuste se a sua for diferente.</div><div id="marcaList"></div>
       <div class="inline"><input id="novaMarca" placeholder="Outra marca" maxlength="24"><button class="btn" id="addMarca" style="margin:0;min-height:48px">Adicionar</button></div></div></details>
+    <details class="box"><summary>Preços (conta da noite)</summary><div class="in"><div class="hint" style="margin-bottom:8px">Para definir um preço, toque em “R$” num registro de hoje. Valem para o recipiente inteiro.</div><div id="precoList"></div></div></details>
     <details class="box"><summary>Teor e volumes</summary><div class="in">
       <div class="field"><label>Teor alcoólico padrão (%)</label><div id="abvList"></div></div>
       <div class="field"><label>Volumes dos recipientes (ml)</label><div id="volList"></div></div>
@@ -340,7 +358,7 @@ function save(){
   document.getElementById("storeWarn").style.display = storeOk ? "none" : "block";
 }
 const defaults = () => ({
-  entries: [], deleted: [],
+  entries: [], deleted: [], nights: {},
   settings: { theme:"light", cat:"cerveja", marca:"", gpd:10, metaL:null, agua:3, compartilhar:true,
     abv: Object.fromEntries(CATS.map(c=>[c.id,c.abv])),
     ml: Object.fromEntries(RECIPS.map(r=>[r.id,r.ml])),
@@ -354,6 +372,8 @@ function normalize(){
   S.settings.abv = Object.assign(d.settings.abv, S.settings.abv||{});
   S.settings.ml = Object.assign(d.settings.ml, S.settings.ml||{});
   if(!Array.isArray(S.settings.marcas) || !S.settings.marcas.length) S.settings.marcas = d.settings.marcas;
+  S.settings.precos = S.settings.precos || {};
+  S.nights = (S.nights && typeof S.nights==="object") ? S.nights : {};
   if(!S.settings.v3){ S.settings.theme = "light"; S.settings.v3 = true; }
   if(S.settings.cat && !CATS.find(c=>c.id===S.settings.cat)) S.settings.cat = "cerveja";
 }
@@ -384,6 +404,12 @@ function since(t){ const m = Math.max(0,Math.round((Date.now()-t)/6e4)); return 
 function buzz(ms){ try{ navigator.vibrate && navigator.vibrate(ms); }catch(e){} }
 function esc(s){ return String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
 const uidGen = () => Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const fmtR = v => (v||0).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const precoKey = (cat,mid,rid) => `${cat}|${mid||""}|${rid}`;
+function precoDe(cat,mid,rid){ const P=S.settings.precos; const a=P[precoKey(cat,mid,rid)]; if(a!=null) return a; const b=P[precoKey(cat,"",rid)]; return b!=null?b:null; }
+const shareOf = (unit,fr,div) => unit==null ? null : Math.round(unit*fr/(div||1)*100)/100;
+function usage(){ const from=Date.now()-60*864e5, r={}, m={}; S.entries.forEach(e=>{ if(e.t<from) return; r[e.rid]=(r[e.rid]||0)+1; if(e.mid) m[e.mid]=(m[e.mid]||0)+1; }); return {r,m}; }
+const nomeNoite = k => (S.nights||{})[k] || "";
 const label = e => `${e.frac<1?FRAC_TXT[e.frac]+" ":""}${e.nome}${e.marca?" · "+e.marca:""}${e.div>1?` (÷${e.div})`:""}`;
 
 function iconSVG(icId, frac, color, uid){
@@ -414,12 +440,13 @@ function renderChips(){
   const isB = S.settings.cat==="cerveja";
   $("marcaBox").hidden = !isB;
   if(isB){
-    $("marcaSel").innerHTML = `<option value="">Qualquer (${nf1.format(S.settings.abv.cerveja)}%)</option>` + S.settings.marcas.map(m=>`<option value="${esc(m.id)}" ${m.id===S.settings.marca?"selected":""}>${esc(m.nome)} (${nf1.format(m.abv)}%)</option>`).join("");
+    $("marcaSel").innerHTML = `<option value="">Qualquer (${nf1.format(S.settings.abv.cerveja)}%)</option>` + S.settings.marcas.slice().sort((a,b)=>(usage().m[b.id]||0)-(usage().m[a.id]||0)).map(m=>`<option value="${esc(m.id)}" ${m.id===S.settings.marca?"selected":""}>${esc(m.nome)} (${nf1.format(m.abv)}%)</option>`).join("");
   }
 }
 function renderGrid(){
   const cat = S.settings.cat;
-  const list = RECIPS.filter(r=>r.cats.includes(cat));
+  const u = usage().r;
+  const list = RECIPS.filter(r=>r.cats.includes(cat)).sort((a,b)=>(u[b.id]||0)-(u[a.id]||0));
   const n = split ? split.n : 1;
   $("grid").innerHTML = list.map((r,i)=>{
     const vol = Math.round(S.settings.ml[r.id]*frac);
@@ -435,7 +462,8 @@ function renderCounter(bump){
   $("cMl").textContent = nf0.format(ml);
   if(alc.length){
     const first = Math.min(...alc.map(e=>e.t));
-    $("cSub").textContent = `≈ ${fmtDose(doses(g))} doses · ${since(first)}` + (water?` · água ${nf0.format(water)} ml`:"");
+    const gasto = sum(es,"price");
+    $("cSub").textContent = `≈ ${fmtDose(doses(g))} doses · ${since(first)}` + (gasto?` · ${fmtR(gasto)}`:"") + (water?` · água ${nf0.format(water)} ml`:"");
   } else $("cSub").textContent = water ? `Água: ${nf0.format(water)} ml` : "Nada registrado hoje";
   if(bump){ const b=$("cMl"); b.classList.remove("bump"); void b.offsetWidth; b.classList.add("bump"); setTimeout(()=>b.classList.remove("bump"),200); }
   const meta = S.settings.metaL;
@@ -446,14 +474,21 @@ function renderCounter(bump){
     bar.style.background = p>1 ? "var(--danger)" : p>=.8 ? "var(--warning)" : "var(--brand)";
     $("metaLbl").textContent = `${nf1.format(Math.round(w*10)/10)} de ${nf1.format(meta)} L nos últimos 7 dias`;
   } else $("metaBox").hidden = true;
+  renderAgain();
   const tg = $("todayToggle"), tl = $("todayList");
   if(es.length){
     tg.hidden = false; $("todayCount").textContent = `${es.length} ${todayOpen?"▲":"▼"}`;
     tl.hidden = !todayOpen; if(todayOpen) tl.innerHTML = rowsHTML(es.slice().sort((a,b)=>b.t-a.t));
   } else { tg.hidden = true; tl.hidden = true; }
 }
+function renderAgain(){
+  const la = S.settings.lastAct, b = $("againBtn");
+  if(!la || Date.now()-la.t > 12*3600e3 || !recOf(la.rid)){ b.hidden = true; return; }
+  const m = la.mid ? marcaOf(la.mid) : null;
+  b.hidden = false; b.innerHTML = `<b>+1</b> ${la.frac<1?FRAC_TXT[la.frac]+" ":""}${esc(recOf(la.rid).nome)}${m?" · "+esc(m.nome):""}`;
+}
 function rowsHTML(es){
-  return es.map(e=>`<div class="row"><span class="time">${hhmm(e.t)}</span><span class="dot" style="background:${cssCat(e.cat)}"></span><span class="what">${esc(label(e))}<small>${catOf(e.cat).nome}${isAlc(e)?` ${nf1.format(e.abv)}%`:""} · ${nf0.format(e.vol)} ml${e.porNome?` · por ${esc(e.porNome)}`:""}</small></span><button class="del" data-del="${e.id}" aria-label="Apagar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>`).join("");
+  return es.map(e=>`<div class="row"><span class="time">${hhmm(e.t)}</span><span class="dot" style="background:${cssCat(e.cat)}"></span><span class="what">${esc(label(e))}<small>${catOf(e.cat).nome}${isAlc(e)?` ${nf1.format(e.abv)}%`:""} · ${nf0.format(e.vol)} ml${e.porNome?` · por ${esc(e.porNome)}`:""}</small></span>${isAlc(e)?`<button class="tag ${e.price!=null?"set":""}" data-price="${e.id}" aria-label="Preço">${e.price!=null?fmtR(e.price):"R$"}</button>`:""}<button class="del" data-del="${e.id}" aria-label="Apagar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>`).join("");
 }
 function weekMl(){ const from = Date.now()-7*864e5; return sum(S.entries.filter(e=>e.t>=from&&isAlc(e)),"vol"); }
 
@@ -471,13 +506,33 @@ function renderHist(){
   for(let i=6;i>=0;i--){ const k = dayKey(now - i*864e5); const ml = sum(alc.filter(e=>dayKey(e.t)===k),"vol"); const [y,m,d]=k.split("-").map(Number); vals.push({ml, lbl:new Date(y,m-1,d).toLocaleDateString("pt-BR",{weekday:"narrow"})}); }
   const max = Math.max(1,...vals.map(v=>v.ml));
   $("weekChart").innerHTML = vals.map(v=>`<div><em>${v.ml?nf1.format(Math.round(v.ml/100)/10):""}</em><i class="${v.ml?"":"zero"}" style="height:${v.ml? Math.max(4,v.ml/max*80):2}px"></i><span>${v.lbl.toUpperCase()}</span></div>`).join("");
+  renderRetro();
   const by = {};
   S.entries.forEach(e=>{ (by[dayKey(e.t)] ||= []).push(e); });
   const keys = Object.keys(by).sort().reverse();
   $("histList").innerHTML = keys.length ? keys.map(k=>{
     const es = by[k].sort((a,b)=>b.t-a.t); const a = es.filter(isAlc);
-    return `<details class="box"><summary><span>${dayLabel(k)} <span style="color:var(--ink-muted);font-weight:500">· ${a.length} bebida${a.length===1?"":"s"}</span></span><b class="rs" style="margin-left:auto;margin-right:12px">${nf0.format(sum(a,"vol"))} <small>ml</small></b></summary><div class="in">${rowsHTML(es)}</div></details>`;
+    const nn = nomeNoite(k);
+    return `<details class="box"><summary><span style="padding:10px 0">${nn?esc(nn):dayLabel(k)}<small style="display:block;color:var(--ink-muted);font-weight:500;font-size:13px">${nn?dayLabel(k)+" · ":""}${a.length} bebida${a.length===1?"":"s"}${sum(es,"price")?" · "+fmtR(sum(es,"price")):""}</small></span><b class="rs" style="margin-left:auto;margin-right:12px;white-space:nowrap">${nf0.format(sum(a,"vol"))} <small>ml</small></b></summary><div class="in">${rowsHTML(es)}${sum(es,"price")?`<div class="sub" style="padding-top:8px">Gasto: ${fmtR(sum(es,"price"))}</div>`:""}<button class="linkbtn" data-nomear="${k}" style="margin-bottom:0">${nn?"Editar nome da noite":"Dar nome à noite"}</button></div></details>`;
   }).join("") : `<div class="empty">Nenhum registro ainda. As noites terminam às 6h.</div>`;
+}
+function topOf(es, f){ const c={}; es.forEach(e=>{ const k=f(e); if(k) c[k]=(c[k]||0)+1; }); const t=Object.entries(c).sort((a,b)=>b[1]-a[1])[0]; return t?t[0]:""; }
+function retroData(es){
+  const alc = es.filter(isAlc), by = {};
+  alc.forEach(e=>{ const k=e.dia||dayKey(e.t); by[k]=(by[k]||0)+e.vol; });
+  const maior = Object.entries(by).sort((a,b)=>b[1]-a[1])[0];
+  return { ml:sum(alc,"vol"), noites:Object.keys(by).length, marca:topOf(alc,e=>e.marca), rec:topOf(alc,e=>e.nome), maior, gasto:sum(es,"price"), agua:sum(es.filter(e=>!isAlc(e)),"vol") };
+}
+function renderRetro(){
+  const mk = dayKey(Date.now()).slice(0,7);
+  const es = S.entries.filter(e=>dayKey(e.t).startsWith(mk));
+  const r = retroData(es);
+  if(!r.ml){ $("retro").innerHTML = ""; return; }
+  const [y,m] = mk.split("-").map(Number); const mes = new Date(y,m-1,1).toLocaleDateString("pt-BR",{month:"long"});
+  const L = (a,b)=>b?`<div class="l"><span>${a}</span><b>${b}</b></div>`:"";
+  $("retro").innerHTML = `<div class="retro"><h3>Retrospectiva de ${mes}</h3>
+    ${L("Total", fmtL(r.ml))}${L("Noites", r.noites)}${L("Marca favorita", esc(r.marca))}${L("Mais registrado", esc(r.rec))}
+    ${r.maior?L("Maior noite", `${fmtL(r.maior[1])} · ${nomeNoite(r.maior[0])?esc(nomeNoite(r.maior[0])):dayLabel(r.maior[0])}`):""}${L("Gasto", r.gasto?fmtR(r.gasto):"")}${L("Água", r.agua?fmtL(r.agua):"")}</div>`;
 }
 function renderAj(){
   [...$("themeSeg").children].forEach(b=>b.classList.toggle("on", b.dataset.t===S.settings.theme));
@@ -485,6 +540,8 @@ function renderAj(){
   $("agua").value = String(S.settings.agua);
   [...$("gpdSeg").children].forEach(b=>b.classList.toggle("on", +b.dataset.g===S.settings.gpd));
   $("marcaList").innerHTML = S.settings.marcas.map(m=>`<div class="inline"><span>${esc(m.nome)}</span><input type="number" inputmode="decimal" step="0.1" min="0" max="20" data-marca="${esc(m.id)}" value="${m.abv}"></div>`).join("");
+  const P = S.settings.precos, pk = Object.keys(P);
+  $("precoList").innerHTML = pk.length ? pk.map(k=>{ const [c,mid,rid]=k.split("|"); const r=recOf(rid), m=mid?marcaOf(mid):null; return `<div class="inline"><span>${esc((r?r.nome:rid)+(m?" · "+m.nome:"")+(c!=="cerveja"?" · "+catOf(c).nome:""))}</span><input type="number" inputmode="decimal" step="0.5" min="0" data-preco="${esc(k)}" value="${P[k]}"></div>`; }).join("") : `<div class="hint">Nenhum preço salvo ainda.</div>`;
   $("abvList").innerHTML = CATS.filter(c=>c.id!=="agua").map(c=>`<div class="inline"><span>${c.nome}</span><input type="number" inputmode="decimal" step="0.1" min="0" max="100" data-abv="${c.id}" value="${S.settings.abv[c.id]}"></div>`).join("");
   $("volList").innerHTML = RECIPS.map(r=>`<div class="inline"><span>${esc(r.nome)}</span><input type="number" inputmode="numeric" min="1" max="5000" data-ml="${r.id}" value="${S.settings.ml[r.id]}"></div>`).join("");
 }
@@ -494,7 +551,8 @@ function renderAll(){ renderChips(); renderGrid(); renderCounter(); if(view==="h
 function makeEntry(rid, vol, extra){
   const r = recOf(rid), cat = S.settings.cat, abv = curAbv();
   const m = cat==="cerveja" ? marcaOf(S.settings.marca) : null;
-  return Object.assign({ id: uidGen(), t: Date.now(), cat, rid, nome:r.nome, marca: m ? m.nome : "", ml:S.settings.ml[rid], frac, vol, abv, g: Math.round(vol*(abv/100)*ETHANOL*10)/10 }, extra||{});
+  const div = (extra&&extra.div)||1;
+  return Object.assign({ id: uidGen(), t: Date.now(), cat, rid, nome:r.nome, mid: m ? m.id : "", marca: m ? m.nome : "", ml:S.settings.ml[rid], frac, vol, abv, g: Math.round(vol*(abv/100)*ETHANOL*10)/10, price: shareOf(precoDe(cat, m?m.id:"", rid), frac, div) }, extra||{});
 }
 function add(rid){
   const r = recOf(rid); const total = Math.round(S.settings.ml[rid]*frac);
@@ -504,6 +562,8 @@ function add(rid){
   lastAdded = { mine: mine && mine.id, others: [] }; lastDeleted = null;
   if(mine) cloudAdd(mine);
   if(split && split.uids.length) lastAdded.others = cloudAddFor(split.uids, rid, each, n);
+  S.settings.lastAct = { cat:S.settings.cat, mid:S.settings.cat==="cerveja"?S.settings.marca:"", rid, frac, t:Date.now() }; save();
+  const rest = estoqueBaixa(S.settings.cat, S.settings.cat==="cerveja"?S.settings.marca:"", rid, frac);
   buzz(15);
   const btn = document.querySelector(`.cont[data-r="${rid}"]`); if(btn){ btn.classList.add("flash"); setTimeout(()=>btn.classList.remove("flash"),30); }
   let msg = `${frac<1?FRAC_TXT[frac]+" ":""}${r.nome} · ${total} ml` + (n>1 ? ` ÷ ${n} = ${each} ml cada` : "");
@@ -513,15 +573,16 @@ function add(rid){
     for(let i=es.length-1;i>=0;i--){ if(!isAlc(es[i])) break; streak++; }
     if(streak>0 && streak % k === 0) msg += " · Que tal um copo d’água?";
   }
+  if(rest!=null && rest<=3) msg += rest>0 ? ` · Estoque: restam ${nf1.format(rest)}` : " · Estoque acabou";
   frac = 1; split = null; syncFrac(); renderGrid();
-  renderCounter(true); showToast(msg);
+  renderCounter(true); showToast(msg, true);
 }
 function del(id){
   const i = S.entries.findIndex(e=>e.id===id); if(i<0) return;
   lastDeleted = S.entries[i]; lastAdded = null;
   S.entries.splice(i,1); save(); buzz(10);
   cloudDel(lastDeleted);
-  renderAll(); showToast("Apagado");
+  renderAll(); showToast("Apagado", true);
 }
 function undo(){
   if(lastAdded){
@@ -532,7 +593,7 @@ function undo(){
   } else if(lastDeleted){ const e=lastDeleted; S.entries.push(e); S.deleted=S.deleted.filter(x=>x!==e.id); lastDeleted=null; cloudAdd(e); }
   save(); renderAll(); hideToast();
 }
-function showToast(msg){ $("toastMsg").textContent = msg; $("toast").classList.add("on"); clearTimeout(toastTimer); toastTimer = setTimeout(hideToast, 5000); }
+function showToast(msg, undoable){ $("toastUndo").hidden = !undoable; $("toastMsg").textContent = msg; $("toast").classList.add("on"); clearTimeout(toastTimer); toastTimer = setTimeout(hideToast, 5000); }
 function hideToast(){ $("toast").classList.remove("on"); }
 function syncFrac(){ [...$("frac").children].forEach(b=>{ const on = +b.dataset.f===frac; b.classList.toggle("on",on); b.setAttribute("aria-checked",on); }); }
 
@@ -583,6 +644,35 @@ $("marcaSel").addEventListener("change", e=>{ S.settings.marca = e.target.value;
 $("frac").addEventListener("click", e=>{ const b=e.target.closest("button"); if(!b) return; frac=+b.dataset.f; syncFrac(); renderGrid(); buzz(5); });
 $("splitBtn").addEventListener("click", ()=>{ if(split){ split=null; renderGrid(); } else openSplit(); });
 $("grid").addEventListener("click", e=>{ const b=e.target.closest(".cont"); if(b) add(b.dataset.r); });
+$("againBtn").addEventListener("click", ()=>{ const la=S.settings.lastAct; if(!la) return; S.settings.cat=la.cat; if(la.cat==="cerveja") S.settings.marca=la.mid||""; frac=la.frac; split=null; syncFrac(); renderChips(); add(la.rid); });
+$("precoList").addEventListener("change", e=>{ const k=e.target.dataset.preco; if(!k) return; const v=parseFloat(String(e.target.value).replace(",",".")); if(v>0) S.settings.precos[k]=v; else delete S.settings.precos[k]; save(); renderAj(); });
+document.addEventListener("click", e=>{
+  const b=e.target.closest("[data-price]"); if(b){ e.stopPropagation(); editPreco(b.dataset.price); return; }
+  const n=e.target.closest("[data-nomear]"); if(n){ nomearNoite(n.dataset.nomear); }
+});
+function editPreco(id){
+  const e = S.entries.find(x=>x.id===id); if(!e) return;
+  const k = precoKey(e.cat, e.mid, e.rid), atual = S.settings.precos[k];
+  const nome = `${recOf(e.rid)?recOf(e.rid).nome:e.nome}${e.marca?" · "+e.marca:""}`;
+  sheet("Quanto custou?", `Preço de 1 ${nome} inteiro. Vale para os próximos também.`, "Salvar", ()=>{
+    const v = parseFloat(String($("prIn").value).replace(",","."));
+    if(!(v>0)){ delete S.settings.precos[k]; }
+    else {
+      S.settings.precos[k] = v;
+      const from = Date.now()-24*3600e3;
+      S.entries.forEach(x=>{ if(x.t>=from && precoKey(x.cat,x.mid,x.rid)===k && (x.price==null || x.id===id)){ x.price = shareOf(v, x.frac, x.div); cloudAdd(x); } });
+    }
+    save(); renderAll(); return true;
+  }, `<div class="field"><label for="prIn">Preço (R$)</label><input id="prIn" type="number" inputmode="decimal" step="0.5" min="0" value="${atual!=null?atual:""}" placeholder="Ex.: 8,50"></div>`);
+  setTimeout(()=>{ try{$("prIn").focus();}catch(_){} },250);
+}
+function nomearNoite(k){
+  sheet("Nome da noite", dayLabel(k), "Salvar", ()=>{
+    const v = $("nnIn").value.trim().slice(0,40);
+    if(v) S.nights[k]=v; else delete S.nights[k];
+    save(); nomeNoiteGrupo(k, v); if(view==="hist") renderHist(); if(view==="role") renderRole(); return true;
+  }, `<div class="field"><label for="nnIn">Ex.: Aniversário do Carlos</label><input id="nnIn" maxlength="40" value="${esc(nomeNoite(k))}"></div>`);
+}
 $("todayToggle").addEventListener("click", ()=>{ todayOpen=!todayOpen; renderCounter(); });
 document.addEventListener("click", e=>{ const b=e.target.closest("[data-del]"); if(b) del(b.dataset.del); });
 $("toastUndo").addEventListener("click", undo);
@@ -655,6 +745,7 @@ const FB_V = "10.12.2";
 const CLOUD_OK = location.protocol === "https:" && !/claude/.test(location.hostname);
 let fs = null, auth = null, user = null, fbP = null;
 let membros = {}, noite = [], unsubM = null, unsubN = null, subDay = null, roleMsg = "";
+let estoque = {}, unsubE = null, unsubD = null, nomeHoje = "", histCache = "", openD = new Set();
 
 function loadScript(src){ return new Promise((ok,no)=>{ const s=document.createElement("script"); s.src=src; s.onload=ok; s.onerror=no; document.head.appendChild(s); }); }
 function fbInit(){
@@ -697,8 +788,8 @@ async function afterLogin(){
   listenGroup();
 }
 const userRef = () => fs.doc(`users/${user.uid}`);
-const cloudData = e => ({ t:e.t, dia:dayKey(e.t), cat:e.cat, rid:e.rid||"", nome:e.nome, marca:e.marca||"", frac:e.frac, vol:e.vol, abv:e.abv, g:e.g, div:e.div||1 });
-const fromCloud = (id,d) => ({ id, t:d.t, cat:d.cat, rid:d.rid, nome:d.nome, marca:d.marca||"", ml:d.vol, frac:d.frac, vol:d.vol, abv:d.abv, g:d.g, div:d.div||1, porNome:d.porNome||"" });
+const cloudData = e => ({ t:e.t, dia:dayKey(e.t), cat:e.cat, rid:e.rid||"", nome:e.nome, mid:e.mid||"", marca:e.marca||"", frac:e.frac, vol:e.vol, abv:e.abv, g:e.g, div:e.div||1, price:e.price==null?null:e.price });
+const fromCloud = (id,d) => ({ id, t:d.t, cat:d.cat, rid:d.rid, nome:d.nome, mid:d.mid||"", marca:d.marca||"", ml:d.vol, frac:d.frac, vol:d.vol, abv:d.abv, g:d.g, div:d.div||1, price:d.price==null?null:d.price, porNome:d.porNome||"" });
 
 async function syncPessoal(){
   if (!user) return;
@@ -756,7 +847,7 @@ function groupMembers(){
   return Object.entries(membros).map(([uid,m])=>({uid, nome:m.nome, eu:uid===user.uid})).sort((a,b)=>(b.eu-a.eu)||a.nome.localeCompare(b.nome,"pt-BR"));
 }
 
-function stopListeners(){ if(unsubM)unsubM(); if(unsubN)unsubN(); unsubM=unsubN=null; membros={}; noite=[]; subDay=null; }
+function stopListeners(){ [unsubM,unsubN,unsubE,unsubD].forEach(f=>{ if(f) f(); }); unsubM=unsubN=unsubE=unsubD=null; membros={}; noite=[]; estoque={}; nomeHoje=""; subDay=null; histCache=""; }
 function listenGroup(){
   stopListeners();
   const g = S.settings.grupo; if (!g || !user) { if(view==="role") renderRole(); return; }
@@ -774,6 +865,50 @@ function listenGroup(){
     if (novos) { save(); renderCounter(true); showToast(`${novos} registro${novos>1?"s":""} dividido${novos>1?"s":""} com você`); lastAdded=lastDeleted=null; }
     if (view==="role") renderRole();
   }, ()=>{});
+  unsubE = fs.collection(`grupos/${g}/estoque`).onSnapshot(s=>{ estoque={}; s.forEach(d=>estoque[d.id]=d.data()); if (view==="role") renderRole(); }, ()=>{});
+  unsubD = fs.doc(`grupos/${g}/noites/${subDay}`).onSnapshot(d=>{
+    nomeHoje = (d.exists && d.data().nome) || "";
+    if (nomeHoje && S.nights[subDay]!==nomeHoje){ S.nights[subDay]=nomeHoje; save(); }
+    if (view==="role") renderRole();
+  }, ()=>{});
+}
+// ---------- estoque da casa ----------
+function estoqueItem(cat, mid, rid){ return Object.entries(estoque).find(([,it])=>it.cat===cat && (it.mid||"")===(mid||"") && it.rid===rid); }
+function estoqueBaixa(cat, mid, rid, fr){
+  if (!user || !S.settings.grupo || !fs) return null;
+  const f = estoqueItem(cat, mid, rid); if (!f || !(f[1].qtd>0)) return null;
+  const rest = Math.max(0, Math.round((f[1].qtd - fr)*100)/100);
+  fs.doc(`grupos/${S.settings.grupo}/estoque/${f[0]}`).update({ qtd: rest }).catch(()=>{});
+  return rest;
+}
+function estoqueAjusta(id, delta){
+  const it = estoque[id]; if (!it) return;
+  const q = Math.max(0, Math.round((it.qtd + delta)*100)/100);
+  fs.doc(`grupos/${S.settings.grupo}/estoque/${id}`).update({ qtd: q }).catch(()=>{});
+}
+function estoqueNome(it){ const r=recOf(it.rid), m=it.mid?marcaOf(it.mid):null; return `${it.marca||(m?m.nome:"")||catOf(it.cat).nome} · ${r?r.nome:it.rid}`; }
+function abrirCompra(){
+  const opts = RECIPS.filter(r=>!r.cats.every(c=>c==="agua")).map(r=>`<option value="${r.id}">${esc(r.nome)}</option>`).join("");
+  const mops = `<option value="">Qualquer marca / outra bebida</option>` + S.settings.marcas.map(m=>`<option value="${esc(m.id)}">${esc(m.nome)}</option>`).join("");
+  const cops = CATS.filter(c=>c.id!=="agua").map(c=>`<option value="${c.id}">${c.nome}</option>`).join("");
+  sheet("Adicionar ao estoque", "Ex.: compra de uma caixa com 12 latões.", "Adicionar", ()=>{
+    const cat=$("ecCat").value, mid=cat==="cerveja"?$("ecMarca").value:"", rid=$("ecRec").value, q=parseFloat(String($("ecQtd").value).replace(",","."));
+    if (!(q>0)) { $("ecQtd").focus(); return false; }
+    const f = estoqueItem(cat, mid, rid), m = mid?marcaOf(mid):null;
+    if (f) fs.doc(`grupos/${S.settings.grupo}/estoque/${f[0]}`).update({ qtd: Math.round((f[1].qtd+q)*100)/100 }).catch(()=>{});
+    else fs.collection(`grupos/${S.settings.grupo}/estoque`).add({ cat, mid, marca:m?m.nome:"", rid, qtd:q }).catch(()=>{});
+    showToast("Estoque atualizado"); lastAdded=lastDeleted=null; return true;
+  }, `<div class="field"><label for="ecCat">Bebida</label><select id="ecCat">${cops}</select></div>
+      <div class="field" id="ecMarcaF"><label for="ecMarca">Marca</label><select id="ecMarca">${mops}</select></div>
+      <div class="field"><label for="ecRec">Recipiente</label><select id="ecRec">${opts}</select></div>
+      <div class="field"><label for="ecQtd">Quantidade</label><input id="ecQtd" type="number" inputmode="decimal" min="0" step="1" value="12"></div>`);
+  $("ecCat").onchange = ()=>{ $("ecMarcaF").hidden = $("ecCat").value!=="cerveja"; };
+  $("ecRec").value = "latao";
+}
+// ---------- nome da noite (grupo) ----------
+function nomeNoiteGrupo(k, v){
+  if (!user || !S.settings.grupo || !fs) return;
+  fs.doc(`grupos/${S.settings.grupo}/noites/${k}`).set({ nome: v||"" }).catch(()=>{});
 }
 function cloudAddPessoal(id, d){ fs.doc(`users/${user.uid}/registros/${id}`).set(cloudData(fromCloud(id,d))).catch(()=>{}); }
 const ALFA = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
@@ -814,18 +949,29 @@ async function sairGrupo(){
 }
 async function noitesAnteriores(){
   const g = S.settings.grupo; const box = $("roleHist"); if (!g||!box) return;
+  if (histCache) { box.innerHTML = histCache; return; }
   box.innerHTML = `<div class="empty">Carregando…</div>`;
   try {
-    const s = await fs.collection(`grupos/${g}/registros`).orderBy("dia","desc").limit(500).get();
-    const by = {}; s.forEach(d=>{ const x=d.data(); if (x.dia===dayKey(Date.now())) return; (by[x.dia] ||= []).push(x); });
-    const ks = Object.keys(by).sort().reverse().slice(0,8);
-    box.innerHTML = ks.length ? ks.map(k=>{
-      const alc = by[k].filter(isAlc); const pessoas = new Set(by[k].map(e=>e.uid)).size;
-      return `<div class="row"><span class="what">${dayLabel(k)}<small>${pessoas} pessoa${pessoas===1?"":"s"} · ≈ ${fmtDose(doses(sum(alc,"g")))} doses</small></span><b class="rs">${fmtL(sum(alc,"vol"))}</b></div>`;
-    }).join("") : `<div class="empty">Nenhuma noite anterior registrada.</div>`;
+    const [s, ns] = await Promise.all([
+      fs.collection(`grupos/${g}/registros`).orderBy("dia","desc").limit(1500).get(),
+      fs.collection(`grupos/${g}/noites`).get().catch(()=>null)
+    ]);
+    const nomes = {}; if (ns) ns.forEach(d=>{ if (d.data().nome) nomes[d.id]=d.data().nome; });
+    const all = s.docs.map(d=>d.data());
+    const mk = dayKey(Date.now()).slice(0,7);
+    const mes = retroData(all.filter(x=>x.dia && x.dia.startsWith(mk)));
+    const [y,m] = mk.split("-").map(Number); const mesNome = new Date(y,m-1,1).toLocaleDateString("pt-BR",{month:"long"});
+    const by = {}; all.forEach(x=>{ if (x.dia===dayKey(Date.now())) return; (by[x.dia] ||= []).push(x); });
+    const ks = Object.keys(by).sort().reverse().slice(0,10);
+    const L = (a,b)=>b?`<div class="l"><span>${a}</span><b>${b}</b></div>`:"";
+    histCache = (mes.ml?`<div class="retro" style="margin-top:0;margin-bottom:12px"><h3>${mesNome} na casa</h3>${L("Total",fmtL(mes.ml))}${L("Noites",mes.noites)}${L("Marca mais pedida",esc(mes.marca))}${mes.maior?L("Maior noite",`${fmtL(mes.maior[1])} · ${esc(nomes[mes.maior[0]]||dayLabel(mes.maior[0]))}`):""}${L("Gasto registrado",mes.gasto?fmtR(mes.gasto):"")}</div>`:"")
+      + (ks.length ? ks.map(k=>{
+        const alc = by[k].filter(isAlc); const pessoas = new Set(by[k].map(e=>e.uid)).size;
+        return `<div class="row"><span class="what">${nomes[k]?`<b>${esc(nomes[k])}</b> · `:""}${dayLabel(k)}<small>${pessoas} pessoa${pessoas===1?"":"s"} · ≈ ${fmtDose(doses(sum(alc,"g")))} doses</small></span><b class="rs">${fmtL(sum(alc,"vol"))}</b></div>`;
+      }).join("") : `<div class="empty">Nenhuma noite anterior registrada.</div>`);
+    box.innerHTML = histCache;
   } catch(e){ box.innerHTML = `<div class="empty">Não foi possível carregar agora.</div>`; }
 }
-
 function renderRole(){
   const box = $("roleBox"); if (!box) return;
   if (!CLOUD_OK) { box.innerHTML = `<div class="note">O ranking funciona no app publicado na Vercel, com internet. Nesta prévia ele está desativado.</div>`; return; }
@@ -865,39 +1011,97 @@ function renderRole(){
     return;
   }
   if (subDay !== dayKey(Date.now())) listenGroup();
-  const pessoas = {};
-  noite.forEach(e=>{ (pessoas[e.uid] ||= []).push(e); });
-  const linhas = Object.entries(pessoas).map(([u,es])=>{
-    const alc = es.filter(isAlc), agua = sum(es.filter(e=>!isAlc(e)),"vol");
-    const ult = es.slice().sort((a,b)=>b.t-a.t)[0];
-    return { u, nome:(membros[u]&&membros[u].nome)||"?", g:sum(alc,"g"), ml:sum(alc,"vol"), agua, ult, primeiro: alc.length?Math.min(...alc.map(e=>e.t)):null };
-  }).sort((a,b)=>b.ml-a.ml || a.nome.localeCompare(b.nome,"pt-BR"));
-  const totMl = sum(linhas,"ml"), totAgua = sum(linhas,"agua");
-  const hidr = linhas.filter(p=>p.agua>0).sort((a,b)=>b.agua-a.agua)[0];
-  const abriu = linhas.filter(p=>p.primeiro).sort((a,b)=>a.primeiro-b.primeiro)[0];
-  const ausentes = Object.entries(membros).filter(([u])=>!pessoas[u]).map(([,m])=>m.nome);
+  const D = rankingData();
+  const est = Object.entries(estoque).sort((a,b)=>estoqueNome(a[1]).localeCompare(estoqueNome(b[1]),"pt-BR"));
   box.innerHTML = `
     <div class="counter" style="padding-top:var(--space-2)">
-      <div><span class="big">${nf0.format(totMl)}</span><span class="unit">ml na casa</span></div>
-      <div class="sub">${linhas.length} participante${linhas.length===1?"":"s"} hoje${totAgua?` · água ${nf0.format(totAgua)} ml`:""}</div>
+      ${nomeHoje?`<div class="evt">${esc(nomeHoje)}</div>`:""}
+      <div><span class="big">${nf0.format(D.totMl)}</span><span class="unit">ml na casa</span></div>
+      <div class="sub">${D.linhas.length} participante${D.linhas.length===1?"":"s"} hoje${D.totPreco?` · ${fmtR(D.totPreco)}`:""}${D.totAgua?` · água ${nf0.format(D.totAgua)} ml`:""}</div>
+      <button class="linkbtn" id="rNome" style="margin:4px 0 0;text-align:left">${nomeHoje?"Editar nome da noite":"Dar nome à noite"}</button>
     </div>
-    ${linhas.length?linhas.map((p,i)=>`<div class="card"><div class="card-h"><span class="t"><span class="pos">${i+1}º</span> ${esc(p.nome)}${p.u===user.uid?' <small class="voce">você</small>':""}</span><span class="s">${nf0.format(p.ml)}<small>ml</small></span></div><div class="sub">Último: ${esc(label(p.ult))} ${since(p.ult.t)}${p.agua?` · água ${nf0.format(p.agua)} ml`:""}</div></div>`).join("")
+    ${D.linhas.length?D.linhas.map((p,i)=>`<div class="card"><div class="card-h"><span class="t"><span class="pos">${i+1}º</span> ${esc(p.nome)}${p.u===user.uid?' <small class="voce">você</small>':""}</span><span class="s">${nf0.format(p.ml)}<small>ml</small></span></div><div class="sub">Último: ${esc(label(p.ult))} ${since(p.ult.t)}${p.preco?` · ${fmtR(p.preco)}`:""}${p.agua?` · água ${nf0.format(p.agua)} ml`:""}</div></div>`).join("")
       :`<div class="empty">Nenhum registro hoje.</div>`}
-    ${hidr||abriu?`<div class="hls">${hidr?`<span class="hl">Mais hidratado: <b>${esc(hidr.nome)}</b> · ${nf0.format(hidr.agua)} ml</span>`:""}${abriu?`<span class="hl">Primeiro registro: <b>${esc(abriu.nome)}</b> às ${hhmm(abriu.primeiro)}</span>`:""}</div>`:""}
-    ${ausentes.length?`<div class="note">Sem registros hoje: ${ausentes.map(esc).join(", ")}</div>`:""}
-    <details class="box"><summary>Noites anteriores</summary><div class="in" id="roleHist"></div></details>
-    <details class="box"><summary>Grupo e conta</summary><div class="in">
+    ${D.hidr||D.abriu||D.top?`<div class="hls">${D.top?`<span class="hl">Mais pedida: <b>${esc(D.top)}</b></span>`:""}${D.hidr?`<span class="hl">Mais hidratado: <b>${esc(D.hidr.nome)}</b> · ${nf0.format(D.hidr.agua)} ml</span>`:""}${D.abriu?`<span class="hl">Primeiro registro: <b>${esc(D.abriu.nome)}</b> às ${hhmm(D.abriu.primeiro)}</span>`:""}</div>`:""}
+    ${D.linhas.length?`<button class="btn primary" id="rResumo">Compartilhar resumo da noite</button>`:""}
+    ${D.ausentes.length?`<div class="note">Sem registros hoje: ${D.ausentes.map(esc).join(", ")}</div>`:""}
+    <details class="box" data-k="est"><summary>Estoque da casa${est.length?` <span style="color:var(--ink-muted);font-weight:500;margin-left:auto;margin-right:12px">${est.filter(([,it])=>it.qtd>0).length} ite${est.length===1?"m":"ns"}</span>`:""}</summary><div class="in">
+      ${est.length?est.map(([id,it])=>`<div class="est ${it.qtd<=3?"low":""}"><span class="what">${esc(estoqueNome(it))}</span><button data-est="${id}" data-d="-1" aria-label="Menos um">−</button><b>${nf1.format(it.qtd)}</b><button data-est="${id}" data-d="1" aria-label="Mais um">+</button></div>`).join(""):`<div class="hint">Registre a compra da casa e o app desconta sozinho a cada bebida igual.</div>`}
+      <button class="btn" id="rCompra" style="margin:12px 0 0">Adicionar compra</button>
+    </div></details>
+    <details class="box" data-k="hist"><summary>Noites anteriores</summary><div class="in" id="roleHist"></div></details>
+    <details class="box" data-k="conta"><summary>Grupo e conta</summary><div class="in">
       <div class="code">CZP-${esc(S.settings.grupo)}</div><div class="sub" style="margin-bottom:12px">Envie este código aos moradores da casa.</div>
       <button class="btn" id="rCopia">Copiar código</button>
       <div class="field"><label class="check"><input type="checkbox" id="rComp" ${S.settings.compartilhar?"checked":""}> Mostrar meus registros no ranking</label></div>
       <button class="btn danger" id="rSairG">Sair do grupo</button>
       <button class="linkbtn" id="rSairC" style="margin-bottom:0">Sair da conta (${esc(user.email||"")})</button>
     </div></details>`;
-  box.querySelector("details summary").addEventListener("click", ()=>setTimeout(()=>{ if(box.querySelector("details").open) noitesAnteriores(); },0));
+  box.querySelectorAll("details[data-k]").forEach(d=>{
+    if (openD.has(d.dataset.k)) d.open = true;
+    d.addEventListener("toggle", ()=>{ d.open ? openD.add(d.dataset.k) : openD.delete(d.dataset.k); if (d.dataset.k==="hist" && d.open) noitesAnteriores(); });
+  });
+  if (openD.has("hist")) noitesAnteriores();
+  box.querySelectorAll("[data-est]").forEach(b=>b.onclick = ()=>estoqueAjusta(b.dataset.est, +b.dataset.d));
+  $("rCompra").onclick = abrirCompra;
+  $("rNome").onclick = ()=>nomearNoite(subDay);
+  if ($("rResumo")) $("rResumo").onclick = ()=>compartilharResumo(D);
   $("rCopia").onclick = async()=>{ try{ await navigator.clipboard.writeText(`CZP-${S.settings.grupo}`); showToast("Código copiado"); }catch(e){ showToast(`Código: CZP-${S.settings.grupo}`); } lastAdded=lastDeleted=null; };
   $("rComp").onchange = e=>{ S.settings.compartilhar = e.target.checked; save(); };
   $("rSairG").onclick = ()=>sheet("Sair do grupo?","Seus registros continuam no seu histórico. Você pode voltar com o código.","Sair do grupo",sairGrupo);
   $("rSairC").onclick = ()=>{ stopListeners(); auth.signOut(); S.settings.uid=null; save(); };
+}
+function rankingData(){
+  const pessoas = {};
+  noite.forEach(e=>{ (pessoas[e.uid] ||= []).push(e); });
+  const linhas = Object.entries(pessoas).map(([u,es])=>{
+    const alc = es.filter(isAlc), agua = sum(es.filter(e=>!isAlc(e)),"vol");
+    const ult = es.slice().sort((a,b)=>b.t-a.t)[0];
+    return { u, nome:(membros[u]&&membros[u].nome)||"?", g:sum(alc,"g"), ml:sum(alc,"vol"), preco:sum(es,"price"), agua, ult, primeiro: alc.length?Math.min(...alc.map(e=>e.t)):null };
+  }).sort((a,b)=>b.ml-a.ml || a.nome.localeCompare(b.nome,"pt-BR"));
+  const alcAll = noite.filter(isAlc);
+  return { linhas, totMl:sum(linhas,"ml"), totAgua:sum(linhas,"agua"), totPreco:sum(linhas,"preco"),
+    hidr: linhas.filter(p=>p.agua>0).sort((a,b)=>b.agua-a.agua)[0],
+    abriu: linhas.filter(p=>p.primeiro).sort((a,b)=>a.primeiro-b.primeiro)[0],
+    top: topOf(alcAll, e=>e.marca || e.nome),
+    ausentes: Object.entries(membros).filter(([u])=>!pessoas[u]).map(([,m])=>m.nome) };
+}
+// ---------- resumo da noite em imagem ----------
+async function compartilharResumo(D){
+  try { await Promise.all([document.fonts.load('80px Anton'), document.fonts.load('600 40px Inter'), document.fonts.load('400 36px Inter')]); } catch(e){}
+  const W=1080, H=1350, c=document.createElement("canvas"); c.width=W; c.height=H; const x=c.getContext("2d");
+  const BG="#FFF8E7", INK="#1F1A14", MUT="#6B5F50", Y="#FFC72C", RED="#D9392B", LINE="#EBDDB8";
+  x.fillStyle=BG; x.fillRect(0,0,W,H);
+  // selo CZP
+  x.save(); x.translate(110,120); x.rotate(-0.06);
+  x.fillStyle=RED; x.fillRect(10,10,220,110); x.fillStyle=Y; x.fillRect(0,0,220,110);
+  x.fillStyle=INK; x.font="80px Anton"; x.textAlign="center"; x.textBaseline="middle"; x.fillText("CZP",110,60); x.restore();
+  x.textAlign="left"; x.textBaseline="alphabetic";
+  const [yy,mm,dd]=subDay.split("-").map(Number);
+  const data = new Date(yy,mm-1,dd).toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long"});
+  x.fillStyle=MUT; x.font="500 36px Inter"; x.fillText(data.charAt(0).toUpperCase()+data.slice(1), 80, 330);
+  let y = 330;
+  if (nomeHoje){ x.fillStyle=INK; x.font="64px Anton"; y+=80; x.fillText(nomeHoje.toUpperCase().slice(0,28), 80, y); }
+  x.fillStyle=INK; x.font="190px Anton"; y+=210; const tot = D.totMl>=1000 ? nf1.format(Math.round(D.totMl/100)/10) : nf0.format(D.totMl);
+  x.fillText(tot, 80, y); const tw = x.measureText(tot).width;
+  x.font="56px Anton"; x.fillStyle=MUT; x.fillText(D.totMl>=1000?"LITROS NA CASA":"ML NA CASA", 80+tw+24, y);
+  y += 50; x.fillStyle=LINE; x.fillRect(80,y,W-160,3); y += 30;
+  D.linhas.slice(0,8).forEach((p,i)=>{
+    y += 66; x.font="48px Anton"; x.fillStyle="#875800"; x.fillText(`${i+1}º`, 80, y);
+    x.font="600 40px Inter"; x.fillStyle=INK; x.fillText(p.nome.slice(0,22), 170, y);
+    x.textAlign="right"; x.font="48px Anton"; x.fillText(`${nf0.format(p.ml)} ml`, W-80, y); x.textAlign="left";
+  });
+  y += 50; x.fillStyle=LINE; x.fillRect(80,y,W-160,3); y += 20;
+  const L = [D.top&&`Mais pedida: ${D.top}`, D.hidr&&`Mais hidratado: ${D.hidr.nome} (${nf0.format(D.hidr.agua)} ml de água)`, D.totPreco&&`Conta da noite: ${fmtR(D.totPreco)}`].filter(Boolean);
+  x.font="400 36px Inter"; x.fillStyle=INK; L.forEach(t=>{ y+=56; x.fillText(t.slice(0,46), 80, y); });
+  x.font="500 28px Inter"; x.fillStyle=MUT; x.fillText("Registrado no app CZP", 80, H-70);
+  const blob = await new Promise(r=>c.toBlob(r,"image/png"));
+  const file = new File([blob], `czp-${subDay}.png`, {type:"image/png"});
+  try {
+    if (navigator.canShare && navigator.canShare({files:[file]})) { await navigator.share({files:[file], title:"Resumo da noite · CZP"}); return; }
+  } catch(e){ if (e && e.name==="AbortError") return; }
+  const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=file.name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),3000);
 }
 function authErro(e){
   const c = (e && e.code) || "";

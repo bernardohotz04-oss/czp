@@ -30,6 +30,21 @@ service cloud.firestore {
         allow delete: if signed() && request.auth.uid == uid;
       }
 
+      // estoque da casa: membros leem e atualizam
+      match /estoque/{id} {
+        allow read, delete: if member(g);
+        allow create, update: if member(g)
+          && request.resource.data.qtd is number
+          && request.resource.data.qtd >= 0 && request.resource.data.qtd <= 10000;
+      }
+
+      // nome da noite (evento)
+      match /noites/{dia} {
+        allow read: if member(g);
+        allow write: if member(g) && request.resource.data.nome is string
+          && request.resource.data.nome.size() <= 40;
+      }
+
       // registros do ranking: todo membro lê
       match /registros/{id} {
         allow read: if member(g);
