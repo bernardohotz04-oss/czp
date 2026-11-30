@@ -45,6 +45,20 @@ service cloud.firestore {
           && request.resource.data.nome.size() <= 40;
       }
 
+      // truco: duplas e partidas da casa
+      match /duplas/{id} {
+        allow read, delete: if member(g);
+        allow create, update: if member(g) && request.resource.data.nome is string
+          && request.resource.data.nome.size() > 0 && request.resource.data.nome.size() <= 30;
+      }
+      match /partidas/{id} {
+        allow read, delete: if member(g);
+        allow create, update: if member(g)
+          && request.resource.data.pa is number && request.resource.data.pa >= 0 && request.resource.data.pa <= 12
+          && request.resource.data.pb is number && request.resource.data.pb >= 0 && request.resource.data.pb <= 12
+          && request.resource.data.dia is string;
+      }
+
       // registros do ranking: todo membro lê
       match /registros/{id} {
         allow read: if member(g);

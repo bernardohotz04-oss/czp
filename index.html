@@ -232,6 +232,36 @@ nav.tabs::before{content:"";position:absolute;left:0;right:0;top:-6px;height:6px
 .again:active{transform:scale(.98)}
 .pos{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;border:2px solid var(--ink);font:400 15px var(--display);color:var(--ink);margin-right:6px;vertical-align:middle;letter-spacing:0!important}
 .pos.p1{background:var(--mostarda);color:#1A1400;border-style:dashed}
+
+/* ===== truco ===== */
+.truco-top{display:flex;align-items:flex-start;justify-content:space-between}
+.manilhas{width:124px;height:66px;margin-top:30px;margin-right:-4px}
+.dados{width:70px;height:40px}.fichinha{width:46px;height:46px}
+.vence{display:flex;align-items:center;justify-content:center;gap:10px}.vence>div{text-align:center;min-width:0}.vence .sub{white-space:nowrap}.vence .dados{width:54px;flex:none}.vence .fichinha{width:40px;flex:none}.lado .pt{color:var(--ink)}
+.vazio-j{text-align:center;padding:12px 0 4px}
+.pts button{display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:16px}
+.pts button small{font:500 10px/12px var(--sans);opacity:.75;text-transform:uppercase;letter-spacing:.04em}
+.naipes{font:600 15px var(--sans);letter-spacing:6px;color:var(--ink-muted);margin:-6px 0 12px}.naipes .r{color:var(--tijolo)}
+.placar{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.lado{background:var(--surface-1);border:1px solid var(--line);border-radius:16px;padding:12px 10px;text-align:center;position:relative}
+.lado.lead{box-shadow:inset 0 0 0 2px var(--mostarda)}
+.lado .nm{font:400 20px/24px var(--display);text-transform:uppercase;letter-spacing:.02em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lado .js{font:500 12px/16px var(--sans);color:var(--ink-muted);min-height:16px}
+.lado .pt{display:block;width:100%;font:400 92px/1 var(--display);margin:6px 0 2px;user-select:none;-webkit-user-select:none}
+.lado .pt:active{transform:scale(.96)}
+.pts{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
+.pts button{min-height:46px;border-radius:10px;background:var(--surface-2);font:600 15px var(--sans);color:var(--ink)}
+.pts button.tr{background:var(--brand);color:var(--on-brand)}
+.pts button.mn{color:var(--ink-muted)}
+.trilha{display:grid;grid-template-columns:repeat(12,1fr);gap:2px;margin-top:4px}
+.trilha i{height:8px;border-radius:2px;background:var(--surface-2)}.trilha i.on{background:var(--mostarda)}
+.m11{position:absolute;top:-10px;left:50%;transform:translateX(-50%);background:var(--tijolo);color:#fff;border-radius:999px;font:600 11px/16px var(--sans);padding:2px 10px;white-space:nowrap}
+.vence{text-align:center;background:var(--brand-soft);border-radius:16px;padding:16px;margin-bottom:12px}
+.vence b{display:block;font:400 30px/34px var(--display);text-transform:uppercase}
+.dupla-l{display:flex;align-items:center;gap:10px;min-height:56px;border-top:1px solid var(--line)}
+.dupla-l:first-child{border-top:0}.dupla-l .what{flex:1}
+.dupla-l .wl{font:400 20px var(--display);white-space:nowrap}
+.dupla-l .wl small{font:600 12px var(--sans);color:var(--ink-muted);margin-left:2px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -273,6 +303,9 @@ nav.tabs::before{content:"";position:absolute;left:0;right:0;top:-6px;height:6px
 
   <!-- RANKING -->
   <section class="view" id="v-role"><h2>Ranking da casa</h2><div id="roleBox"></div></section>
+
+  <!-- TRUCO -->
+  <section class="view" id="v-truco"><div class="truco-top"><div><h2>Truco</h2><div class="naipes" aria-hidden="true">♠<span class="r">♥</span>♣<span class="r">♦</span></div></div><svg class="manilhas" viewBox="-6 -6 132 70" aria-hidden="true"><g transform="translate(4 6) rotate(-16 15 42)"><rect x="0" y="0" width="30" height="42" rx="4" fill="#FFFDF7" stroke="var(--ink)" stroke-width="1.8"/><text x="4.5" y="11" font-family="Anton,Impact,sans-serif" font-size="9.5" fill="var(--ink)">4</text><text x="15" y="31" text-anchor="middle" font-size="15" fill="var(--ink)">♣</text></g><g transform="translate(30 6) rotate(-5 15 42)"><rect x="0" y="0" width="30" height="42" rx="4" fill="#FFFDF7" stroke="var(--ink)" stroke-width="1.8"/><text x="4.5" y="11" font-family="Anton,Impact,sans-serif" font-size="9.5" fill="var(--tijolo)">7</text><text x="15" y="31" text-anchor="middle" font-size="15" fill="var(--tijolo)">♥</text></g><g transform="translate(56 6) rotate(6 15 42)"><rect x="0" y="0" width="30" height="42" rx="4" fill="#FFFDF7" stroke="var(--ink)" stroke-width="1.8"/><text x="4.5" y="11" font-family="Anton,Impact,sans-serif" font-size="9.5" fill="var(--ink)">A</text><text x="15" y="31" text-anchor="middle" font-size="15" fill="var(--ink)">♠</text></g><g transform="translate(82 6) rotate(17 15 42)"><rect x="0" y="0" width="30" height="42" rx="4" fill="#FFFDF7" stroke="var(--ink)" stroke-width="1.8"/><text x="4.5" y="11" font-family="Anton,Impact,sans-serif" font-size="9.5" fill="var(--tijolo)">7</text><text x="15" y="31" text-anchor="middle" font-size="15" fill="var(--tijolo)">♦</text></g></svg></div><div id="trucoBox"></div></section>
 
   <!-- HISTÓRICO (com números) -->
   <section class="view" id="v-hist">
@@ -318,6 +351,7 @@ nav.tabs::before{content:"";position:absolute;left:0;right:0;top:-6px;height:6px
 <nav class="tabs"><div class="in">
   <button class="on" data-v="hoje"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h12l-1.6 18H7.6z"/><path d="M6.6 9h10.8"/></svg>Hoje</button>
   <button data-v="role"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c.6-3.4 3-5.3 6-5.3s5.4 1.9 6 5.3"/><circle cx="17" cy="9" r="2.6"/><path d="M16.2 14.8c2.6.2 4.3 1.9 4.8 4.6"/></svg>Ranking</button>
+  <button data-v="truco"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3C8 7.5 4 10 4 13.5a4 4 0 0 0 7 2.6V17l-1.5 4h5L13 17v-.9a4 4 0 0 0 7-2.6C20 10 16 7.5 12 3z"/></svg>Truco</button>
   <button data-v="hist"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Histórico</button>
   <button data-v="aj"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Ajustes</button>
 </div></nav>
@@ -659,7 +693,7 @@ function go(v){
   view = v;
   document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on", s.id==="v-"+v));
   document.querySelectorAll("nav.tabs button").forEach(b=>b.classList.toggle("on", b.dataset.v===v));
-  if(v==="hist") renderHist(); if(v==="aj") renderAj(); if(v==="hoje") renderCounter(); if(v==="role") renderRole();
+  if(v==="hist") renderHist(); if(v==="aj") renderAj(); if(v==="hoje") renderCounter(); if(v==="role") renderRole(); if(v==="truco") renderTruco();
   window.scrollTo(0,0);
 }
 
@@ -771,6 +805,7 @@ const FB_V = "10.12.2";
 const CLOUD_OK = location.protocol === "https:" && !/claude/.test(location.hostname);
 let fs = null, auth = null, user = null, fbP = null;
 let membros = {}, noite = [], unsubM = null, unsubN = null, subDay = null, roleMsg = "";
+let TG = {duplas:{},partidas:{}}, unsubTD = null, unsubTP = null, tUndo = null;
 let estoque = {}, unsubE = null, unsubD = null, nomeHoje = "", histCache = "", openD = new Set();
 
 function loadScript(src){ return new Promise((ok,no)=>{ const s=document.createElement("script"); s.src=src; s.onload=ok; s.onerror=no; document.head.appendChild(s); }); }
@@ -873,7 +908,7 @@ function groupMembers(){
   return Object.entries(membros).map(([uid,m])=>({uid, nome:m.nome, eu:uid===user.uid})).sort((a,b)=>(b.eu-a.eu)||a.nome.localeCompare(b.nome,"pt-BR"));
 }
 
-function stopListeners(){ [unsubM,unsubN,unsubE,unsubD].forEach(f=>{ if(f) f(); }); unsubM=unsubN=unsubE=unsubD=null; membros={}; noite=[]; estoque={}; nomeHoje=""; subDay=null; histCache=""; }
+function stopListeners(){ [unsubM,unsubN,unsubE,unsubD,unsubTD,unsubTP].forEach(f=>{ if(f) f(); }); unsubM=unsubN=unsubE=unsubD=unsubTD=unsubTP=null; TG={duplas:{},partidas:{}}; membros={}; noite=[]; estoque={}; nomeHoje=""; subDay=null; histCache=""; }
 function listenGroup(){
   stopListeners();
   const g = S.settings.grupo; if (!g || !user) { if(view==="role") renderRole(); return; }
@@ -891,6 +926,8 @@ function listenGroup(){
     if (novos) { save(); renderCounter(true); showToast(`${novos} registro${novos>1?"s":""} dividido${novos>1?"s":""} com você`); lastAdded=lastDeleted=null; }
     if (view==="role") renderRole();
   }, ()=>{});
+  unsubTD = fs.collection(`grupos/${g}/duplas`).onSnapshot(s=>{ TG.duplas={}; s.forEach(d=>TG.duplas[d.id]=d.data()); if (view==="truco") renderTruco(); }, ()=>{});
+  unsubTP = fs.collection(`grupos/${g}/partidas`).where("dia",">=",subDay.slice(0,7)+"-01").onSnapshot(s=>{ TG.partidas={}; s.forEach(d=>TG.partidas[d.id]=d.data()); if (view==="truco") renderTruco(); }, ()=>{});
   unsubE = fs.collection(`grupos/${g}/estoque`).onSnapshot(s=>{ estoque={}; s.forEach(d=>estoque[d.id]=d.data()); if (view==="role") renderRole(); }, ()=>{});
   unsubD = fs.doc(`grupos/${g}/noites/${subDay}`).onSnapshot(d=>{
     nomeHoje = (d.exists && d.data().nome) || "";
@@ -1145,6 +1182,112 @@ function authErro(e){
 }
 if (S.settings.uid && CLOUD_OK) window.addEventListener("load", ()=>{ fbInit().catch(()=>{}); });
 window.addEventListener("online", ()=>{ if (user) syncPessoal(); });
+
+// ================= TRUCO =================
+const tGrupo = () => !!(user && S.settings.grupo && fs);
+function tLocal(){ if(!S.truco || typeof S.truco!=="object") S.truco={duplas:{},partidas:{}}; S.truco.duplas ||= {}; S.truco.partidas ||= {}; return S.truco; }
+const TT = () => tGrupo() ? TG : tLocal();
+const gPath = c => `grupos/${S.settings.grupo}/${c}`;
+function dNome(id){ const d=TT().duplas[id]; return d ? d.nome : "?"; }
+function dJog(id){ const d=TT().duplas[id]; return d ? [d.j1,d.j2].filter(Boolean).join(" & ") : ""; }
+function tSalvar(col, id, data){
+  if (tGrupo()) fs.doc(`${gPath(col)}/${id}`).set(data).catch(()=>showToast("Não foi possível salvar. Verifique a conexão."));
+  else { tLocal()[col][id] = data; save(); }
+  renderTruco();
+}
+function tApagar(col, id){
+  if (tGrupo()) fs.doc(`${gPath(col)}/${id}`).delete().catch(()=>{});
+  else { delete tLocal()[col][id]; save(); }
+  renderTruco();
+}
+function novaDupla(){
+  const nomes = [...new Set([S.settings.apelido, ...Object.values(membros||{}).map(m=>m.nome)].filter(Boolean))];
+  sheet("Nova dupla", "", "Criar dupla", ()=>{
+    const nome=$("dNome").value.trim().slice(0,30), j1=$("dJ1").value.trim().slice(0,20), j2=$("dJ2").value.trim().slice(0,20);
+    if(!nome){ $("dNome").focus(); return false; }
+    tSalvar("duplas", uidGen(), { nome, j1, j2, t:Date.now() }); return true;
+  }, `<div class="field"><label for="dNome">Nome da dupla</label><input id="dNome" maxlength="30" placeholder="Ex.: Gringos"></div>
+      <div class="field"><label for="dJ1">Jogador 1</label><input id="dJ1" maxlength="20" list="dLista" value="${esc(S.settings.apelido||"")}"></div>
+      <div class="field"><label for="dJ2">Jogador 2</label><input id="dJ2" maxlength="20" list="dLista" placeholder="Ex.: Raposo"></div>
+      <datalist id="dLista">${nomes.map(n=>`<option value="${esc(n)}">`).join("")}</datalist>`);
+}
+function novaPartida(a, b){
+  const ds = Object.entries(TT().duplas).sort((x,y)=>x[1].nome.localeCompare(y[1].nome,"pt-BR"));
+  if (ds.length < 2) { showToast("Crie pelo menos duas duplas."); return; }
+  if (a && b) { tSalvar("partidas", uidGen(), { dia:dayKey(Date.now()), t:Date.now(), a, b, pa:0, pb:0, fim:false, venc:"" }); return; }
+  const op = sel => ds.map(([id,d])=>`<option value="${esc(id)}" ${id===sel?"selected":""}>${esc(d.nome)}</option>`).join("");
+  sheet("Nova partida", "Jogo até 12 pontos.", "Começar", ()=>{
+    const x=$("pA").value, y=$("pB").value;
+    if (x===y){ $("pErr").textContent="Escolha duas duplas diferentes."; return false; }
+    novaPartida(x,y); return true;
+  }, `<div class="field"><label for="pA">Dupla 1</label><select id="pA">${op(ds[0][0])}</select></div>
+      <div class="field"><label for="pB">Dupla 2</label><select id="pB">${op(ds[1][0])}</select></div><div class="err" id="pErr"></div>`);
+}
+async function ponto(pid, lado, v){
+  const key = lado==="a" ? "pa" : "pb";
+  const calc = d => { if (d.fim && v>0) return null; const nv = Math.max(0, Math.min(12, d[key]+v)); const up = {[key]:nv}; if (nv>=12){ up.fim=true; up.venc=d[lado]; up.tf=Date.now(); } else if (d.fim){ up.fim=false; up.venc=""; } return up; };
+  let up = null;
+  if (tGrupo()) {
+    const ref = fs.doc(`${gPath("partidas")}/${pid}`);
+    try { await fs.runTransaction(async tx=>{ const d=(await tx.get(ref)).data(); if(!d) return; up = calc(d); if(up) tx.update(ref, up); }); }
+    catch(e){ showToast("Não foi possível marcar. Verifique a conexão."); return; }
+  } else {
+    const d = tLocal().partidas[pid]; if(!d) return; up = calc(d); if(up){ Object.assign(d, up); save(); }
+  }
+  if (!up) return;
+  buzz(up.fim ? [60,40,120] : 12);
+  if (v>0) tUndo = { pid, lado, v };
+  if (up.fim) showToast(`${dNome(up.venc)} ganhou a partida!`);
+  renderTruco();
+}
+function placarNoite(parts){
+  const st = {};
+  parts.filter(p=>p.fim).forEach(p=>{
+    [["a","pa"],["b","pb"]].forEach(([l,k])=>{ const id=p[l]; st[id] ||= {v:0,d:0,pts:0}; st[id].pts += p[k]; if(p.venc===id) st[id].v++; else st[id].d++; });
+  });
+  return Object.entries(st).sort((x,y)=>y[1].v-x[1].v || y[1].pts-x[1].pts);
+}
+function renderTruco(){
+  const box = $("trucoBox"); if (!box) return;
+  const T = TT(), hoje = dayKey(Date.now());
+  const parts = Object.entries(T.partidas).map(([id,p])=>({...p,id})).sort((a,b)=>b.t-a.t);
+  const deHoje = parts.filter(p=>p.dia===hoje);
+  const atual = deHoje.find(p=>!p.fim) || deHoje[0];
+  const ds = Object.entries(T.duplas).sort((x,y)=>x[1].nome.localeCompare(y[1].nome,"pt-BR"));
+  let h = "";
+  if (!tGrupo() && S.settings.grupo) h += `<div class="note">Conectando ao grupo… enquanto isso, o placar fica só neste aparelho.</div>`;
+  if (atual) {
+    const lado = (l,k) => { const id=atual[l], pt=atual[k], outro=atual[k==="pa"?"pb":"pa"];
+      return `<div class="lado ${pt>outro?"lead":""}">${pt===11&&!atual.fim?`<span class="m11">${outro===11?"Mão de ferro":"Mão de 11"}</span>`:""}
+        <div class="nm">${esc(dNome(id))}</div><div class="js">${esc(dJog(id))}</div>
+        <button class="pt" data-pt="${l}" data-v="1" aria-label="Mais um ponto para ${esc(dNome(id))}">${pt}</button>
+        <div class="trilha">${Array.from({length:12},(_,i)=>`<i class="${i<pt?"on":""}"></i>`).join("")}</div>
+        <div class="pts"><button data-pt="${l}" data-v="1">+1</button><button class="tr" data-pt="${l}" data-v="3">+3<small>truco</small></button><button data-pt="${l}" data-v="6">+6<small>seis</small></button><button data-pt="${l}" data-v="9">+9<small>nove</small></button><button data-pt="${l}" data-v="12">+12<small>doze</small></button><button class="mn" data-pt="${l}" data-v="-1" aria-label="Tirar um ponto">−1</button></div></div>`; };
+    if (atual.fim) h += `<div class="vence"><svg class="fichinha" viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="21" fill="var(--verde)" stroke="var(--ink)" stroke-width="2"/><rect x="20.5" y="1" width="5" height="7" rx="1" fill="#FFF8E7" transform="rotate(0 23 23)"/><rect x="20.5" y="1" width="5" height="7" rx="1" fill="#FFF8E7" transform="rotate(45 23 23)"/><rect x="20.5" y="1" width="5" height="7" rx="1" fill="#FFF8E7" transform="rotate(90 23 23)"/><rect x="20.5" y="1" width="5" height="7" rx="1" fill="#FFF8E7" transform="rotate(135 23 23)"/><rect x="20.5" y="1" width="5" height="7" rx="1" fill="#FFF8E7" transform="rotate(180 23 23)"/><rect x="20.5" y="1" width="5" height="7" rx="1" fill="#FFF8E7" transform="rotate(225 23 23)"/><rect x="20.5" y="1" width="5" height="7" rx="1" fill="#FFF8E7" transform="rotate(270 23 23)"/><rect x="20.5" y="1" width="5" height="7" rx="1" fill="#FFF8E7" transform="rotate(315 23 23)"/><circle cx="23" cy="23" r="11" fill="#FFF8E7" stroke="var(--ink)" stroke-width="1.6"/><text x="23" y="27" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="10" fill="#1F1A14">12</text></svg><div><span class="sub">Partida encerrada · ${atual.pa} x ${atual.pb}</span><b>${esc(dNome(atual.venc))} venceu</b></div><svg class="dados" viewBox="0 0 70 40" aria-hidden="true"><g transform="rotate(-12 18 20)"><rect x="4" y="6" width="28" height="28" rx="6" fill="var(--tijolo)" stroke="var(--ink)" stroke-width="2"/><circle cx="12" cy="14" r="2.6" fill="#FFF8E7"/><circle cx="18" cy="20" r="2.6" fill="#FFF8E7"/><circle cx="24" cy="26" r="2.6" fill="#FFF8E7"/></g><g transform="rotate(14 50 20)"><rect x="36" y="6" width="28" height="28" rx="6" fill="#FFFDF7" stroke="var(--ink)" stroke-width="2"/><circle cx="44" cy="14" r="2.6" fill="var(--ink)"/><circle cx="56" cy="14" r="2.6" fill="var(--ink)"/><circle cx="44" cy="26" r="2.6" fill="var(--ink)"/><circle cx="56" cy="26" r="2.6" fill="var(--ink)"/></g></svg></div>`;
+    h += `<div class="placar">${lado("a","pa")}${lado("b","pb")}</div>`;
+    h += atual.fim
+      ? `<button class="btn primary" id="tRev">Revanche</button><button class="btn" id="tNova">Outra partida</button>`
+      : `<button class="btn" id="tUndo" ${tUndo&&tUndo.pid===atual.id?"":"disabled"}>Desfazer último ponto</button><button class="linkbtn" id="tNova">Começar outra partida</button>`;
+  } else {
+    h += `<div class="vazio-j"><svg class="dados" viewBox="0 0 70 40" aria-hidden="true"><g transform="rotate(-12 18 20)"><rect x="4" y="6" width="28" height="28" rx="6" fill="var(--tijolo)" stroke="var(--ink)" stroke-width="2"/><circle cx="12" cy="14" r="2.6" fill="#FFF8E7"/><circle cx="18" cy="20" r="2.6" fill="#FFF8E7"/><circle cx="24" cy="26" r="2.6" fill="#FFF8E7"/></g><g transform="rotate(14 50 20)"><rect x="36" y="6" width="28" height="28" rx="6" fill="#FFFDF7" stroke="var(--ink)" stroke-width="2"/><circle cx="44" cy="14" r="2.6" fill="var(--ink)"/><circle cx="56" cy="14" r="2.6" fill="var(--ink)"/><circle cx="44" cy="26" r="2.6" fill="var(--ink)"/><circle cx="56" cy="26" r="2.6" fill="var(--ink)"/></g></svg></div><p class="lead" style="text-align:center">Escolha duas duplas e acompanhe a partida ao vivo${S.settings.grupo?", com o placar aparecendo para toda a casa":""}.</p>`;
+    h += ds.length>=2 ? `<button class="btn primary" id="tNova">Nova partida</button>` : `<button class="btn primary" id="tDupla1">Criar dupla</button>`;
+  }
+  const pn = placarNoite(deHoje);
+  if (pn.length) h += `<h2>Placar da noite</h2><div class="card">${pn.map(([id,r],i)=>`<div class="dupla-l"><span class="pos ${i===0?"p1":""}">${String(i+1).padStart(2,"0")}</span><span class="what">${esc(dNome(id))}<small style="display:block;color:var(--ink-muted)">${esc(dJog(id))} · ${r.pts} pontos</small></span><span class="wl">${r.v}<small>V</small> ${r.d}<small>D</small></span></div>`).join("")}</div>`;
+  const fins = deHoje.filter(p=>p.fim);
+  if (fins.length) h += `<details class="box"><summary>Partidas de hoje (${fins.length})</summary><div class="in">${fins.map(p=>`<div class="row"><span class="time">${hhmm(p.tf||p.t)}</span><span class="what">${esc(dNome(p.a))} <b>${p.pa} x ${p.pb}</b> ${esc(dNome(p.b))}</span><button class="del" data-tdel="${p.id}" aria-label="Apagar partida"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>`).join("")}</div></details>`;
+  const mes = placarNoite(parts);
+  if (mes.length) { const mk=hoje.slice(0,7).split("-").map(Number); h += `<details class="box"><summary>Ranking de ${new Date(mk[0],mk[1]-1,1).toLocaleDateString("pt-BR",{month:"long"})}</summary><div class="in">${mes.map(([id,r],i)=>`<div class="dupla-l"><span class="pos ${i===0?"p1":""}">${String(i+1).padStart(2,"0")}</span><span class="what">${esc(dNome(id))}</span><span class="wl">${r.v}<small>V</small> ${r.d}<small>D</small></span></div>`).join("")}</div></details>`; }
+  h += `<details class="box"><summary>Duplas (${ds.length})</summary><div class="in">${ds.length?ds.map(([id,d])=>`<div class="dupla-l"><span class="what"><b>${esc(d.nome)}</b><small style="display:block;color:var(--ink-muted)">${esc([d.j1,d.j2].filter(Boolean).join(" & "))}</small></span><button class="del" data-ddel="${id}" aria-label="Apagar dupla"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>`).join(""):`<div class="hint">Nenhuma dupla ainda.</div>`}<button class="btn" id="tDupla" style="margin:12px 0 0">Nova dupla</button></div></details>`;
+  box.innerHTML = h;
+  box.querySelectorAll("[data-pt]").forEach(b=>b.onclick=()=>ponto(atual.id, b.dataset.pt, +b.dataset.v));
+  const on = (id,f)=>{ const el=$(id); if(el) el.onclick=f; };
+  on("tNova", ()=>novaPartida()); on("tRev", ()=>novaPartida(atual.a, atual.b));
+  on("tDupla", novaDupla); on("tDupla1", novaDupla);
+  on("tUndo", ()=>{ if(tUndo){ const u=tUndo; tUndo=null; ponto(u.pid, u.lado, -u.v); } });
+  box.querySelectorAll("[data-ddel]").forEach(b=>b.onclick=()=>sheet("Apagar dupla?", dNome(b.dataset.ddel), "Apagar", ()=>{ tApagar("duplas", b.dataset.ddel); }));
+  box.querySelectorAll("[data-tdel]").forEach(b=>b.onclick=()=>sheet("Apagar partida?", "O resultado sai do placar.", "Apagar", ()=>{ tApagar("partidas", b.dataset.tdel); }));
+}
 
 applyTheme(); syncFrac(); save(); renderAll();
 })();
