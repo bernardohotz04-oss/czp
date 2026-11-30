@@ -30,15 +30,18 @@ service cloud.firestore {
         allow delete: if signed() && request.auth.uid == uid;
       }
 
-      // copos do rolê: todo membro lê, cada um mexe só nos seus
+      // registros do ranking: todo membro lê
       match /registros/{id} {
         allow read: if member(g);
+        // cada um registra o próprio copo, ou a parte de outro morador numa bebida dividida
         allow create, update: if member(g)
-          && request.resource.data.uid == request.auth.uid
+          && (request.resource.data.uid == request.auth.uid
+              || (request.resource.data.por == request.auth.uid
+                  && exists(/databases/$(database)/documents/grupos/$(g)/membros/$(request.resource.data.uid))))
           && request.resource.data.vol is number && request.resource.data.vol <= 5000
           && request.resource.data.g is number && request.resource.data.g <= 1000
           && request.resource.data.dia is string;
-        allow delete: if member(g) && resource.data.uid == request.auth.uid;
+        allow delete: if member(g) && (resource.data.uid == request.auth.uid || resource.data.get('por', '') == request.auth.uid);
       }
     }
   }
