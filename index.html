@@ -1105,6 +1105,7 @@ function renderRole(){
       ${est.length?est.map(([id,it])=>`<div class="est ${it.qtd<=3?"low":""}"><span class="what">${esc(estoqueNome(it))}</span><button data-est="${id}" data-d="-1" aria-label="Menos um">−</button><b>${nf1.format(it.qtd)}</b><button data-est="${id}" data-d="1" aria-label="Mais um">+</button></div>`).join(""):`<div class="hint">Registre a compra da casa e o app desconta sozinho a cada bebida igual.</div>`}
       <button class="btn" id="rCompra" style="margin:12px 0 0">Adicionar compra</button>
     </div></details>
+    ${membrosHTML(D)}
     <details class="box" data-k="hist"><summary>Noites anteriores</summary><div class="in" id="roleHist"></div></details>
     <details class="box" data-k="conta"><summary>Grupo e conta</summary><div class="in">
       <div class="code">CZP-${esc(S.settings.grupo)}</div><div class="sub" style="margin-bottom:12px">Envie este código aos amigos</div>
@@ -1126,6 +1127,12 @@ function renderRole(){
   $("rComp").onchange = e=>{ S.settings.compartilhar = e.target.checked; save(); };
   $("rSairG").onclick = ()=>sheet("Sair do grupo?","Seus registros continuam no seu histórico. Você pode voltar com o código.","Sair do grupo",sairGrupo);
   $("rSairC").onclick = ()=>{ stopListeners(); auth.signOut(); S.settings.uid=null; save(); };
+}
+function membrosHTML(D){
+  const hoje = {}; D.linhas.forEach(p=>hoje[p.u]=p.ml);
+  const lista = Object.entries(membros).map(([u,m])=>({u, nome:m.nome||"?", entrou:m.entrou})).sort((a,b)=>(b.u===user.uid)-(a.u===user.uid) || a.nome.localeCompare(b.nome,"pt-BR"));
+  const data = v => { try { const d = v && v.toDate ? v.toDate() : (typeof v==="number" ? new Date(v) : null); return d ? d.toLocaleDateString("pt-BR",{day:"numeric",month:"short"}).replace(/\./g,"") : ""; } catch(e){ return ""; } };
+  return `<details class="box" data-k="membros"><summary>Membros do grupo <span style="color:var(--ink-muted);font-weight:500;margin-left:auto;margin-right:12px">${lista.length}</span></summary><div class="in">${lista.map(m=>`<div class="dupla-l"><span class="pos ${m.u===user.uid?"p1":""}" style="font-size:16px">${esc(m.nome.charAt(0).toUpperCase())}</span><span class="what"><b>${esc(m.nome)}</b>${m.u===user.uid?' <small class="voce">você</small>':""}<small style="display:block;color:var(--ink-muted)">${data(m.entrou)?"Entrou em "+data(m.entrou):"Membro"}${hoje[m.u]!=null?` · hoje ${nf0.format(hoje[m.u])} ml`:""}</small></span></div>`).join("")}</div></details>`;
 }
 function rankingData(){
   const pessoas = {};
