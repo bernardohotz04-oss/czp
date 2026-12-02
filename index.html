@@ -290,6 +290,15 @@ nav.tabs button.on .ac{fill:var(--mostarda);stroke:currentColor}
 .gchips{margin-bottom:var(--space-2)}
 .gchips .chip{max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #gMais{color:var(--ink-muted);border:1px dashed var(--line);background:transparent}
+
+/* ===== sinuca ===== */
+.bolas{width:120px;height:66px;margin-top:28px}
+.bolas-b{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}
+.bolas-b button{min-height:46px;border-radius:10px;background:var(--surface-2);display:grid;place-items:center}
+.bolas-b button i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--b);border:2px solid var(--ink);font:400 14px var(--display);font-style:normal;color:#1F1608;box-shadow:inset 0 0 0 5px var(--b),inset 0 0 0 30px #FFFDF6}
+.bolas-b button:active{transform:scale(.94)}
+.bolas-b .mn{font:600 14px var(--sans);color:var(--ink-muted)}
+.mlist label span small{font-weight:500}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -336,7 +345,7 @@ nav.tabs button.on .ac{fill:var(--mostarda);stroke:currentColor}
   <section class="view" id="v-role"><h2>Ranking da casa</h2><div id="roleBox"></div></section>
 
   <!-- TRUCO -->
-  <section class="view" id="v-truco"><div class="truco-top"><div><h2>Truco</h2><div class="naipes" aria-hidden="true">♠<span class="r">♥</span>♣<span class="r">♦</span></div></div><svg class="manilhas" viewBox="-6 -6 132 70" aria-hidden="true"><g transform="translate(4 6) rotate(-16 15 42)"><rect x="0" y="0" width="30" height="42" rx="4" fill="#FFFDF7" stroke="var(--ink)" stroke-width="1.8"/><text x="4.5" y="11" font-family="Anton,Impact,sans-serif" font-size="9.5" fill="var(--ink)">4</text><text x="15" y="31" text-anchor="middle" font-size="15" fill="var(--ink)">♣</text></g><g transform="translate(30 6) rotate(-5 15 42)"><rect x="0" y="0" width="30" height="42" rx="4" fill="#FFFDF7" stroke="var(--ink)" stroke-width="1.8"/><text x="4.5" y="11" font-family="Anton,Impact,sans-serif" font-size="9.5" fill="var(--tijolo)">7</text><text x="15" y="31" text-anchor="middle" font-size="15" fill="var(--tijolo)">♥</text></g><g transform="translate(56 6) rotate(6 15 42)"><rect x="0" y="0" width="30" height="42" rx="4" fill="#FFFDF7" stroke="var(--ink)" stroke-width="1.8"/><text x="4.5" y="11" font-family="Anton,Impact,sans-serif" font-size="9.5" fill="var(--ink)">A</text><text x="15" y="31" text-anchor="middle" font-size="15" fill="var(--ink)">♠</text></g><g transform="translate(82 6) rotate(17 15 42)"><rect x="0" y="0" width="30" height="42" rx="4" fill="#FFFDF7" stroke="var(--ink)" stroke-width="1.8"/><text x="4.5" y="11" font-family="Anton,Impact,sans-serif" font-size="9.5" fill="var(--tijolo)">7</text><text x="15" y="31" text-anchor="middle" font-size="15" fill="var(--tijolo)">♦</text></g></svg></div><div id="trucoBox"></div></section>
+  <section class="view" id="v-truco"><div class="truco-top"><div><h2>Jogos</h2><div class="naipes" aria-hidden="true">♠<span class="r">♥</span>♣<span class="r">♦</span></div></div><svg class="bolas" viewBox="0 0 120 66" aria-hidden="true"><g transform="translate(66 8)"><circle cx="24" cy="24" r="23" fill="#1F1608" stroke="var(--ink)" stroke-width="2"/><circle cx="20" cy="20" r="10" fill="#FFFDF6"/><text x="20" y="25" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="14" fill="#1F1608">8</text><path d="M10 12a16 16 0 0 1 9-6" stroke="#FFFDF6" stroke-width="2.4" stroke-linecap="round" opacity=".5" fill="none"/></g><g transform="translate(26 22)"><circle cx="18" cy="18" r="17" fill="#D62828" stroke="var(--ink)" stroke-width="2"/><circle cx="16" cy="15" r="7.5" fill="#FFFDF6"/><text x="16" y="19" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="11" fill="#1F1608">3</text></g><g transform="translate(4 40)"><circle cx="10" cy="10" r="9" fill="#FFFDF6" stroke="var(--ink)" stroke-width="2"/></g></svg><svg class="manilhas" viewBox="-6 -6 132 70" aria-hidden="true"><g transform="translate(4 6) rotate(-16 15 42)"><rect x="0" y="0" width="30" height="42" rx="4" fill="#FFFDF7" stroke="var(--ink)" stroke-width="1.8"/><text x="4.5" y="11" font-family="Anton,Impact,sans-serif" font-size="9.5" fill="var(--ink)">4</text><text x="15" y="31" text-anchor="middle" font-size="15" fill="var(--ink)">♣</text></g><g transform="translate(30 6) rotate(-5 15 42)"><rect x="0" y="0" width="30" height="42" rx="4" fill="#FFFDF7" stroke="var(--ink)" stroke-width="1.8"/><text x="4.5" y="11" font-family="Anton,Impact,sans-serif" font-size="9.5" fill="var(--tijolo)">7</text><text x="15" y="31" text-anchor="middle" font-size="15" fill="var(--tijolo)">♥</text></g><g transform="translate(56 6) rotate(6 15 42)"><rect x="0" y="0" width="30" height="42" rx="4" fill="#FFFDF7" stroke="var(--ink)" stroke-width="1.8"/><text x="4.5" y="11" font-family="Anton,Impact,sans-serif" font-size="9.5" fill="var(--ink)">A</text><text x="15" y="31" text-anchor="middle" font-size="15" fill="var(--ink)">♠</text></g><g transform="translate(82 6) rotate(17 15 42)"><rect x="0" y="0" width="30" height="42" rx="4" fill="#FFFDF7" stroke="var(--ink)" stroke-width="1.8"/><text x="4.5" y="11" font-family="Anton,Impact,sans-serif" font-size="9.5" fill="var(--tijolo)">7</text><text x="15" y="31" text-anchor="middle" font-size="15" fill="var(--tijolo)">♦</text></g></svg></div><div class="seg" id="jogoSeg" style="margin:4px 0 16px"><button data-j="truco">Truco</button><button data-j="sinuca">Sinuca</button></div><div id="trucoBox"></div></section>
 
   <!-- HISTÓRICO (com números) -->
   <section class="view" id="v-hist">
@@ -381,7 +390,7 @@ nav.tabs button.on .ac{fill:var(--mostarda);stroke:currentColor}
 <nav class="tabs"><div class="in">
   <button class="on" data-v="hoje"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path class="ac" d="M6.7 9h10.6l-1.1 12H7.8z"/><path d="M6 4h12l-1.6 17H7.6z"/><path d="M5.6 5.2C5.2 3.2 7.4 2 9 3c.9-1.5 3.6-1.6 4.6-.2 1.2-1.2 3.8-.8 4.3.8 1.2.1 1.4 2 .2 2.4H6.4" fill="var(--surface-1)"/></svg>Hoje</button>
   <button data-v="role"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="ac" d="M9 9h6v12H9z"/><path d="M3 14h6v7H3zM15 12h6v9h-6z"/><path d="M12 2.5l1 2 2.2.3-1.6 1.5.4 2.2-2-1-2 1 .4-2.2-1.6-1.5 2.2-.3z"/></svg>Ranking</button>
-  <button data-v="truco"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path class="ac" d="M12 3C8 7.5 4 10 4 13.5a4 4 0 0 0 7 2.6V17l-1.5 4h5L13 17v-.9a4 4 0 0 0 7-2.6C20 10 16 7.5 12 3z"/></svg>Truco</button>
+  <button data-v="truco"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path class="ac" d="M12 3C8 7.5 4 10 4 13.5a4 4 0 0 0 7 2.6V17l-1.5 4h5L13 17v-.9a4 4 0 0 0 7-2.6C20 10 16 7.5 12 3z"/></svg>Jogos</button>
   <button data-v="hist"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path class="ac" d="M9 4h2v16H9z"/><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Histórico</button>
   <button data-v="aj"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Ajustes</button>
 </div></nav>
@@ -884,7 +893,7 @@ const FB_V = "10.12.2";
 const CLOUD_OK = location.protocol === "https:" && !/claude/.test(location.hostname);
 let fs = null, auth = null, user = null, fbP = null;
 let membros = {}, noite = [], unsubM = null, unsubN = null, subDay = null, roleMsg = "";
-let TG = {duplas:{},partidas:{}}, unsubTD = null, unsubTP = null, tUndo = null;
+let TG = {duplas:{},partidas:{},sinuca:{}}, unsubTD = null, unsubTP = null, unsubTS = null, tUndo = null, sUndo = null;
 let unsubG = null;
 const destinos = () => { const ok = meusGrupos().map(g=>g.code); let d = (Array.isArray(S.settings.destinos)?S.settings.destinos:[]).filter(c=>ok.includes(c)); if (!d.length && S.settings.grupo) d = [S.settings.grupo]; return d; };
 const gruposDe = e => Array.isArray(e.pubGs) ? e.pubGs : (e.pubG ? [e.pubG] : (e.pub && S.settings.grupo ? [S.settings.grupo] : []));
@@ -1010,7 +1019,7 @@ function groupMembers(){
   return Object.entries(membros).map(([uid,m])=>({uid, nome:m.nome, eu:uid===user.uid})).sort((a,b)=>(b.eu-a.eu)||a.nome.localeCompare(b.nome,"pt-BR"));
 }
 
-function stopListeners(){ [unsubM,unsubN,unsubE,unsubD,unsubTD,unsubTP,unsubG].forEach(f=>{ if(f) f(); }); unsubM=unsubN=unsubE=unsubD=unsubTD=unsubTP=unsubG=null; TG={duplas:{},partidas:{}}; membros={}; noite=[]; estoque={}; nomeHoje=""; subDay=null; histCache=""; }
+function stopListeners(){ [unsubM,unsubN,unsubE,unsubD,unsubTD,unsubTP,unsubTS,unsubG].forEach(f=>{ if(f) f(); }); unsubM=unsubN=unsubE=unsubD=unsubTD=unsubTP=unsubTS=unsubG=null; TG={duplas:{},partidas:{},sinuca:{}}; membros={}; noite=[]; estoque={}; nomeHoje=""; subDay=null; histCache=""; }
 function listenGroup(){
   stopListeners();
   const g = S.settings.grupo; if (!g || !user) { if(view==="role") renderRole(); return; }
@@ -1029,6 +1038,7 @@ function listenGroup(){
     if (view==="role") renderRole();
   }, ()=>{});
   unsubTD = fs.collection(`grupos/${g}/duplas`).onSnapshot(s=>{ TG.duplas={}; s.forEach(d=>TG.duplas[d.id]=d.data()); if (view==="truco") renderTruco(); }, ()=>{});
+  unsubTS = fs.collection(`grupos/${g}/sinuca`).where("dia",">=",subDay.slice(0,7)+"-01").onSnapshot(s=>{ TG.sinuca={}; s.forEach(d=>TG.sinuca[d.id]=d.data()); if (view==="truco") renderTruco(); }, ()=>{});
   unsubTP = fs.collection(`grupos/${g}/partidas`).where("dia",">=",subDay.slice(0,7)+"-01").onSnapshot(s=>{ TG.partidas={}; s.forEach(d=>TG.partidas[d.id]=d.data()); if (view==="truco") renderTruco(); }, ()=>{});
   unsubG = fs.doc(`grupos/${g}`).onSnapshot(d=>{ const item = meusGrupos().find(x=>x.code===g); if (item && d.exists && d.data().nome && item.nome!==d.data().nome) { item.nome = d.data().nome; save(); renderCounter(); if (view==="role") renderRole(); } }, ()=>{});
   unsubE = fs.collection(`grupos/${g}/estoque`).onSnapshot(s=>{ estoque={}; s.forEach(d=>estoque[d.id]=d.data()); if (view==="role") renderRole(); }, ()=>{});
@@ -1384,7 +1394,7 @@ window.addEventListener("online", ()=>{ if (user) syncPessoal(); });
 
 // ================= TRUCO =================
 const tGrupo = () => !!(user && S.settings.grupo && fs);
-function tLocal(){ if(!S.truco || typeof S.truco!=="object") S.truco={duplas:{},partidas:{}}; S.truco.duplas ||= {}; S.truco.partidas ||= {}; return S.truco; }
+function tLocal(){ if(!S.truco || typeof S.truco!=="object") S.truco={duplas:{},partidas:{},sinuca:{}}; S.truco.duplas ||= {}; S.truco.partidas ||= {}; S.truco.sinuca ||= {}; return S.truco; }
 const TT = () => tGrupo() ? TG : tLocal();
 const gPath = c => `grupos/${S.settings.grupo}/${c}`;
 function dNome(id){ const d=TT().duplas[id]; return d ? d.nome : "?"; }
@@ -1401,13 +1411,13 @@ function tApagar(col, id){
 }
 function novaDupla(){
   const nomes = [...new Set([S.settings.apelido, ...Object.values(membros||{}).map(m=>m.nome)].filter(Boolean))];
-  sheet("Nova dupla", "", "Criar dupla", ()=>{
+  sheet("Novo jogador ou dupla", "", "Criar", ()=>{
     const nome=$("dNome").value.trim().slice(0,30), j1=$("dJ1").value.trim().slice(0,20), j2=$("dJ2").value.trim().slice(0,20);
     if(!nome){ $("dNome").focus(); return false; }
     tSalvar("duplas", uidGen(), { nome, j1, j2, t:Date.now() }); return true;
-  }, `<div class="field"><label for="dNome">Nome da dupla</label><input id="dNome" maxlength="30" placeholder="Ex.: Gringos"></div>
+  }, `<div class="field"><label for="dNome">Nome (jogador ou dupla)</label><input id="dNome" maxlength="30" placeholder="Ex.: Simão ou Gringos"></div>
       <div class="field"><label for="dJ1">Jogador 1</label><input id="dJ1" maxlength="20" list="dLista" value="${esc(S.settings.apelido||"")}"></div>
-      <div class="field"><label for="dJ2">Jogador 2</label><input id="dJ2" maxlength="20" list="dLista" placeholder="Ex.: Raposo"></div>
+      <div class="field"><label for="dJ2">Jogador 2 <span style="font-weight:500;color:var(--ink-muted)">(vazio para jogar sozinho)</span></label><input id="dJ2" maxlength="20" list="dLista" placeholder="Ex.: Raposo"></div>
       <datalist id="dLista">${nomes.map(n=>`<option value="${esc(n)}">`).join("")}</datalist>`);
 }
 function novaPartida(a, b){
@@ -1448,6 +1458,11 @@ function placarNoite(parts){
 }
 function renderTruco(){
   const box = $("trucoBox"); if (!box) return;
+  const jogo = S.settings.jogo === "sinuca" ? "sinuca" : "truco";
+  [...$("jogoSeg").children].forEach(b=>b.classList.toggle("on", b.dataset.j===jogo));
+  document.querySelector("#v-truco .manilhas").style.display = jogo==="truco" ? "" : "none";
+  document.querySelector("#v-truco .bolas").style.display = jogo==="sinuca" ? "" : "none";
+  if (jogo === "sinuca") return renderSinuca(box);
   const T = TT(), hoje = dayKey(Date.now());
   const parts = Object.entries(T.partidas).map(([id,p])=>({...p,id})).sort((a,b)=>b.t-a.t);
   const deHoje = parts.filter(p=>p.dia===hoje);
@@ -1487,6 +1502,77 @@ function renderTruco(){
   box.querySelectorAll("[data-ddel]").forEach(b=>b.onclick=()=>sheet("Apagar dupla?", dNome(b.dataset.ddel), "Apagar", ()=>{ tApagar("duplas", b.dataset.ddel); }));
   box.querySelectorAll("[data-tdel]").forEach(b=>b.onclick=()=>sheet("Apagar partida?", "O resultado sai do placar.", "Apagar", ()=>{ tApagar("partidas", b.dataset.tdel); }));
 }
+
+// ================= SINUCA =================
+// contador simples: cada partida tem um vencedor; jogadores individuais ou duplas
+$("jogoSeg").addEventListener("click", e=>{ const b=e.target.closest("button"); if(!b) return; S.settings.jogo=b.dataset.j; save(); renderTruco(); });
+function sinucaMesa(deHoje){
+  const m = S.settings.sinucaMesa, D = TT().duplas;
+  if (m && D[m.a] && D[m.b] && m.dia===dayKey(Date.now())) return m;
+  const u = deHoje[0]; return u && D[u.a] && D[u.b] ? { a:u.a, b:u.b } : null;
+}
+function escolherMesa(){
+  const ds = Object.entries(TT().duplas).sort((x,y)=>x[1].nome.localeCompare(y[1].nome,"pt-BR"));
+  if (ds.length < 2) { showToast("Crie pelo menos dois jogadores ou duplas."); return; }
+  const atual = S.settings.sinucaMesa || {};
+  const op = sel => ds.map(([id,d])=>`<option value="${esc(id)}" ${id===sel?"selected":""}>${esc(d.nome)}</option>`).join("");
+  sheet("Quem vai jogar?", "Jogador sozinho ou dupla.", "Começar", ()=>{
+    const a=$("sA").value, b=$("sB").value;
+    if (a===b){ $("sErr").textContent="Escolha dois lados diferentes."; return false; }
+    S.settings.sinucaMesa = { a, b, dia:dayKey(Date.now()) }; save(); renderTruco(); return true;
+  }, `<div class="field"><label for="sA">Lado 1</label><select id="sA">${op(atual.a||ds[0][0])}</select></div>
+      <div class="field"><label for="sB">Lado 2</label><select id="sB">${op(atual.b||ds[1][0])}</select></div><div class="err" id="sErr"></div>`);
+}
+function sGanhou(mesa, lado){
+  const id = uidGen();
+  tSalvar("sinuca", id, { dia:dayKey(Date.now()), t:Date.now(), a:mesa.a, b:mesa.b, venc:mesa[lado], por:(user&&user.uid)||"" });
+  sUndo = id; buzz([40,30,80]);
+  showToast(`${dNome(mesa[lado])} ganhou!`); lastAdded=lastDeleted=null;
+}
+function sPlacar(list){
+  const st = {};
+  list.forEach(p=>{ if(!p.venc) return; const perd = p.venc===p.a ? p.b : p.a;
+    (st[p.venc] ||= {v:0,d:0}).v++; (st[perd] ||= {v:0,d:0}).d++; });
+  return Object.entries(st).sort((x,y)=>y[1].v-x[1].v || x[1].d-y[1].d);
+}
+function renderSinuca(box){
+  const T = TT(), hoje = dayKey(Date.now());
+  const ps = Object.entries(T.sinuca||{}).map(([id,p])=>({...p,id})).filter(p=>p.venc).sort((a,b)=>a.t-b.t);
+  const deHoje = ps.filter(p=>p.dia===hoje);
+  const mesa = sinucaMesa(deHoje.slice().reverse());
+  const ds = Object.entries(T.duplas).sort((x,y)=>x[1].nome.localeCompare(y[1].nome,"pt-BR"));
+  let h = "";
+  if (mesa) {
+    const doConfronto = deHoje.filter(p=>(p.a===mesa.a&&p.b===mesa.b)||(p.a===mesa.b&&p.b===mesa.a));
+    const va = doConfronto.filter(p=>p.venc===mesa.a).length, vb = doConfronto.filter(p=>p.venc===mesa.b).length;
+    const lado = l => { const id = mesa[l], v = l==="a"?va:vb, o = l==="a"?vb:va;
+      return `<div class="lado ${v>o?"lead":""}"><div class="nm">${esc(dNome(id))}</div><div class="js">${esc(dJog(id))}</div>
+        <div class="pt" style="cursor:default">${v}</div><div class="js" style="margin-bottom:10px">${v===1?"vitória":"vitórias"}</div>
+        <button class="btn primary" data-sg="${l}" style="margin:0;min-height:56px">Ganhou</button></div>`; };
+    h += `<div class="sub" style="text-align:center;margin-bottom:8px">Partida ${doConfronto.length+1} · toque em quem ganhou</div>`;
+    h += `<div class="placar">${lado("a")}${lado("b")}</div>`;
+    h += `<button class="btn" id="sUndo" ${sUndo && deHoje.some(p=>p.id===sUndo)?"":"disabled"}>Desfazer última</button>`;
+    h += `<button class="linkbtn" id="sTroca">Trocar jogadores</button>`;
+  } else {
+    h += `<div class="vazio-j">${ILU_BOLA8}</div><p class="lead" style="text-align:center">Escolha quem vai jogar e marque quem ganhou cada partida.</p>`;
+    h += ds.length>=2 ? `<button class="btn primary" id="sTroca">Escolher jogadores</button>` : `<button class="btn primary" id="tDupla1">Criar jogador ou dupla</button>`;
+  }
+  if (deHoje.length) h += `<h2>Partidas de hoje</h2><div class="card">${deHoje.map((p,i)=>`<div class="row"><span class="pos ${i===deHoje.length-1?"p1":""}" style="width:30px;height:30px;font-size:13px">${i+1}</span><span class="what"><b>${esc(dNome(p.venc))}</b> ganhou<small>contra ${esc(dNome(p.venc===p.a?p.b:p.a))} · ${hhmm(p.t)}</small></span><button class="del" data-sdel="${p.id}" aria-label="Apagar partida"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>`).reverse().join("")}</div>`;
+  const pn = sPlacar(deHoje);
+  if (pn.length > 2 || (pn.length && !mesa)) h += `<h2>Placar da noite</h2><div class="card">${pn.map(([id,r],i)=>`<div class="dupla-l"><span class="pos ${i===0?"p1":""}">${String(i+1).padStart(2,"0")}</span><span class="what">${esc(dNome(id))}<small style="display:block;color:var(--ink-muted)">${esc(dJog(id))}</small></span><span class="wl">${r.v}<small>V</small> ${r.d}<small>D</small></span></div>`).join("")}</div>`;
+  const mes = sPlacar(ps);
+  if (mes.length) { const mk=hoje.slice(0,7).split("-").map(Number); h += `<details class="box"><summary><span class="sm">Ranking de ${new Date(mk[0],mk[1]-1,1).toLocaleDateString("pt-BR",{month:"long"})}</span></summary><div class="in">${mes.map(([id,r],i)=>`<div class="dupla-l"><span class="pos ${i===0?"p1":""}">${String(i+1).padStart(2,"0")}</span><span class="what">${esc(dNome(id))}</span><span class="wl">${r.v}<small>V</small> ${r.d}<small>D</small></span></div>`).join("")}</div></details>`; }
+  h += `<details class="box"><summary><span class="sm">Jogadores e duplas (${ds.length})</span></summary><div class="in">${ds.length?ds.map(([id,d])=>`<div class="dupla-l"><span class="what"><b>${esc(d.nome)}</b><small style="display:block;color:var(--ink-muted)">${esc([d.j1,d.j2].filter(Boolean).join(" & "))}</small></span><button class="del" data-ddel="${id}" aria-label="Apagar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>`).join(""):`<div class="hint">Nenhum ainda.</div>`}<button class="btn" id="tDupla" style="margin:12px 0 0">Novo jogador ou dupla</button></div></details>`;
+  box.innerHTML = h;
+  box.querySelectorAll("[data-sg]").forEach(b=>b.onclick=()=>sGanhou(mesa, b.dataset.sg));
+  const on = (id,f)=>{ const el=$(id); if(el) el.onclick=f; };
+  on("sTroca", escolherMesa);
+  on("sUndo", ()=>{ if(sUndo){ const id=sUndo; sUndo=null; tApagar("sinuca", id); showToast("Última partida desfeita"); lastAdded=lastDeleted=null; } });
+  on("tDupla", novaDupla); on("tDupla1", novaDupla);
+  box.querySelectorAll("[data-ddel]").forEach(b=>b.onclick=()=>sheet("Apagar?", dNome(b.dataset.ddel), "Apagar", ()=>{ tApagar("duplas", b.dataset.ddel); }));
+  box.querySelectorAll("[data-sdel]").forEach(b=>b.onclick=()=>sheet("Apagar partida?", "O resultado sai do placar.", "Apagar", ()=>{ tApagar("sinuca", b.dataset.sdel); }));
+}
+const ILU_BOLA8 = `<svg class="dados" viewBox="0 0 70 44" aria-hidden="true"><circle cx="24" cy="22" r="19" fill="#1F1608" stroke="var(--ink)" stroke-width="2"/><circle cx="21" cy="19" r="8.5" fill="#FFFDF6"/><text x="21" y="23.5" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="12" fill="#1F1608">8</text><circle cx="54" cy="28" r="12" fill="#D62828" stroke="var(--ink)" stroke-width="2"/><circle cx="52" cy="26" r="5.5" fill="#FFFDF6"/><text x="52" y="29" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="8" fill="#1F1608">3</text></svg>`;
 
 applyTheme(); syncFrac(); save(); renderAll();
 if (S.convite) go("role");

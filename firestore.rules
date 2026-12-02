@@ -21,6 +21,7 @@ service cloud.firestore {
     match /{path=**}/membros/{id} { allow read: if isAdmin(); }
     match /{path=**}/partidas/{id} { allow read: if isAdmin(); }
     match /{path=**}/duplas/{id} { allow read: if isAdmin(); }
+    match /{path=**}/sinuca/{id} { allow read: if isAdmin(); }
 
     // dados de cada pessoa: só ela lê e escreve
     match /users/{uid} {
@@ -80,6 +81,13 @@ service cloud.firestore {
           && request.resource.data.pa is number && request.resource.data.pa >= 0 && request.resource.data.pa <= 12
           && request.resource.data.pb is number && request.resource.data.pb >= 0 && request.resource.data.pb <= 12
           && request.resource.data.dia is string;
+      }
+
+      // sinuca: cada partida guarda quem jogou e quem ganhou
+      match /sinuca/{id} {
+        allow read, delete: if member(g);
+        allow create, update: if member(g) && request.resource.data.dia is string
+          && request.resource.data.venc is string && request.resource.data.venc.size() > 0;
       }
 
       // registros do ranking: todo membro lê

@@ -128,16 +128,17 @@ async function carregar(){
   $("bRefresh").disabled = true; $("stamp").textContent = "Carregando dados…";
   const u = auth.currentUser;
   try {
-    const [us, gs, ms_, rs, ps, ds] = await Promise.all([
+    const [us, gs, ms_, rs, ps, ds, ss] = await Promise.all([
       fs.collection("users").get(),
       fs.collection("grupos").get(),
       fs.collectionGroup("membros").get(),
       fs.collectionGroup("registros").get(),
       fs.collectionGroup("partidas").get(),
-      fs.collectionGroup("duplas").get()
+      fs.collectionGroup("duplas").get(),
+      fs.collectionGroup("sinuca").get().catch(()=>({docs:[]}))
     ]);
     $("gate").classList.add("hidden");
-    montar({ us, gs, ms:ms_, rs, ps, ds });
+    montar({ us, gs, ms:ms_, rs, ps, ds, ss });
     $("stamp").textContent = "Atualizado às " + new Date().toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"});
   } catch(err) {
     $("dash").classList.add("hidden");
@@ -152,7 +153,7 @@ async function carregar(){
 }
 
 // ---------- montagem ----------
-function montar({us, gs, ms:mbs, rs, ps, ds}){
+function montar({us, gs, ms:mbs, rs, ps, ds, ss}){
   const now = Date.now(), hoje = dayKey(now);
   const users = us.docs.map(d=>({ uid:d.id, ...d.data() })).map(x=>({ ...x, criado:ms_(x.criadoEm), visto:ms_(x.ultimoAcesso) }));
   function ms_(v){ return ms(v); }
@@ -213,6 +214,7 @@ function montar({us, gs, ms:mbs, rs, ps, ds}){
       ${K(nf0.format(regs.length), "Registros", `${nf0.format(r30.length)} nos últimos 30 dias`)}
       ${K(fmtL(mlTotal), "Contabilizados", "sem contar água")}
       ${K(nf0.format(partidas.length), "Partidas de truco", `${duplas} duplas · ${p30.length} em 30 dias`)}
+      ${K(nf0.format((ss&&ss.docs||[]).length), "Partidas de sinuca", "vencedor por partida")}
       ${K(comConta?Math.round(instalados/comConta*100)+"%":"—", "Instalaram o app", `${instalados} de ${comConta}`)}
     </div>
 
