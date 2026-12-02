@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>CZP · Painel do fundador</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FFF3D4;--card:#FFFDF6;--soft:#FFE6A8;--line:#F0D592;--ink:#1F1608;--muted:#6A5636;--brand:#FFC20E;--mostarda:#F5A800;--tijolo:#DE3418;--verde:#16894A;
+  --cerveja:#FFB700;--vinho:#B4173F;--destilado:#E8961C;--drink:#2E9A14;--agua:#0A7BD0;--display:"Anton",Impact,sans-serif;--sans:"Inter",system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/22px var(--sans);
+  background-image:linear-gradient(rgba(60,40,0,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(60,40,0,.05) 1px,transparent 1px);background-size:24px 24px}
+.wrap{max-width:1100px;margin:0 auto;padding:24px 16px 64px}
+header{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:20px}
+.badge{font:400 24px/1 var(--display);background:var(--brand);padding:7px 12px 6px;border-radius:6px;box-shadow:3px 3px 0 var(--tijolo);transform:rotate(-3deg)}
+h1{font:400 30px/34px var(--display);text-transform:uppercase;letter-spacing:.02em;margin:0}
+header .sub{color:var(--muted);font-size:13px}
+header .acts{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+button{font:600 14px var(--sans);color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;min-height:40px;padding:0 16px;cursor:pointer}
+button.primary{background:var(--brand);border-color:var(--brand)}
+button:disabled{opacity:.5}
+h2{font:400 20px/26px var(--display);text-transform:uppercase;letter-spacing:.03em;margin:28px 0 12px;display:inline-block;padding-bottom:4px;background:linear-gradient(var(--mostarda),var(--mostarda)) left bottom/42px 4px no-repeat}
+.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.kpi b{display:block;font:400 40px/44px var(--display);font-variant-numeric:tabular-nums}
+.kpi span{font:600 13px/18px var(--sans);color:var(--muted)}
+.kpi small{display:block;font:500 12px/16px var(--sans);color:var(--muted);margin-top:4px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;position:relative}
+.card h3{font:600 15px/20px var(--sans);margin:0 0 2px}
+.card .desc{font:500 12px/16px var(--sans);color:var(--muted);margin:0 0 14px}
+.vbars{display:flex;align-items:flex-end;gap:2px;height:150px;border-bottom:1px solid var(--line)}
+.vbars .b{flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%;position:relative;cursor:default}
+.vbars .b i{display:block;background:var(--mostarda);border-radius:4px 4px 0 0;min-height:0}
+.vbars .b:hover i{background:var(--tijolo)}
+.vbars .b.zero i{background:transparent}
+.xl{display:flex;gap:2px;margin-top:6px}
+.xl span{flex:1;text-align:center;font:500 10px/12px var(--sans);color:var(--muted);white-space:nowrap;overflow:visible}
+.hb{display:grid;grid-template-columns:minmax(90px,140px) 1fr auto;align-items:center;gap:10px;margin:8px 0;font-size:14px}
+.hb .lbl{display:flex;align-items:center;gap:8px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.hb .dot{width:10px;height:10px;border-radius:50%;flex:none}
+.hb .track{height:12px;background:var(--soft);border-radius:4px;overflow:hidden}
+.hb .track i{display:block;height:100%;background:var(--mostarda);border-radius:0 4px 4px 0}
+.hb .v{font:600 13px var(--sans);font-variant-numeric:tabular-nums;color:var(--muted);min-width:44px;text-align:right}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font:600 12px var(--sans);color:var(--muted);text-transform:uppercase;letter-spacing:.04em;padding:8px;border-bottom:2px solid var(--line)}
+td{padding:9px 8px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.tw{overflow-x:auto}
+.pill{display:inline-block;font:600 11px/16px var(--sans);padding:2px 8px;border-radius:999px;background:var(--soft)}
+.pill.on{background:#D7F0DE;color:#0E5A2F}
+.empty{color:var(--muted);text-align:center;padding:24px}
+.tip{position:fixed;pointer-events:none;background:var(--ink);color:#FFF3D4;font:500 12px/16px var(--sans);padding:6px 10px;border-radius:8px;z-index:9;display:none;white-space:nowrap}
+.login{max-width:380px;margin:60px auto;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px}
+.login label{display:block;font:600 14px var(--sans);margin:12px 0 6px}
+.login input{width:100%;font:inherit;padding:10px 12px;min-height:46px;border:1px solid var(--line);border-radius:10px;background:var(--soft)}
+.login button{width:100%;margin-top:16px;min-height:48px}
+.err{color:var(--tijolo);font:600 14px var(--sans);min-height:20px;margin-top:10px}
+.note{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}
+.note code{background:var(--soft);padding:2px 6px;border-radius:6px;font-size:13px;word-break:break-all}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="badge">CZP</span>
+    <div><h1>Painel do fundador</h1><div class="sub" id="stamp">Só para você.</div></div>
+    <div class="acts hidden" id="acts"><button id="bCopy">Copiar resumo</button><button class="primary" id="bRefresh">Atualizar</button><button id="bOut">Sair</button></div>
+  </header>
+
+  <form class="login hidden" id="fLogin">
+    <b>Entre com a sua conta do CZP</b>
+    <label for="em">E-mail</label><input id="em" type="email" autocomplete="email" required>
+    <label for="pw">Senha</label><input id="pw" type="password" autocomplete="current-password" required>
+    <button class="primary" type="submit">Entrar</button>
+    <div class="err" id="lErr"></div>
+  </form>
+
+  <div id="gate" class="hidden"></div>
+  <div id="dash" class="hidden"></div>
+  <div class="empty" id="loading">Carregando…</div>
+</div>
+<div class="tip" id="tip"></div>
+
+<script>
+(function(){
+"use strict";
+const FB = { apiKey:"AIzaSyANnHsqY7e2SOFSRu8MjHI_1FW1-9VssjQ", authDomain:"czpz-83c2f.firebaseapp.com", projectId:"czpz-83c2f", storageBucket:"czpz-83c2f.firebasestorage.app", messagingSenderId:"832642764637", appId:"1:832642764637:web:1009387da999887ffd62b4" };
+const V = "10.12.2";
+const $ = id => document.getElementById(id);
+const nf0 = new Intl.NumberFormat("pt-BR",{maximumFractionDigits:0});
+const nf1 = new Intl.NumberFormat("pt-BR",{maximumFractionDigits:1});
+const esc = s => String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const CATS = {cerveja:"Cerveja",destilado:"Destilado",vinho:"Vinho",drink:"Drink",agua:"Água"};
+const DAY = 864e5, CUT = 6*3600e3;
+const dayKey = t => { const d = new Date(t - CUT); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); };
+const ms = v => !v ? 0 : typeof v === "number" ? v : v.toMillis ? v.toMillis() : v.seconds ? v.seconds*1000 : 0;
+const fmtL = ml => ml>=1000 ? nf1.format(ml/1000)+" L" : nf0.format(ml)+" ml";
+const quando = t => { if(!t) return "—"; const m = Math.round((Date.now()-t)/6e4); if(m<60) return `há ${Math.max(1,m)} min`; const h=Math.round(m/60); if(h<24) return `há ${h} h`; const d=Math.round(h/24); return d===1?"ontem":`há ${d} dias`; };
+const dataCurta = t => t ? new Date(t).toLocaleDateString("pt-BR",{day:"numeric",month:"short"}).replace(/\./g,"") : "—";
+
+function load(src){ return new Promise((ok,no)=>{ const s=document.createElement("script"); s.src=src; s.onload=ok; s.onerror=no; document.head.appendChild(s); }); }
+let fs, auth, resumo = "";
+
+async function init(){
+  for (const n of ["app","auth","firestore"]) {
+    try { await load(`https://www.gstatic.com/firebasejs/${V}/firebase-${n}-compat.js`); }
+    catch(e){ await load(`https://cdn.jsdelivr.net/npm/firebase@${V}/firebase-${n}-compat.js`); }
+  }
+  firebase.initializeApp(FB); fs = firebase.firestore(); auth = firebase.auth();
+  auth.onAuthStateChanged(u => { $("loading").classList.add("hidden"); if (u) carregar(); else mostrarLogin(); });
+}
+function mostrarLogin(){ $("fLogin").classList.remove("hidden"); $("dash").classList.add("hidden"); $("gate").classList.add("hidden"); $("acts").classList.add("hidden"); }
+$("fLogin").addEventListener("submit", async e=>{
+  e.preventDefault(); $("lErr").textContent="";
+  try { await auth.signInWithEmailAndPassword($("em").value.trim(), $("pw").value); }
+  catch(err){ $("lErr").textContent = /network/.test(err.code||"") ? "Sem conexão." : "E-mail ou senha incorretos."; }
+});
+$("bOut").onclick = ()=>auth.signOut();
+$("bRefresh").onclick = ()=>carregar();
+$("bCopy").onclick = async ()=>{ try{ await navigator.clipboard.writeText(resumo); $("bCopy").textContent="Copiado!"; setTimeout(()=>$("bCopy").textContent="Copiar resumo",1500); }catch(e){ prompt("Copie o resumo:", resumo); } };
+
+async function carregar(){
+  $("fLogin").classList.add("hidden"); $("acts").classList.remove("hidden");
+  $("bRefresh").disabled = true; $("stamp").textContent = "Carregando dados…";
+  const u = auth.currentUser;
+  try {
+    const [us, gs, ms_, rs, ps, ds] = await Promise.all([
+      fs.collection("users").get(),
+      fs.collection("grupos").get(),
+      fs.collectionGroup("membros").get(),
+      fs.collectionGroup("registros").get(),
+      fs.collectionGroup("partidas").get(),
+      fs.collectionGroup("duplas").get()
+    ]);
+    $("gate").classList.add("hidden");
+    montar({ us, gs, ms:ms_, rs, ps, ds });
+    $("stamp").textContent = "Atualizado às " + new Date().toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"});
+  } catch(err) {
+    $("dash").classList.add("hidden");
+    const g = $("gate"); g.classList.remove("hidden");
+    g.innerHTML = /permission/.test(err.code||err.message||"")
+      ? `<div class="note"><b>Acesso de fundador ainda não liberado.</b><p>O seu ID de usuário é:</p><p><code id="uid">${esc(u.uid)}</code> <button id="bUid">Copiar ID</button></p><p>Nas regras do Firestore, troque <code>COLE_SEU_UID_AQUI</code> por esse ID, clique em Publicar e depois em Atualizar aqui.</p></div>`
+      : `<div class="note"><b>Não foi possível carregar.</b> ${esc(err.message||"")}</div>`;
+    const b = $("bUid"); if (b) b.onclick = async ()=>{ try{ await navigator.clipboard.writeText(u.uid); b.textContent="Copiado!"; }catch(e){ prompt("Copie o ID:", u.uid); } };
+    $("stamp").textContent = "Só para você.";
+  }
+  $("bRefresh").disabled = false;
+}
+
+// ---------- montagem ----------
+function montar({us, gs, ms:mbs, rs, ps, ds}){
+  const now = Date.now(), hoje = dayKey(now);
+  const users = us.docs.map(d=>({ uid:d.id, ...d.data() })).map(x=>({ ...x, criado:ms_(x.criadoEm), visto:ms_(x.ultimoAcesso) }));
+  function ms_(v){ return ms(v); }
+  const regs = rs.docs.filter(d=>d.ref.path.startsWith("users/")).map(d=>({ uid:d.ref.parent.parent.id, ...d.data() })).filter(r=>r.t);
+  const membros = mbs.docs.map(d=>({ uid:d.id, g:d.ref.parent.parent.id, ...d.data() }));
+  const grupos = gs.docs.map(d=>({ id:d.id, ...d.data() }));
+  const partidas = ps.docs.map(d=>({ g:d.ref.parent.parent.id, ...d.data() }));
+  const duplas = ds.docs.length;
+
+  // pessoas conhecidas = contas com documento + quem tem registro
+  const pessoas = new Map();
+  users.forEach(u=>pessoas.set(u.uid, { uid:u.uid, nome:u.apelido||"", grupo:u.grupo||"", criado:u.criado, visto:u.visto, instalado:!!u.instalado, plataforma:u.plataforma||"", regs:0, ml:0, ultimo:0 }));
+  regs.forEach(r=>{ if(!pessoas.has(r.uid)) pessoas.set(r.uid,{uid:r.uid,nome:"",grupo:"",criado:0,visto:0,instalado:false,plataforma:"",regs:0,ml:0,ultimo:0}); const p=pessoas.get(r.uid); p.regs++; if(r.cat!=="agua") p.ml+=r.vol||0; p.ultimo=Math.max(p.ultimo,r.t); if(!p.criado||r.t<p.criado) p.criado = p.criado||r.t; });
+  membros.forEach(m=>{ const p=pessoas.get(m.uid); if(p){ if(!p.nome) p.nome=m.nome; if(!p.grupo) p.grupo=m.g; } });
+  const lista = [...pessoas.values()].map(p=>({ ...p, ativo:Math.max(p.visto,p.ultimo) }));
+  const ativos = d => lista.filter(p=>p.ativo && now-p.ativo < d*DAY).length;
+  const alc = regs.filter(r=>r.cat!=="agua");
+  const mlTotal = alc.reduce((a,r)=>a+(r.vol||0),0);
+  const r30 = regs.filter(r=>now-r.t < 30*DAY);
+  const instalados = lista.filter(p=>p.instalado).length;
+  const comConta = users.length || lista.length;
+  const p30 = partidas.filter(p=>p.dia && p.dia >= dayKey(now-30*DAY));
+
+  // séries por dia (30 dias)
+  const dias = []; for(let i=29;i>=0;i--) dias.push(dayKey(now-i*DAY));
+  const porDia = Object.fromEntries(dias.map(k=>[k,{n:0,quem:new Set(),novos:0}]));
+  regs.forEach(r=>{ const k=r.dia||dayKey(r.t); if(porDia[k]){ porDia[k].n++; porDia[k].quem.add(r.uid); } });
+  lista.forEach(p=>{ if(p.criado){ const k=dayKey(p.criado); if(porDia[k]) porDia[k].novos++; } });
+  const lblDia = k => { const i = dias.indexOf(k); if (i%5!==4 && i!==0) return ""; const [y,m,d]=k.split("-").map(Number); return `${d}/${m}`; };
+  const tipDia = k => { const [y,m,d]=k.split("-").map(Number); return new Date(y,m-1,d).toLocaleDateString("pt-BR",{weekday:"short",day:"numeric",month:"short"}).replace(/\./g,""); };
+
+  // horário e dia da semana (noite: 18h→6h)
+  const horas = Array.from({length:24},(_,h)=>({h,n:0})); regs.forEach(r=>horas[new Date(r.t).getHours()].n++);
+  const ordemH = [...Array(24).keys()].map(i=>(i+12)%24); // 12h → 11h
+  const sem = [0,0,0,0,0,0,0]; regs.forEach(r=>{ const k=r.dia||dayKey(r.t); const [y,m,d]=k.split("-").map(Number); sem[new Date(y,m-1,d).getDay()]++; });
+  const SEM = ["Dom","Seg","Ter","Qua","Qui","Sex","Sáb"];
+
+  // tops
+  const conta = (arr,f) => { const c={}; arr.forEach(x=>{ const k=f(x); if(k) c[k]=(c[k]||0)+1; }); return Object.entries(c).sort((a,b)=>b[1]-a[1]); };
+  const cats = conta(regs, r=>r.cat);
+  const marcas = conta(alc.filter(r=>r.cat==="cerveja"), r=>r.marca||"Sem marca").slice(0,8);
+  const recs = conta(alc, r=>r.nome).slice(0,8);
+
+  // grupos
+  const gInfo = grupos.map(g=>{ const mem = membros.filter(m=>m.g===g.id); const uids = new Set(mem.map(m=>m.uid));
+    return { id:g.id, nome:g.nome||"", membros:mem.length, nomes:mem.map(m=>m.nome).join(", "), r7: regs.filter(r=>uids.has(r.uid) && now-r.t<7*DAY).length, partidas: partidas.filter(p=>p.g===g.id).length, criado:ms(g.criadoEm) }; })
+    .sort((a,b)=>b.membros-a.membros);
+
+  resumo = `CZP em números: ${comConta} ${comConta===1?"pessoa":"pessoas"}, ${grupos.length} ${grupos.length===1?"grupo":"grupos"}, ${nf0.format(regs.length)} registros e ${fmtL(mlTotal)} contabilizados${partidas.length?`, ${partidas.length} partidas de truco`:""}.`;
+
+  const K = (v,l,s) => `<div class="kpi"><b>${v}</b><span>${l}</span>${s?`<small>${s}</small>`:""}</div>`;
+  $("dash").innerHTML = `
+    <div class="kpis">
+      ${K(nf0.format(comConta), "Contas", `${ativos(1)} ativas hoje`)}
+      ${K(nf0.format(ativos(7)), "Ativos em 7 dias", `${ativos(30)} em 30 dias`)}
+      ${K(nf0.format(grupos.length), "Grupos", `${membros.length} participações`)}
+      ${K(nf0.format(regs.length), "Registros", `${nf0.format(r30.length)} nos últimos 30 dias`)}
+      ${K(fmtL(mlTotal), "Contabilizados", "sem contar água")}
+      ${K(nf0.format(partidas.length), "Partidas de truco", `${duplas} duplas · ${p30.length} em 30 dias`)}
+      ${K(comConta?Math.round(instalados/comConta*100)+"%":"—", "Instalaram o app", `${instalados} de ${comConta}`)}
+    </div>
+
+    <h2>Últimos 30 dias</h2>
+    <div class="grid2">
+      <div class="card"><h3>Registros por dia</h3><p class="desc">Cada copo registrado. O dia vira às 6h.</p>${vbars(dias.map(k=>({v:porDia[k].n, l:lblDia(k), t:`${tipDia(k)}: ${porDia[k].n} registros`})), "registros")}</div>
+      <div class="card"><h3>Pessoas que registraram</h3><p class="desc">Quantas pessoas diferentes usaram em cada dia.</p>${vbars(dias.map(k=>({v:porDia[k].quem.size, l:lblDia(k), t:`${tipDia(k)}: ${porDia[k].quem.size} pessoas`})), "pessoas")}</div>
+      <div class="card"><h3>Novas contas</h3><p class="desc">Primeiro acesso de cada pessoa.</p>${vbars(dias.map(k=>({v:porDia[k].novos, l:lblDia(k), t:`${tipDia(k)}: ${porDia[k].novos} novas`})), "novas")}</div>
+    </div>
+
+    <h2>Quando usam</h2>
+    <div class="grid2">
+      <div class="card"><h3>Horário dos registros</h3><p class="desc">De meio-dia até a madrugada.</p>${vbars(ordemH.map(h=>({v:horas[h].n, l:h%3===0?h+"h":"", t:`${h}h: ${horas[h].n} registros`})), "")}</div>
+      <div class="card"><h3>Dia da semana</h3><p class="desc">Pela noite (o dia vira às 6h).</p>${vbars([1,2,3,4,5,6,0].map(d=>({v:sem[d], l:SEM[d], t:`${SEM[d]}: ${sem[d]} registros`})), "")}</div>
+    </div>
+
+    <h2>O que bebem</h2>
+    <div class="grid2">
+      <div class="card"><h3>Categorias</h3><p class="desc">Quantidade de registros.</p>${hbars(cats.map(([k,n])=>({l:CATS[k]||k, v:n, c:`var(--${k})`})))}</div>
+      <div class="card"><h3>Marcas de cerveja</h3><p class="desc">As 8 mais registradas.</p>${hbars(marcas.map(([k,n])=>({l:k, v:n})))}</div>
+      <div class="card"><h3>Recipientes</h3><p class="desc">Os 8 mais usados (sem água).</p>${hbars(recs.map(([k,n])=>({l:k, v:n})))}</div>
+    </div>
+
+    <h2>Grupos</h2>
+    <div class="card tw">${gInfo.length?`<table><thead><tr><th>Código</th><th>Membros</th><th>Registros 7 dias</th><th>Partidas</th><th>Criado</th></tr></thead><tbody>
+      ${gInfo.map(g=>`<tr><td><b>CZP-${esc(g.id)}</b><div style="font-size:12px;color:var(--muted)">${esc(g.nomes)}</div></td><td>${g.membros}</td><td>${g.r7}</td><td>${g.partidas}</td><td>${dataCurta(g.criado)}</td></tr>`).join("")}</tbody></table>`:`<div class="empty">Nenhum grupo ainda.</div>`}</div>
+
+    <h2>Pessoas</h2>
+    <div class="card tw">${lista.length?`<table><thead><tr><th>Apelido</th><th>Grupo</th><th>Registros</th><th>Total</th><th>Último uso</th><th>Desde</th><th>App</th></tr></thead><tbody>
+      ${lista.sort((a,b)=>b.ativo-a.ativo).map(p=>`<tr><td><b>${esc(p.nome||"Sem apelido")}</b></td><td>${p.grupo?"CZP-"+esc(p.grupo):"—"}</td><td>${p.regs}</td><td>${fmtL(p.ml)}</td><td>${quando(p.ativo)}</td><td>${dataCurta(p.criado)}</td><td>${p.instalado?`<span class="pill on">Instalado</span>`:`<span class="pill">Navegador</span>`}${p.plataforma?` <span style="font-size:12px;color:var(--muted)">${esc(p.plataforma)}</span>`:""}</td></tr>`).join("")}</tbody></table>`:`<div class="empty">Ninguém ainda.</div>`}</div>
+    <p style="color:var(--muted);font-size:12px;margin-top:16px">Só entra aqui quem tem conta. Quem usa o app sem login conta só no próprio celular e não aparece.</p>`;
+  $("dash").classList.remove("hidden");
+  ligarTips();
+}
+
+function vbars(data, unidade){
+  const max = Math.max(1, ...data.map(d=>d.v));
+  if (!data.some(d=>d.v)) return `<div class="empty">Sem dados ainda.</div>`;
+  return `<div class="vbars">${data.map(d=>`<div class="b ${d.v?"":"zero"}" data-tip="${esc(d.t)}"><i style="height:${d.v? Math.max(2, d.v/max*100):0}%"></i></div>`).join("")}</div>
+    <div class="xl">${data.map(d=>`<span>${esc(d.l)}</span>`).join("")}</div>`;
+}
+function hbars(data){
+  if (!data.length) return `<div class="empty">Sem dados ainda.</div>`;
+  const max = Math.max(1, ...data.map(d=>d.v)), tot = data.reduce((a,d)=>a+d.v,0);
+  return data.map(d=>`<div class="hb" data-tip="${esc(d.l)}: ${d.v} (${Math.round(d.v/tot*100)}%)"><span class="lbl">${d.c?`<span class="dot" style="background:${d.c}"></span>`:""}${esc(d.l)}</span><span class="track"><i style="width:${d.v/max*100}%${d.c?`;background:${d.c}`:""}"></i></span><span class="v">${nf0.format(d.v)}</span></div>`).join("");
+}
+function ligarTips(){
+  const tip = $("tip");
+  document.querySelectorAll("[data-tip]").forEach(el=>{
+    el.addEventListener("pointerenter", e=>{ tip.textContent = el.dataset.tip; tip.style.display="block"; });
+    el.addEventListener("pointermove", e=>{ const x = Math.min(window.innerWidth - tip.offsetWidth - 8, e.clientX + 12); tip.style.left = x+"px"; tip.style.top = (e.clientY - 34)+"px"; });
+    el.addEventListener("pointerleave", ()=>{ tip.style.display="none"; });
+  });
+}
+
+init().catch(()=>{ $("loading").textContent = "Não foi possível carregar o Firebase. Verifique a conexão."; });
+})();
+</script>
+</body>
+</html>

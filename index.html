@@ -888,6 +888,15 @@ async function afterLogin(){
     if (d.apelido && !S.settings.apelido) S.settings.apelido = d.apelido;
     if (d.grupo !== undefined) S.settings.grupo = d.grupo || null;
     save();
+    const ua = navigator.userAgent || "";
+    userRef().set({
+      ultimoAcesso: firebase.firestore.FieldValue.serverTimestamp(),
+      ...(d.criadoEm ? {} : { criadoEm: firebase.firestore.FieldValue.serverTimestamp() }),
+      ...(S.settings.apelido && !d.apelido ? { apelido: S.settings.apelido } : {}),
+      instalado: !!((window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone),
+      plataforma: /iphone|ipad|ipod/i.test(ua) ? "iPhone" : /android/i.test(ua) ? "Android" : "Computador",
+      versao: "v5"
+    }, {merge:true}).catch(()=>{});
   } catch(e){}
   syncPessoal();
   listenGroup();
