@@ -421,6 +421,7 @@ const ICONS = {
   tulipa:{clip:"M9 3H23Q24.5 10 20 15Q18.5 17 19 21H13Q13.5 17 12 15Q7.5 10 9 3Z",extra:"M16 21V27M11 28H21",top:3,bot:21,hl:"M11.3 6.5Q11 10.5 13 13.5",foam:"M8.7 4C8.5 1.8 10.7 .9 12.2 2C13.2 .4 15.8 .3 16.8 1.8C18 .4 20.6 .6 21.2 2.2C22.8 1.4 24.6 2.6 24.2 4.6C24 5.6 23.4 6 22.6 6H9.8C9.1 6 8.8 5 8.7 4Z"},
   pilsen:{clip:"M9.5 4H22.5L20.2 29H11.8Z",extra:"",top:4,bot:29,hl:"M12.4 9L13.6 25",foam:"M8.9 5.4C8.7 3 11 1.8 12.7 2.9C13.7 1.1 16.6 1 17.6 2.6C18.9 1.2 21.6 1.6 22.2 3.4C23.6 3.6 23.9 5.8 22.4 6.6H10C9.4 6.6 9 6.1 8.9 5.4Z"},
   caneca:{clip:"M6.5 6H21.5V27Q21.5 29.5 19 29.5H9Q6.5 29.5 6.5 27Z",extra:"M21.5 11H24.5Q27.5 11 27.5 14V19Q27.5 22.5 24.5 22.5H21.5M10.5 10V25.5M14 10V25.5M17.5 10V25.5",top:6,bot:29.5,hl:"",foam:"M5.8 7.6C5.4 4.8 8.2 3.2 10.2 4.4C11.4 2.4 14.8 2.2 16 4C17.6 2.4 20.6 2.8 21.4 4.8C23 5 23.3 7.6 21.6 8.4H7C6.4 8.4 5.9 8.1 5.8 7.6Z"},
+  jarra:{clip:"M5.5 7H20.5L21.5 28Q21.5 30 19.5 30H7.5Q5.5 30 5.5 28Z",extra:"M20.8 11H24Q27.5 11 27.5 14.5V19.5Q27.5 23 24 23H21.2M5.5 7L3.8 4.6",top:7,bot:30,hl:"M8.5 11V26",foam:"M4.6 8.6C4.2 5.6 7 4 9.2 5.2C10.4 3 14 2.8 15.3 4.8C17 3.1 20.3 3.6 21 5.8C22.8 6 23 8.8 21.2 9.6H6C5.3 9.6 4.8 9.2 4.6 8.6Z"},
   taca:{clip:"M9 4H23Q23.5 16 16 16.5Q8.5 16 9 4Z",extra:"M16 16.5V27M11 28H21",top:4,bot:16.5,hl:"M11.2 7Q11.2 11.5 13 13.8"},
   dose:{clip:"M10 13H22L20.8 28H11.2Z",extra:"M11.1 25.4H20.9",top:13,bot:28,hl:"M12.6 16V23"},
   copo:{clip:"M8 4H24L22 28H10Z",extra:"",top:4,bot:28,hl:"M11.4 8.5L12.6 24"}
@@ -432,9 +433,10 @@ const RECIPS = [
   {id:"latao",     nome:"Latão",          ml:473, ic:"latao",     cats:["cerveja"]},
   {id:"garrafa",   nome:"Garrafa",        ml:600, ic:"garrafa",   cats:["cerveja"]},
   {id:"litrao",    nome:"Litrão",         ml:1000,ic:"litrao",    cats:["cerveja"]},
-  {id:"tulipa",    nome:"Chopp 300",      ml:300, ic:"tulipa",    cats:["chopp"]},
-  {id:"chopp400",  nome:"Chopp 400",      ml:400, ic:"pilsen",    cats:["chopp"]},
-  {id:"chopp500",  nome:"Chopp 500",      ml:500, ic:"caneca",    cats:["chopp"]},
+  {id:"tulipa",    nome:"Chopp 300 ml",   ml:300, ic:"tulipa",    cats:["chopp"]},
+  {id:"chopp400",  nome:"Chopp 400 ml",   ml:400, ic:"pilsen",    cats:["chopp"]},
+  {id:"chopp500",  nome:"Chopp 500 ml",   ml:500, ic:"caneca",    cats:["chopp"]},
+  {id:"chopp1000", nome:"Chopp 1 L",      ml:1000,ic:"jarra",     cats:["chopp"]},
   {id:"shot",      nome:"Shot",           ml:50,  ic:"dose",      cats:["destilado"]},
   {id:"lavrado",   nome:"Lavrado",        ml:190, ic:"americano", cats:["destilado"]},
   {id:"taca",      nome:"Taça",           ml:150, ic:"taca",      cats:["vinho"]},
@@ -475,6 +477,12 @@ function normalize(){
 }
 let S = load() || defaults();
 normalize();
+// link de convite: ?convite=CODIGO&g=Nome
+try {
+  const qp = new URLSearchParams(location.search);
+  const cv = (qp.get("convite")||"").toUpperCase().replace(/[^A-Z0-9]/g,"").replace(/^CZP/,"");
+  if (cv.length===6) { S.convite = { code:cv, nome:(qp.get("g")||"").slice(0,30) }; history.replaceState(null, "", location.pathname); }
+} catch(e){}
 
 // ---------- utilidades ----------
 const $ = id => document.getElementById(id);
@@ -570,7 +578,7 @@ function renderGrid(){
   $("grid").innerHTML = list.map((r,i)=>{
     const vol = Math.round(S.settings.ml[r.id]*frac);
     const each = Math.round(vol/n);
-    return `<button class="cont" data-r="${r.id}" aria-label="${esc(r.nome)}, ${vol} mililitros">${iconSVG(r.ic, frac, cssCat(cat), "g"+i, cat)}<span class="n">${esc(r.nome)}</span><span class="v">${frac<1?FRAC_TXT[frac]+" · ":""}${vol} ml${n>1?` · ${each} cada`:""}</span></button>`;
+    return `<button class="cont" data-r="${r.id}" aria-label="${esc(r.nome)}, ${vol} mililitros">${iconSVG(r.ic, frac, cssCat(cat), "g"+i, cat)}<span class="n">${esc(r.nome)}</span><span class="v">${frac<1?FRAC_TXT[frac]+" · ":""}${cat==="chopp"&&frac===1&&n===1?"inteiro":vol+" ml"}${n>1?` · ${each} cada`:""}</span></button>`;
   }).join("");
   const b = $("splitBtn"); b.classList.toggle("on", !!split); b.textContent = split ? `÷ ${split.n}` : "Dividir";
 }
@@ -1069,6 +1077,7 @@ function nomeNoiteGrupo(k, v){
   fs.doc(`grupos/${S.settings.grupo}/noites/${k}`).set({ nome: v||"" }).catch(()=>{});
 }
 function cloudAddPessoal(id, d){ fs.doc(`users/${user.uid}/registros/${id}`).set(cloudData(fromCloud(id,d))).catch(()=>{}); }
+const ILU_BRINDE = `<svg class="ilu" viewBox="0 0 80 64" aria-hidden="true"><g transform="rotate(-14 26 36)"><path d="M14 18h22l-2.6 36H16.6z" fill="var(--mostarda)" stroke="var(--ink)" stroke-width="2.2" stroke-linejoin="round"/><path d="M12.5 19c-.6-4 3.5-6.4 6.4-4.6 1.6-3 6.8-3.2 8.6-.4 2-2.4 7.2-1.6 8.2 1.6 2 .2 2.4 3.6.6 4.4H13.6" fill="#FFFDF5" stroke="var(--ink)" stroke-width="2.2" stroke-linejoin="round"/><path d="M19 30v16" stroke="#FFFDF5" stroke-width="2.2" stroke-linecap="round" opacity=".8"/></g><g transform="rotate(14 54 36)"><path d="M44 18h22l-2.6 36H46.6z" fill="var(--mostarda)" stroke="var(--ink)" stroke-width="2.2" stroke-linejoin="round"/><path d="M42.5 19c-.6-4 3.5-6.4 6.4-4.6 1.6-3 6.8-3.2 8.6-.4 2-2.4 7.2-1.6 8.2 1.6 2 .2 2.4 3.6.6 4.4H43.6" fill="#FFFDF5" stroke="var(--ink)" stroke-width="2.2" stroke-linejoin="round"/><path d="M49 30v16" stroke="#FFFDF5" stroke-width="2.2" stroke-linecap="round" opacity=".8"/></g><path d="M40 4v6M33 7l3 4M47 7l-3 4" stroke="var(--tijolo)" stroke-width="2.4" stroke-linecap="round"/></svg>`;
 const ALFA = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
 const novoCodigo = () => Array.from({length:6},()=>ALFA[Math.floor(Math.random()*ALFA.length)]).join("");
 async function criarGrupo(nome){
@@ -1112,6 +1121,16 @@ async function sairGrupo(){
   userRef().set({ grupo:S.settings.grupo, grupos: firebase.firestore.FieldValue.arrayRemove(g) }, {merge:true}).catch(()=>{});
   showToast(`Você saiu de ${nomeGrupo(g)}`); lastAdded=lastDeleted=null;
   listenGroup(); renderRole(); renderCounter();
+}
+function linkConvite(c){ const base = location.origin + location.pathname.replace(/[^/]*$/, ""); return `${base}?convite=${c}&g=${encodeURIComponent(nomeGrupo(c).startsWith("CZP-")?"":nomeGrupo(c))}`; }
+async function convidar(){
+  const c = S.settings.grupo; if (!c) return;
+  const url = linkConvite(c), nome = nomeGrupo(c);
+  const texto = `Entra no grupo "${nome}" no CZP pra gente contar os copos e jogar truco junto: `;
+  try { if (navigator.share) { await navigator.share({ title:"Convite CZP", text:texto, url }); return; } } catch(e){ if (e && e.name==="AbortError") return; }
+  try { await navigator.clipboard.writeText(texto + url); showToast("Link de convite copiado"); }
+  catch(e){ showToast(url); }
+  lastAdded=lastDeleted=null;
 }
 function trocarGrupo(c){
   if (!c || c===S.settings.grupo) return;
@@ -1185,7 +1204,7 @@ function renderRole(){
     if (!fbP && S.settings.uid) { box.innerHTML = `<div class="empty">Conectando…</div>`; fbInit().then(renderRole, ()=>{ box.innerHTML = `<div class="note">Sem conexão. Os registros continuam salvos neste aparelho.</div>`; }); return; }
     box.innerHTML = `
       <div class="vazio"><svg class="ilu" viewBox="0 0 80 64" aria-hidden="true"><g transform="rotate(-14 26 36)"><path d="M14 18h22l-2.6 36H16.6z" fill="var(--mostarda)" stroke="var(--ink)" stroke-width="2.2" stroke-linejoin="round"/><path d="M12.5 19c-.6-4 3.5-6.4 6.4-4.6 1.6-3 6.8-3.2 8.6-.4 2-2.4 7.2-1.6 8.2 1.6 2 .2 2.4 3.6.6 4.4H13.6" fill="#FFFDF5" stroke="var(--ink)" stroke-width="2.2" stroke-linejoin="round"/><path d="M19 30v16" stroke="#FFFDF5" stroke-width="2.2" stroke-linecap="round" opacity=".8"/></g><g transform="rotate(14 54 36)"><path d="M44 18h22l-2.6 36H46.6z" fill="var(--mostarda)" stroke="var(--ink)" stroke-width="2.2" stroke-linejoin="round"/><path d="M42.5 19c-.6-4 3.5-6.4 6.4-4.6 1.6-3 6.8-3.2 8.6-.4 2-2.4 7.2-1.6 8.2 1.6 2 .2 2.4 3.6.6 4.4H43.6" fill="#FFFDF5" stroke="var(--ink)" stroke-width="2.2" stroke-linejoin="round"/><path d="M49 30v16" stroke="#FFFDF5" stroke-width="2.2" stroke-linecap="round" opacity=".8"/></g><path d="M40 4v6M33 7l3 4M47 7l-3 4" stroke="var(--tijolo)" stroke-width="2.4" stroke-linecap="round"/></svg></div>
-      <p class="lead" style="text-align:center">Entre para ver o ranking da casa e manter backup dos seus registros.</p>
+      <p class="lead" style="text-align:center">${S.convite?`Você foi convidado para o grupo <b>${esc(S.convite.nome||"CZP-"+S.convite.code)}</b>. Crie sua conta ou entre para participar.`:"Entre para ver o ranking da casa e manter backup dos seus registros."}</p>
       <form id="fLogin">
         <div class="field"><label for="lEmail">E-mail</label><input id="lEmail" type="email" autocomplete="email" required></div>
         <div class="field"><label for="lSenha">Senha</label><input id="lSenha" type="password" autocomplete="current-password" minlength="6" required></div>
@@ -1200,6 +1219,26 @@ function renderRole(){
     $("lCriar").onclick = ()=>{ if(!$("fLogin").reportValidity()) return; run((em,pw)=>auth.createUserWithEmailAndPassword(em,pw)); };
     $("lEsqueci").onclick = ()=>{ const em=$("lEmail").value.trim(); if(!em){ err("Digite seu e-mail acima."); return; } run(()=>auth.sendPasswordResetEmail(em).then(()=>err("Enviamos um link para redefinir a senha."))); };
     return;
+  }
+  if (S.convite) {
+    const cv = S.convite;
+    if (meusGrupos().some(g=>g.code===cv.code)) { delete S.convite; save(); trocarGrupo(cv.code); }
+    else {
+      box.innerHTML = `<div class="card conv"><div class="vazio">${ILU_BRINDE}</div>
+        <p class="lead" style="text-align:center;margin-bottom:8px">Você foi convidado para o grupo</p>
+        <div class="code" style="text-align:center;font-size:32px;line-height:38px">${esc(cv.nome||"CZP-"+cv.code)}</div>
+        <div class="sub" style="text-align:center;margin-bottom:16px">CZP-${esc(cv.code)}</div>
+        <div class="field"><label for="cvNome">Seu apelido</label><input id="cvNome" maxlength="20" value="${esc(S.settings.apelido||"")}" placeholder="Ex.: Bernardo"></div>
+        <div class="err" id="cvErr"></div>
+        <button class="btn primary" id="cvOk">Entrar no grupo</button>
+        <button class="linkbtn" id="cvNo" style="margin-bottom:0">Agora não</button></div>`;
+      $("cvOk").onclick = async()=>{ const n=$("cvNome").value.trim(); if(!n){ $("cvErr").textContent="Escolha um apelido."; return; }
+        S.settings.apelido=n; save(); userRef().set({apelido:n},{merge:true}).catch(()=>{});
+        try { await entrarGrupo(cv.code); delete S.convite; save(); showToast(`Você entrou em ${nomeGrupo(cv.code)}`); lastAdded=lastDeleted=null; renderRole(); }
+        catch(e){ $("cvErr").textContent = "Esse convite não vale mais. Peça um novo para quem te chamou."; } };
+      $("cvNo").onclick = ()=>{ delete S.convite; save(); renderRole(); };
+      return;
+    }
   }
   if (!S.settings.apelido || !S.settings.grupo) {
     box.innerHTML = `
@@ -1243,6 +1282,7 @@ function renderRole(){
     <details class="box" data-k="conta"><summary><span class="sm"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="14" r="4.5" fill="var(--mostarda)"/><circle cx="8" cy="14" r="1.5" fill="#FFFDF5"/><path d="M11.3 11L20 3.5M16.5 6.5l2.2 2.2M14.3 8.4l1.6 1.6"/></svg>Grupo e conta</span></summary><div class="in">
       <div class="field"><label>Nome do grupo</label><div class="stepper"><b style="font-size:22px;text-align:left">${esc(nomeGrupo(S.settings.grupo))}</b><button class="pill" id="rRenome" style="width:auto;border-radius:999px;font-size:14px">Renomear</button></div></div>
       <div class="code">CZP-${esc(S.settings.grupo)}</div><div class="sub" style="margin-bottom:12px">Envie este código aos amigos</div>
+      <button class="btn primary" id="rConv">Convidar amigos</button>
       <button class="btn" id="rCopia">Copiar código</button>
       <div class="field"><label class="check"><input type="checkbox" id="rComp" ${S.settings.compartilhar?"checked":""}> Mostrar meus registros no ranking</label></div>
       <button class="btn danger" id="rSairG">Sair do grupo</button>
@@ -1255,6 +1295,8 @@ function renderRole(){
   if (openD.has("hist")) noitesAnteriores();
   box.querySelectorAll("[data-est]").forEach(b=>b.onclick = ()=>estoqueAjusta(b.dataset.est, +b.dataset.d));
   $("rCompra").onclick = abrirCompra;
+  $("rConv").onclick = convidar;
+  box.querySelectorAll("[data-convidar]").forEach(b=>b.onclick = convidar);
   box.querySelectorAll(".gchips [data-g]").forEach(b=>b.onclick=()=>trocarGrupo(b.dataset.g));
   $("gMais").onclick = novoGrupoSheet;
   $("rRenome").onclick = renomearGrupo;
@@ -1269,7 +1311,7 @@ function membrosHTML(D){
   const hoje = {}; D.linhas.forEach(p=>hoje[p.u]=p.ml);
   const lista = Object.entries(membros).map(([u,m])=>({u, nome:m.nome||"?", entrou:m.entrou})).sort((a,b)=>(b.u===user.uid)-(a.u===user.uid) || a.nome.localeCompare(b.nome,"pt-BR"));
   const data = v => { try { const d = v && v.toDate ? v.toDate() : (typeof v==="number" ? new Date(v) : null); return d ? d.toLocaleDateString("pt-BR",{day:"numeric",month:"short"}).replace(/\./g,"") : ""; } catch(e){ return ""; } };
-  return `<details class="box" data-k="membros"><summary><span class="sm"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.4" fill="var(--mostarda)"/><path d="M2.8 20c.6-3.6 3.1-5.6 6.2-5.6s5.6 2 6.2 5.6"/><circle cx="17" cy="9" r="2.6"/><path d="M16.4 14.6c2.6.2 4.4 2 4.8 4.8"/></svg>Membros do grupo</span> <span style="color:var(--ink-muted);font-weight:500;margin-left:auto;margin-right:12px">${lista.length}</span></summary><div class="in">${lista.map(m=>`<div class="dupla-l"><span class="pos ${m.u===user.uid?"p1":""}" style="font-size:16px">${esc(m.nome.charAt(0).toUpperCase())}</span><span class="what"><b>${esc(m.nome)}</b>${m.u===user.uid?' <small class="voce">você</small>':""}<small style="display:block;color:var(--ink-muted)">${data(m.entrou)?"Entrou em "+data(m.entrou):"Membro"}${hoje[m.u]!=null?` · hoje ${nf0.format(hoje[m.u])} ml`:""}</small></span></div>`).join("")}</div></details>`;
+  return `<details class="box" data-k="membros"><summary><span class="sm"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.4" fill="var(--mostarda)"/><path d="M2.8 20c.6-3.6 3.1-5.6 6.2-5.6s5.6 2 6.2 5.6"/><circle cx="17" cy="9" r="2.6"/><path d="M16.4 14.6c2.6.2 4.4 2 4.8 4.8"/></svg>Membros do grupo</span> <span style="color:var(--ink-muted);font-weight:500;margin-left:auto;margin-right:12px">${lista.length}</span></summary><div class="in"><button class="btn primary" data-convidar style="margin:0 0 8px">Convidar amigos</button>${lista.map(m=>`<div class="dupla-l"><span class="pos ${m.u===user.uid?"p1":""}" style="font-size:16px">${esc(m.nome.charAt(0).toUpperCase())}</span><span class="what"><b>${esc(m.nome)}</b>${m.u===user.uid?' <small class="voce">você</small>':""}<small style="display:block;color:var(--ink-muted)">${data(m.entrou)?"Entrou em "+data(m.entrou):"Membro"}${hoje[m.u]!=null?` · hoje ${nf0.format(hoje[m.u])} ml`:""}</small></span></div>`).join("")}</div></details>`;
 }
 function rankingData(){
   const pessoas = {};
@@ -1447,6 +1489,7 @@ function renderTruco(){
 }
 
 applyTheme(); syncFrac(); save(); renderAll();
+if (S.convite) go("role");
 })();
 </script>
 </body>
