@@ -159,12 +159,13 @@ function montar({us, gs, ms:mbs, rs, ps, ds}){
   const regs = rs.docs.filter(d=>d.ref.path.startsWith("users/")).map(d=>({ uid:d.ref.parent.parent.id, ...d.data() })).filter(r=>r.t);
   const membros = mbs.docs.map(d=>({ uid:d.id, g:d.ref.parent.parent.id, ...d.data() }));
   const grupos = gs.docs.map(d=>({ id:d.id, ...d.data() }));
+  const nomeG = Object.fromEntries(grupos.map(g=>[g.id, g.nome && g.nome!=="CZP" ? g.nome : "CZP-"+g.id]));
   const partidas = ps.docs.map(d=>({ g:d.ref.parent.parent.id, ...d.data() }));
   const duplas = ds.docs.length;
 
   // pessoas conhecidas = contas com documento + quem tem registro
   const pessoas = new Map();
-  users.forEach(u=>pessoas.set(u.uid, { uid:u.uid, nome:u.apelido||"", grupo:u.grupo||"", criado:u.criado, visto:u.visto, instalado:!!u.instalado, plataforma:u.plataforma||"", regs:0, ml:0, ultimo:0 }));
+  users.forEach(u=>pessoas.set(u.uid, { uid:u.uid, nome:u.apelido||"", grupo:u.grupo||"", ngrupos:Array.isArray(u.grupos)?u.grupos.length:(u.grupo?1:0), criado:u.criado, visto:u.visto, instalado:!!u.instalado, plataforma:u.plataforma||"", regs:0, ml:0, ultimo:0 }));
   regs.forEach(r=>{ if(!pessoas.has(r.uid)) pessoas.set(r.uid,{uid:r.uid,nome:"",grupo:"",criado:0,visto:0,instalado:false,plataforma:"",regs:0,ml:0,ultimo:0}); const p=pessoas.get(r.uid); p.regs++; if(r.cat!=="agua") p.ml+=r.vol||0; p.ultimo=Math.max(p.ultimo,r.t); if(!p.criado||r.t<p.criado) p.criado = p.criado||r.t; });
   membros.forEach(m=>{ const p=pessoas.get(m.uid); if(p){ if(!p.nome) p.nome=m.nome; if(!p.grupo) p.grupo=m.g; } });
   const lista = [...pessoas.values()].map(p=>({ ...p, ativo:Math.max(p.visto,p.ultimo) }));
@@ -236,12 +237,12 @@ function montar({us, gs, ms:mbs, rs, ps, ds}){
     </div>
 
     <h2>Grupos</h2>
-    <div class="card tw">${gInfo.length?`<table><thead><tr><th>Código</th><th>Membros</th><th>Registros 7 dias</th><th>Partidas</th><th>Criado</th></tr></thead><tbody>
-      ${gInfo.map(g=>`<tr><td><b>CZP-${esc(g.id)}</b><div style="font-size:12px;color:var(--muted)">${esc(g.nomes)}</div></td><td>${g.membros}</td><td>${g.r7}</td><td>${g.partidas}</td><td>${dataCurta(g.criado)}</td></tr>`).join("")}</tbody></table>`:`<div class="empty">Nenhum grupo ainda.</div>`}</div>
+    <div class="card tw">${gInfo.length?`<table><thead><tr><th>Grupo</th><th>Membros</th><th>Registros 7 dias</th><th>Partidas</th><th>Criado</th></tr></thead><tbody>
+      ${gInfo.map(g=>`<tr><td><b>${esc(g.nome&&g.nome!=="CZP"?g.nome:"CZP-"+g.id)}</b><div style="font-size:12px;color:var(--muted)">CZP-${esc(g.id)}</div><div style="font-size:12px;color:var(--muted)">${esc(g.nomes)}</div></td><td>${g.membros}</td><td>${g.r7}</td><td>${g.partidas}</td><td>${dataCurta(g.criado)}</td></tr>`).join("")}</tbody></table>`:`<div class="empty">Nenhum grupo ainda.</div>`}</div>
 
     <h2>Pessoas</h2>
     <div class="card tw">${lista.length?`<table><thead><tr><th>Apelido</th><th>Grupo</th><th>Registros</th><th>Total</th><th>Último uso</th><th>Desde</th><th>App</th></tr></thead><tbody>
-      ${lista.sort((a,b)=>b.ativo-a.ativo).map(p=>`<tr><td><b>${esc(p.nome||"Sem apelido")}</b></td><td>${p.grupo?"CZP-"+esc(p.grupo):"—"}</td><td>${p.regs}</td><td>${fmtL(p.ml)}</td><td>${quando(p.ativo)}</td><td>${dataCurta(p.criado)}</td><td>${p.instalado?`<span class="pill on">Instalado</span>`:`<span class="pill">Navegador</span>`}${p.plataforma?` <span style="font-size:12px;color:var(--muted)">${esc(p.plataforma)}</span>`:""}</td></tr>`).join("")}</tbody></table>`:`<div class="empty">Ninguém ainda.</div>`}</div>
+      ${lista.sort((a,b)=>b.ativo-a.ativo).map(p=>`<tr><td><b>${esc(p.nome||"Sem apelido")}</b></td><td>${p.grupo?esc(nomeG[p.grupo]||"CZP-"+p.grupo):"—"}${p.ngrupos>1?` <span style="font-size:12px;color:var(--muted)">+${p.ngrupos-1}</span>`:""}</td><td>${p.regs}</td><td>${fmtL(p.ml)}</td><td>${quando(p.ativo)}</td><td>${dataCurta(p.criado)}</td><td>${p.instalado?`<span class="pill on">Instalado</span>`:`<span class="pill">Navegador</span>`}${p.plataforma?` <span style="font-size:12px;color:var(--muted)">${esc(p.plataforma)}</span>`:""}</td></tr>`).join("")}</tbody></table>`:`<div class="empty">Ninguém ainda.</div>`}</div>
     <p style="color:var(--muted);font-size:12px;margin-top:16px">Só entra aqui quem tem conta. Quem usa o app sem login conta só no próprio celular e não aparece.</p>`;
   $("dash").classList.remove("hidden");
   ligarTips();

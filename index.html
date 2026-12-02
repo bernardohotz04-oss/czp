@@ -282,6 +282,14 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:4;back
 .ilu{width:76px;height:62px}
 nav.tabs .ac{fill:none;transition:fill .15s}
 nav.tabs button.on .ac{fill:var(--mostarda);stroke:currentColor}
+
+/* ===== vários grupos ===== */
+.grp{display:inline-flex;align-items:center;gap:6px;margin-top:8px;min-height:32px;padding:0 12px;border-radius:999px;background:var(--surface-1);border:1px solid var(--line);font:500 13px var(--sans);color:var(--ink-muted)}
+.grp b{color:var(--ink);font-weight:600}
+.grp .gdot{width:8px;height:8px;border-radius:50%;background:var(--verde)}
+.gchips{margin-bottom:var(--space-2)}
+.gchips .chip{max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#gMais{color:var(--ink-muted);border:1px dashed var(--line);background:transparent}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -307,6 +315,7 @@ nav.tabs button.on .ac{fill:var(--mostarda);stroke:currentColor}
     <div class="counter">
       <div><span class="big" id="cMl">0</span><span class="unit">ml</span></div>
       <div class="sub" id="cSub">Nada registrado hoje</div>
+      <button class="grp" id="grpBtn" hidden></button>
       <div class="meta" id="metaBox" hidden><div class="bar"><i id="metaBar"></i></div><div class="lbl" id="metaLbl"></div></div>
     </div>
     <button class="again" id="againBtn" hidden></button>
@@ -409,6 +418,8 @@ const ICONS = {
   garrafa:{clip:"M14 2H18V8Q23 10 23 15V29H9V15Q9 10 14 8Z",extra:"M13.6 4H18.4",label:"M9 17.5H23V24.5H9Z",top:8,bot:29,hl:"M11 14V27"},
   litrao:{clip:"M13.5 1H18.5V6Q25 8 25 14V30H7V14Q7 8 13.5 6Z",extra:"M13.1 3H18.9",label:"M7 16.5H25V24.5H7Z",top:6,bot:30,hl:"M9.2 13V28"},
   tulipa:{clip:"M9 3H23Q24.5 10 20 15Q18.5 17 19 21H13Q13.5 17 12 15Q7.5 10 9 3Z",extra:"M16 21V27M11 28H21",top:3,bot:21,hl:"M11.3 6.5Q11 10.5 13 13.5",foam:"M8.7 4C8.5 1.8 10.7 .9 12.2 2C13.2 .4 15.8 .3 16.8 1.8C18 .4 20.6 .6 21.2 2.2C22.8 1.4 24.6 2.6 24.2 4.6C24 5.6 23.4 6 22.6 6H9.8C9.1 6 8.8 5 8.7 4Z"},
+  pilsen:{clip:"M9.5 4H22.5L20.2 29H11.8Z",extra:"",top:4,bot:29,hl:"M12.4 9L13.6 25",foam:"M8.9 5.4C8.7 3 11 1.8 12.7 2.9C13.7 1.1 16.6 1 17.6 2.6C18.9 1.2 21.6 1.6 22.2 3.4C23.6 3.6 23.9 5.8 22.4 6.6H10C9.4 6.6 9 6.1 8.9 5.4Z"},
+  caneca:{clip:"M6.5 6H21.5V27Q21.5 29.5 19 29.5H9Q6.5 29.5 6.5 27Z",extra:"M21.5 11H24.5Q27.5 11 27.5 14V19Q27.5 22.5 24.5 22.5H21.5M10.5 10V25.5M14 10V25.5M17.5 10V25.5",top:6,bot:29.5,hl:"",foam:"M5.8 7.6C5.4 4.8 8.2 3.2 10.2 4.4C11.4 2.4 14.8 2.2 16 4C17.6 2.4 20.6 2.8 21.4 4.8C23 5 23.3 7.6 21.6 8.4H7C6.4 8.4 5.9 8.1 5.8 7.6Z"},
   taca:{clip:"M9 4H23Q23.5 16 16 16.5Q8.5 16 9 4Z",extra:"M16 16.5V27M11 28H21",top:4,bot:16.5,hl:"M11.2 7Q11.2 11.5 13 13.8"},
   dose:{clip:"M10 13H22L20.8 28H11.2Z",extra:"M11.1 25.4H20.9",top:13,bot:28,hl:"M12.6 16V23"},
   copo:{clip:"M8 4H24L22 28H10Z",extra:"",top:4,bot:28,hl:"M11.4 8.5L12.6 24"}
@@ -420,7 +431,9 @@ const RECIPS = [
   {id:"latao",     nome:"Latão",          ml:473, ic:"latao",     cats:["cerveja"]},
   {id:"garrafa",   nome:"Garrafa",        ml:600, ic:"garrafa",   cats:["cerveja"]},
   {id:"litrao",    nome:"Litrão",         ml:1000,ic:"litrao",    cats:["cerveja"]},
-  {id:"tulipa",    nome:"Tulipa",         ml:300, ic:"tulipa",    cats:["cerveja"]},
+  {id:"tulipa",    nome:"Chopp 300",      ml:300, ic:"tulipa",    cats:["cerveja"]},
+  {id:"chopp400",  nome:"Chopp 400",      ml:400, ic:"pilsen",    cats:["cerveja"]},
+  {id:"chopp500",  nome:"Chopp 500",      ml:500, ic:"caneca",    cats:["cerveja"]},
   {id:"shot",      nome:"Shot",           ml:50,  ic:"dose",      cats:["destilado"]},
   {id:"lavrado",   nome:"Lavrado",        ml:190, ic:"americano", cats:["destilado"]},
   {id:"taca",      nome:"Taça",           ml:150, ic:"taca",      cats:["vinho"]},
@@ -560,7 +573,15 @@ function renderGrid(){
   const b = $("splitBtn"); b.classList.toggle("on", !!split); b.textContent = split ? `÷ ${split.n}` : "Dividir";
 }
 function todayEntries(){ const k = dayKey(Date.now()); return S.entries.filter(e=>dayKey(e.t)===k); }
+function renderGrupoBtn(){
+  const b = $("grpBtn"); if (!b) return;
+  const tem = S.settings.uid && S.settings.grupo && meusGrupos().length;
+  if (!tem) { b.hidden = true; return; }
+  b.hidden = false;
+  b.innerHTML = `<span class="gdot"></span>${S.settings.compartilhar ? "No grupo" : "Só pra você ·"} <b>${esc(nomeGrupo(S.settings.grupo))}</b>${meusGrupos().length>1?" ▾":""}`;
+}
 function renderCounter(bump){
+  renderGrupoBtn();
   const es = todayEntries(); const alc = es.filter(isAlc);
   const ml = sum(alc,"vol"), g = sum(alc,"g"), water = sum(es.filter(e=>!isAlc(e)),"vol");
   $("cMl").textContent = nf0.format(ml);
@@ -704,6 +725,7 @@ function syncFrac(){ [...$("frac").children].forEach(b=>{ const on = +b.dataset.
 function sheet(title, text, okLabel, onOk, bodyHTML){
   $("shT").textContent = title; $("shP").textContent = text; $("shP").hidden = !text; $("shOk").textContent = okLabel;
   $("shBody").innerHTML = bodyHTML || "";
+  $("shNo").hidden = false;
   $("scrim").classList.add("on"); $("sheet").classList.add("on");
   const close = ()=>{ $("scrim").classList.remove("on"); $("sheet").classList.remove("on"); };
   $("shOk").onclick = ()=>{ if(onOk() !== false) close(); };
@@ -777,6 +799,7 @@ function nomearNoite(k){
     save(); nomeNoiteGrupo(k, v); if(view==="hist") renderHist(); if(view==="role") renderRole(); return true;
   }, `<div class="field"><label for="nnIn">Ex.: Aniversário do Carlos</label><input id="nnIn" maxlength="40" value="${esc(nomeNoite(k))}"></div>`);
 }
+$("grpBtn").addEventListener("click", ()=>{ if (meusGrupos().length>1) grupoSheet(); else go("role"); });
 $("todayToggle").addEventListener("click", ()=>{ todayOpen=!todayOpen; renderCounter(); });
 document.addEventListener("click", e=>{ const b=e.target.closest("[data-del]"); if(b) del(b.dataset.del); });
 $("toastUndo").addEventListener("click", undo);
@@ -850,6 +873,10 @@ const CLOUD_OK = location.protocol === "https:" && !/claude/.test(location.hostn
 let fs = null, auth = null, user = null, fbP = null;
 let membros = {}, noite = [], unsubM = null, unsubN = null, subDay = null, roleMsg = "";
 let TG = {duplas:{},partidas:{}}, unsubTD = null, unsubTP = null, tUndo = null;
+let unsubG = null;
+const meusGrupos = () => Array.isArray(S.settings.grupos) ? S.settings.grupos : (S.settings.grupos = []);
+const nomeGrupo = c => { const g = meusGrupos().find(x=>x.code===c); return (g && g.nome) || "CZP-"+c; };
+function lembrarGrupo(code, nome){ const L = meusGrupos(); const g = L.find(x=>x.code===code); if (g) { if (nome) g.nome = nome; } else L.push({code, nome:nome||""}); save(); }
 let estoque = {}, unsubE = null, unsubD = null, nomeHoje = "", histCache = "", openD = new Set();
 
 function loadScript(src){ return new Promise((ok,no)=>{ const s=document.createElement("script"); s.src=src; s.onload=ok; s.onerror=no; document.head.appendChild(s); }); }
@@ -886,8 +913,15 @@ async function afterLogin(){
     const me = await fs.doc(`users/${user.uid}`).get();
     const d = me.exists ? me.data() : {};
     if (d.apelido && !S.settings.apelido) S.settings.apelido = d.apelido;
-    if (d.grupo !== undefined) S.settings.grupo = d.grupo || null;
+    let codes = Array.isArray(d.grupos) ? d.grupos.slice() : [];
+    if (d.grupo && !codes.includes(d.grupo)) codes.push(d.grupo);
+    meusGrupos().forEach(g=>{ if (!codes.includes(g.code)) codes.push(g.code); });
+    const ok = [];
+    await Promise.all(codes.map(async c=>{ try { const gd = await fs.doc(`grupos/${c}`).get(); if (gd.exists) { ok.push(c); lembrarGrupo(c, gd.data().nome||""); } } catch(e){} }));
+    S.settings.grupos = meusGrupos().filter(x=>ok.includes(x.code));
+    if (!S.settings.grupos.find(x=>x.code===S.settings.grupo)) S.settings.grupo = d.grupo && ok.includes(d.grupo) ? d.grupo : ((S.settings.grupos[0]||{}).code || null);
     save();
+    if (!Array.isArray(d.grupos) || d.grupos.length !== ok.length) userRef().set({ grupos: ok, grupo: S.settings.grupo }, {merge:true}).catch(()=>{});
     const ua = navigator.userAgent || "";
     userRef().set({
       ultimoAcesso: firebase.firestore.FieldValue.serverTimestamp(),
@@ -895,7 +929,7 @@ async function afterLogin(){
       ...(S.settings.apelido && !d.apelido ? { apelido: S.settings.apelido } : {}),
       instalado: !!((window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone),
       plataforma: /iphone|ipad|ipod/i.test(ua) ? "iPhone" : /android/i.test(ua) ? "Android" : "Computador",
-      versao: "v5"
+      versao: "v6"
     }, {merge:true}).catch(()=>{});
   } catch(e){}
   syncPessoal();
@@ -927,9 +961,10 @@ async function cloudAdd(e){
   try {
     await fbInit(); if (!user) return;
     fs.doc(`users/${user.uid}/registros/${e.id}`).set(cloudData(e)).catch(()=>{});
-    if (S.settings.grupo && S.settings.compartilhar) {
-      e.pub = true; save();
-      fs.doc(`grupos/${S.settings.grupo}/registros/${e.id}`).set({ ...cloudData(e), uid:user.uid }).catch(()=>{});
+    const alvo = e.pubG || (S.settings.compartilhar ? S.settings.grupo : null);
+    if (alvo) {
+      e.pub = true; e.pubG = alvo; save();
+      fs.doc(`grupos/${alvo}/registros/${e.id}`).set({ ...cloudData(e), uid:user.uid }).catch(()=>{});
     }
   } catch(err){}
 }
@@ -952,7 +987,8 @@ async function cloudDel(e){
   try {
     await fbInit(); if (!user) return;
     fs.doc(`users/${user.uid}/registros/${e.id}`).delete().catch(()=>{});
-    if (e.pub && S.settings.grupo) fs.doc(`grupos/${S.settings.grupo}/registros/${e.id}`).delete().catch(()=>{});
+    const alvo = e.pubG || (e.pub ? S.settings.grupo : null);
+    if (alvo) fs.doc(`grupos/${alvo}/registros/${e.id}`).delete().catch(()=>{});
     S.deleted = S.deleted.filter(x=>x!==e.id); save();
   } catch(err){}
 }
@@ -961,26 +997,27 @@ function groupMembers(){
   return Object.entries(membros).map(([uid,m])=>({uid, nome:m.nome, eu:uid===user.uid})).sort((a,b)=>(b.eu-a.eu)||a.nome.localeCompare(b.nome,"pt-BR"));
 }
 
-function stopListeners(){ [unsubM,unsubN,unsubE,unsubD,unsubTD,unsubTP].forEach(f=>{ if(f) f(); }); unsubM=unsubN=unsubE=unsubD=unsubTD=unsubTP=null; TG={duplas:{},partidas:{}}; membros={}; noite=[]; estoque={}; nomeHoje=""; subDay=null; histCache=""; }
+function stopListeners(){ [unsubM,unsubN,unsubE,unsubD,unsubTD,unsubTP,unsubG].forEach(f=>{ if(f) f(); }); unsubM=unsubN=unsubE=unsubD=unsubTD=unsubTP=unsubG=null; TG={duplas:{},partidas:{}}; membros={}; noite=[]; estoque={}; nomeHoje=""; subDay=null; histCache=""; }
 function listenGroup(){
   stopListeners();
   const g = S.settings.grupo; if (!g || !user) { if(view==="role") renderRole(); return; }
   subDay = dayKey(Date.now());
   unsubM = fs.collection(`grupos/${g}/membros`).onSnapshot(s=>{
     membros = {}; s.forEach(d=>membros[d.id]=d.data());
-    if (!membros[user.uid] && !s.metadata.fromCache) { roleMsg = "Você não está mais no grupo."; S.settings.grupo=null; save(); stopListeners(); }
+    if (!membros[user.uid] && !s.metadata.fromCache) { roleMsg = `Você não está mais em ${nomeGrupo(g)}.`; S.settings.grupos = meusGrupos().filter(x=>x.code!==g); S.settings.grupo = (S.settings.grupos[0]||{}).code || null; save(); listenGroup(); }
     if (view==="role") renderRole();
   }, ()=>{});
   unsubN = fs.collection(`grupos/${g}/registros`).where("dia","==",subDay).onSnapshot(s=>{
     noite = s.docs.map(d=>({...d.data(), _id:d.id}));
     // partes que outro morador registrou para mim
     const local = new Set(S.entries.map(e=>e.id)); let novos = 0;
-    noite.forEach(d=>{ if (d.uid===user.uid && d.por && d.por!==user.uid && !local.has(d._id) && !S.deleted.includes(d._id)) { S.entries.push({...fromCloud(d._id,d), pub:true}); cloudAddPessoal(d._id, d); novos++; } });
+    noite.forEach(d=>{ if (d.uid===user.uid && d.por && d.por!==user.uid && !local.has(d._id) && !S.deleted.includes(d._id)) { S.entries.push({...fromCloud(d._id,d), pub:true, pubG:S.settings.grupo}); cloudAddPessoal(d._id, d); novos++; } });
     if (novos) { save(); renderCounter(true); showToast(`${novos} registro${novos>1?"s":""} dividido${novos>1?"s":""} com você`); lastAdded=lastDeleted=null; }
     if (view==="role") renderRole();
   }, ()=>{});
   unsubTD = fs.collection(`grupos/${g}/duplas`).onSnapshot(s=>{ TG.duplas={}; s.forEach(d=>TG.duplas[d.id]=d.data()); if (view==="truco") renderTruco(); }, ()=>{});
   unsubTP = fs.collection(`grupos/${g}/partidas`).where("dia",">=",subDay.slice(0,7)+"-01").onSnapshot(s=>{ TG.partidas={}; s.forEach(d=>TG.partidas[d.id]=d.data()); if (view==="truco") renderTruco(); }, ()=>{});
+  unsubG = fs.doc(`grupos/${g}`).onSnapshot(d=>{ const item = meusGrupos().find(x=>x.code===g); if (item && d.exists && d.data().nome && item.nome!==d.data().nome) { item.nome = d.data().nome; save(); renderCounter(); if (view==="role") renderRole(); } }, ()=>{});
   unsubE = fs.collection(`grupos/${g}/estoque`).onSnapshot(s=>{ estoque={}; s.forEach(d=>estoque[d.id]=d.data()); if (view==="role") renderRole(); }, ()=>{});
   unsubD = fs.doc(`grupos/${g}/noites/${subDay}`).onSnapshot(d=>{
     nomeHoje = (d.exists && d.data().nome) || "";
@@ -1029,15 +1066,16 @@ function nomeNoiteGrupo(k, v){
 function cloudAddPessoal(id, d){ fs.doc(`users/${user.uid}/registros/${id}`).set(cloudData(fromCloud(id,d))).catch(()=>{}); }
 const ALFA = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
 const novoCodigo = () => Array.from({length:6},()=>ALFA[Math.floor(Math.random()*ALFA.length)]).join("");
-async function criarGrupo(){
+async function criarGrupo(nome){
+  nome = (nome||"").trim().slice(0,30) || "CZP";
   for (let tent=0; tent<5; tent++){
     const c = novoCodigo();
     try {
       const b = fs.batch();
-      b.set(fs.doc(`grupos/${c}`), { nome:"CZP", criadoPor:user.uid, criadoEm:firebase.firestore.FieldValue.serverTimestamp() });
+      b.set(fs.doc(`grupos/${c}`), { nome, criadoPor:user.uid, criadoEm:firebase.firestore.FieldValue.serverTimestamp() });
       b.set(fs.doc(`grupos/${c}/membros/${user.uid}`), { nome:S.settings.apelido, entrou:firebase.firestore.FieldValue.serverTimestamp() });
       await b.commit();
-      await entrouNoGrupo(c); return;
+      lembrarGrupo(c, nome); await entrouNoGrupo(c); return;
     } catch(e){ if (tent===4) throw e; }
   }
 }
@@ -1048,11 +1086,13 @@ async function entrarGrupo(c){
   await entrouNoGrupo(c);
 }
 async function entrouNoGrupo(c){
+  const primeiro = meusGrupos().filter(x=>x.code!==c).length === 0;
+  try { const gd = await fs.doc(`grupos/${c}`).get(); lembrarGrupo(c, gd.exists ? (gd.data().nome||"") : ""); } catch(e){ lembrarGrupo(c, ""); }
   S.settings.grupo = c; save();
-  userRef().set({ apelido:S.settings.apelido, grupo:c }, {merge:true}).catch(()=>{});
-  if (S.settings.compartilhar) {
+  userRef().set({ apelido:S.settings.apelido, grupo:c, grupos: firebase.firestore.FieldValue.arrayUnion(c) }, {merge:true}).catch(()=>{});
+  if (primeiro && S.settings.compartilhar) {
     const b = fs.batch(); const k = dayKey(Date.now());
-    S.entries.filter(e=>dayKey(e.t)===k).forEach(e=>{ e.pub=true; b.set(fs.doc(`grupos/${c}/registros/${e.id}`), {...cloudData(e), uid:user.uid}); });
+    S.entries.filter(e=>dayKey(e.t)===k && !e.pubG).forEach(e=>{ e.pub=true; e.pubG=c; b.set(fs.doc(`grupos/${c}/registros/${e.id}`), {...cloudData(e), uid:user.uid}); });
     b.commit().catch(()=>{}); save();
   }
   listenGroup(); renderRole();
@@ -1060,8 +1100,47 @@ async function entrouNoGrupo(c){
 async function sairGrupo(){
   const g = S.settings.grupo; if (!g) return;
   try { await fs.doc(`grupos/${g}/membros/${user.uid}`).delete(); } catch(e){}
-  S.settings.grupo = null; save(); userRef().set({ grupo:null }, {merge:true}).catch(()=>{});
-  stopListeners(); renderRole();
+  S.settings.grupos = meusGrupos().filter(x=>x.code!==g);
+  S.settings.grupo = (S.settings.grupos[0]||{}).code || null; save();
+  userRef().set({ grupo:S.settings.grupo, grupos: firebase.firestore.FieldValue.arrayRemove(g) }, {merge:true}).catch(()=>{});
+  showToast(`Você saiu de ${nomeGrupo(g)}`); lastAdded=lastDeleted=null;
+  listenGroup(); renderRole(); renderCounter();
+}
+function trocarGrupo(c){
+  if (!c || c===S.settings.grupo) return;
+  S.settings.grupo = c; save(); tUndo = null;
+  if (user) userRef().set({ grupo:c }, {merge:true}).catch(()=>{});
+  listenGroup(); renderCounter(); if (view==="role") renderRole(); if (view==="truco") renderTruco();
+  showToast(`Agora em ${nomeGrupo(c)}`); lastAdded=lastDeleted=null;
+}
+function renomearGrupo(){
+  const g = S.settings.grupo; if (!g) return;
+  sheet("Nome do grupo", "Todos os membros veem o novo nome.", "Salvar", ()=>{
+    const v = $("gnIn").value.trim().slice(0,30); if (!v) { $("gnIn").focus(); return false; }
+    fs.doc(`grupos/${g}`).update({ nome:v }).then(()=>{ lembrarGrupo(g, v); renderRole(); renderCounter(); }).catch(()=>showToast("Não foi possível renomear."));
+    return true;
+  }, `<div class="field"><label for="gnIn">Ex.: Casa CZP, Atlética</label><input id="gnIn" maxlength="30" value="${esc(nomeGrupo(g).startsWith("CZP-")?"":nomeGrupo(g))}"></div>`);
+}
+function novoGrupoSheet(){
+  sheet("Outro grupo", "", "Fechar", ()=>true, `
+    <div class="field"><label for="ngNome">Nome do novo grupo</label><input id="ngNome" maxlength="30" placeholder="Ex.: Atlética"></div>
+    <button class="btn primary" type="button" id="ngCriar">Criar grupo</button>
+    <div class="or">ou</div>
+    <div class="field"><label for="ngCod">Código de convite</label><input id="ngCod" maxlength="10" autocapitalize="characters" placeholder="CZP-XXXXXX"></div>
+    <button class="btn" type="button" id="ngEntrar">Entrar no grupo</button><div class="err" id="ngErr"></div>`);
+  $("shNo").hidden = true;
+  const fecha = ()=>{ $("scrim").classList.remove("on"); $("sheet").classList.remove("on"); };
+  $("ngCriar").onclick = async()=>{ const n=$("ngNome").value.trim(); if(!n){ $("ngErr").textContent="Dê um nome ao grupo."; return; } try{ await criarGrupo(n); fecha(); showToast(`Grupo ${n} criado`); lastAdded=lastDeleted=null; }catch(e){ $("ngErr").textContent="Não foi possível criar. Verifique a conexão."; } };
+  $("ngEntrar").onclick = async()=>{ const c=$("ngCod").value; try{ await entrarGrupo(c); fecha(); showToast(`Você entrou em ${nomeGrupo(S.settings.grupo)}`); lastAdded=lastDeleted=null; }catch(e){ $("ngErr").textContent="Código não encontrado."; } };
+}
+function grupoSheet(){
+  const L = meusGrupos();
+  sheet("Seus grupos", "Seus próximos registros vão para o grupo escolhido.", "Pronto", ()=>true,
+    `<div class="mlist">${L.map(g=>`<label><input type="radio" name="gsel" value="${esc(g.code)}" ${g.code===S.settings.grupo?"checked":""}> ${esc(g.nome||"CZP-"+g.code)}</label>`).join("")}</div>
+     <button class="btn" type="button" id="gsNovo" style="margin-top:12px">Criar ou entrar em outro grupo</button>`);
+  $("shNo").hidden = true;
+  document.querySelectorAll('#shBody input[name=gsel]').forEach(i=>i.onchange = ()=>trocarGrupo(i.value));
+  $("gsNovo").onclick = ()=>{ novoGrupoSheet(); };
 }
 async function noitesAnteriores(){
   const g = S.settings.grupo; const box = $("roleHist"); if (!g||!box) return;
@@ -1114,23 +1193,25 @@ function renderRole(){
   if (!S.settings.apelido || !S.settings.grupo) {
     box.innerHTML = `
       ${roleMsg?`<div class="note">${esc(roleMsg)}</div>`:""}
-      <div class="field"><label for="gNome">Seu apelido na casa</label><input id="gNome" maxlength="20" value="${esc(S.settings.apelido||"")}" placeholder="Ex.: Bernardo"></div>
+      <div class="field"><label for="gNome">Seu apelido</label><input id="gNome" maxlength="20" value="${esc(S.settings.apelido||"")}" placeholder="Ex.: Bernardo"></div>
       <div class="err" id="gErr"></div>
-      <button class="btn primary" id="gCriar">Criar grupo da casa</button>
+      <div class="field"><label for="gGrupo">Nome do grupo</label><input id="gGrupo" maxlength="30" placeholder="Ex.: Casa CZP"></div>
+      <button class="btn primary" id="gCriar">Criar grupo</button>
       <div class="or">ou</div>
       <div class="field"><label for="gCod">Código de convite</label><input id="gCod" maxlength="10" autocapitalize="characters" placeholder="CZP-XXXXXX"></div>
       <button class="btn" id="gEntrar">Entrar no grupo</button>
       <button class="linkbtn" id="gSair">Sair da conta (${esc(user.email||"")})</button>`;
     const pega = ()=>{ const n=$("gNome").value.trim(); if(!n){ $("gErr").textContent="Escolha um apelido."; return false; } S.settings.apelido=n; save(); userRef().set({apelido:n},{merge:true}).catch(()=>{}); return true; };
-    $("gCriar").onclick = async()=>{ if(!pega()) return; roleMsg=""; try{ await criarGrupo(); }catch(e){ $("gErr").textContent="Não foi possível criar o grupo. Verifique a conexão."; } };
+    $("gCriar").onclick = async()=>{ if(!pega()) return; roleMsg=""; try{ await criarGrupo($("gGrupo").value); }catch(e){ $("gErr").textContent="Não foi possível criar o grupo. Verifique a conexão."; } };
     $("gEntrar").onclick = async()=>{ if(!pega()) return; roleMsg=""; try{ await entrarGrupo($("gCod").value); }catch(e){ $("gErr").textContent="Código não encontrado."; } };
     $("gSair").onclick = ()=>{ auth.signOut(); S.settings.uid=null; save(); };
     return;
   }
   if (subDay !== dayKey(Date.now())) listenGroup();
   const D = rankingData();
+  const seletor = `<div class="chips gchips">${meusGrupos().map(g=>`<button class="chip ${g.code===S.settings.grupo?"on":""}" data-g="${esc(g.code)}" style="--c:var(--mostarda)">${esc(g.nome||"CZP-"+g.code)}</button>`).join("")}<button class="chip" id="gMais" aria-label="Criar ou entrar em outro grupo">+ Grupo</button></div>`;
   const est = Object.entries(estoque).sort((a,b)=>estoqueNome(a[1]).localeCompare(estoqueNome(b[1]),"pt-BR"));
-  box.innerHTML = `
+  box.innerHTML = seletor + `
     <div class="counter" style="padding-top:var(--space-2)">
       ${nomeHoje?`<div class="evt">${esc(nomeHoje)}</div>`:""}
       <div><span class="big">${nf0.format(D.totMl)}</span><span class="unit">ml na casa</span></div>
@@ -1149,6 +1230,7 @@ function renderRole(){
     ${membrosHTML(D)}
     <details class="box" data-k="hist"><summary><span class="sm"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z" fill="var(--mostarda)"/><path d="M17 4.5v3M15.5 6h3"/></svg>Noites anteriores</span></summary><div class="in" id="roleHist"></div></details>
     <details class="box" data-k="conta"><summary><span class="sm"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="14" r="4.5" fill="var(--mostarda)"/><circle cx="8" cy="14" r="1.5" fill="#FFFDF5"/><path d="M11.3 11L20 3.5M16.5 6.5l2.2 2.2M14.3 8.4l1.6 1.6"/></svg>Grupo e conta</span></summary><div class="in">
+      <div class="field"><label>Nome do grupo</label><div class="stepper"><b style="font-size:22px;text-align:left">${esc(nomeGrupo(S.settings.grupo))}</b><button class="pill" id="rRenome" style="width:auto;border-radius:999px;font-size:14px">Renomear</button></div></div>
       <div class="code">CZP-${esc(S.settings.grupo)}</div><div class="sub" style="margin-bottom:12px">Envie este código aos amigos</div>
       <button class="btn" id="rCopia">Copiar código</button>
       <div class="field"><label class="check"><input type="checkbox" id="rComp" ${S.settings.compartilhar?"checked":""}> Mostrar meus registros no ranking</label></div>
@@ -1162,12 +1244,15 @@ function renderRole(){
   if (openD.has("hist")) noitesAnteriores();
   box.querySelectorAll("[data-est]").forEach(b=>b.onclick = ()=>estoqueAjusta(b.dataset.est, +b.dataset.d));
   $("rCompra").onclick = abrirCompra;
+  box.querySelectorAll(".gchips [data-g]").forEach(b=>b.onclick=()=>trocarGrupo(b.dataset.g));
+  $("gMais").onclick = novoGrupoSheet;
+  $("rRenome").onclick = renomearGrupo;
   $("rNome").onclick = ()=>nomearNoite(subDay);
   if ($("rResumo")) $("rResumo").onclick = ()=>compartilharResumo(D);
   $("rCopia").onclick = async()=>{ try{ await navigator.clipboard.writeText(`CZP-${S.settings.grupo}`); showToast("Código copiado"); }catch(e){ showToast(`Código: CZP-${S.settings.grupo}`); } lastAdded=lastDeleted=null; };
   $("rComp").onchange = e=>{ S.settings.compartilhar = e.target.checked; save(); };
-  $("rSairG").onclick = ()=>sheet("Sair do grupo?","Seus registros continuam no seu histórico. Você pode voltar com o código.","Sair do grupo",sairGrupo);
-  $("rSairC").onclick = ()=>{ stopListeners(); auth.signOut(); S.settings.uid=null; save(); };
+  $("rSairG").onclick = ()=>sheet(`Sair de ${nomeGrupo(S.settings.grupo)}?`,"Seus registros continuam no seu histórico. Você pode voltar com o código.","Sair do grupo",sairGrupo);
+  $("rSairC").onclick = ()=>{ stopListeners(); auth.signOut(); S.settings.uid=null; S.settings.grupos=[]; S.settings.grupo=null; save(); renderCounter(); };
 }
 function membrosHTML(D){
   const hoje = {}; D.linhas.forEach(p=>hoje[p.u]=p.ml);

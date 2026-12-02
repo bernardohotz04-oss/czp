@@ -34,7 +34,13 @@ service cloud.firestore {
     match /grupos/{g} {
       allow read: if member(g) || isAdmin();
       allow create: if signed() && g.size() == 6
-        && request.resource.data.criadoPor == request.auth.uid;
+        && request.resource.data.criadoPor == request.auth.uid
+        && request.resource.data.nome is string && request.resource.data.nome.size() <= 30;
+      // membros podem renomear o grupo (só o nome)
+      allow update: if member(g)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['nome'])
+        && request.resource.data.nome is string
+        && request.resource.data.nome.size() > 0 && request.resource.data.nome.size() <= 30;
 
       // entrar no grupo = criar o próprio membro (só quem sabe o código)
       match /membros/{uid} {
