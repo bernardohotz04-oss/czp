@@ -13,7 +13,7 @@ service cloud.firestore {
     }
     // painel do fundador: troque pelo seu ID (aparece no /painel)
     function isAdmin() {
-      return signed() && request.auth.uid == 'COLE_SEU_UID_AQUI';
+      return signed() && request.auth.uid == 'KBDjaVyTcXbZkHKJsmpwGdrQVg93';
     }
 
     // leitura de tudo para o painel (consultas em todos os grupos)
