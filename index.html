@@ -14,7 +14,7 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-6:24px;--space-8:32px;
@@ -182,6 +182,8 @@ h2{font-size:20px;line-height:26px;margin:var(--space-6) 0 var(--space-3)}
 .marca select{width:auto;min-height:36px;padding:4px 30px 4px 12px;border-radius:var(--radius-pill);font:600 14px var(--sans);background:var(--surface-2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23887' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 12px center;border:0;-webkit-appearance:none;appearance:none;color:var(--ink)}
 .more-btn{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:48px;margin-top:var(--space-6);padding:0 var(--space-4);border-radius:var(--radius-md);background:var(--surface-1);border:1px solid var(--line);font:600 15px var(--sans)}
 .more-btn span{color:var(--ink-muted);font-weight:500}
+#ajHist{min-height:52px;font:600 15px var(--sans)}#ajHist .sm{color:var(--ink);font-weight:600}#ajHist>span:last-child{font:400 20px var(--sans)}
+.more-btn .tg{font:400 22px var(--sans);font-style:normal;margin-left:10px;color:var(--ink-muted)}
 details.box{background:var(--surface-1);border:1px solid var(--line);border-radius:var(--radius-md);margin-bottom:var(--space-3)}
 details.box summary{list-style:none;cursor:pointer;min-height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 var(--space-4);font:600 15px var(--sans)}
 details.box summary::-webkit-details-marker{display:none}
@@ -263,16 +265,9 @@ nav.tabs::before{content:"";position:absolute;left:0;right:0;top:-6px;height:6px
 .dupla-l .wl{font:400 20px var(--display);white-space:nowrap}
 .dupla-l .wl small{font:600 12px var(--sans);color:var(--ink-muted);margin-left:2px}
 
-/* ===== textura de serigrafia ===== */
-[data-theme=light]{--grao:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.12 0 0 0 0 0.09 0 0 0 0 0.06 0 0 0 1.1 -0.62'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");--grao-cor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.95' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.1 0 0 0 0 0.06 0 0 0 0 0 0 0 0 1.15 -0.75'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");--grao-op:.38}
-[data-theme=dark]{--grao:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 0.95 0 0 0 0 0.85 0 0 0 1.05 -0.62'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");--grao-cor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.95' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.1 0 0 0 0 0.06 0 0 0 0 0 0 0 0 1.15 -0.75'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");--grao-op:.28}
-body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:4;background-image:var(--grao);background-size:200px 200px;opacity:var(--grao-op)}
-.again .tk,.btn.primary,.logo .badge,.frac button.on,.pos.p1,.pts button.tr,.bar i,.week i:not(.zero),.pill.on,.vence,.retro,.hl{background-image:var(--grao-cor);background-size:160px 160px}
-.chip.on,.cont.flash{background-image:var(--grao-cor);background-size:160px 160px}
-.ficha,.manilhas{filter:url(#serigrafia)}
-.spray{position:absolute;right:-14px;top:-2px;width:92px;height:92px;pointer-events:none;
-  background:radial-gradient(circle,var(--mostarda) 0 1.1px,transparent 1.5px) 0 0/5px 5px;
-  -webkit-mask:radial-gradient(circle,#000 28%,rgba(0,0,0,.5) 45%,transparent 68%);mask:radial-gradient(circle,#000 28%,rgba(0,0,0,.5) 45%,transparent 68%)}
+.ficha{filter:drop-shadow(3px 3px 0 rgba(31,22,8,.22))}
+[data-theme=dark] .ficha{filter:drop-shadow(3px 3px 0 rgba(0,0,0,.5))}
+[data-theme=evento] .ficha{filter:drop-shadow(3px 3px 0 #C9A24B)}
 .counter .big{text-shadow:3px 3px 0 rgba(233,168,37,.2)}
 
 /* ===== ícones e ilustrações ===== */
@@ -339,7 +334,7 @@ nav.tabs button.on .ac{fill:var(--mostarda);stroke:currentColor}
 .cartela{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin:8px 0 4px}
 .cartela i{height:10px;border-radius:3px;background:var(--surface-2)}
 .cartela i.on{background:var(--ouro,#C9A24B)}
-.ev-extra{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.ev-extra{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px}
 .ev-extra button{min-height:52px;border-radius:12px;background:var(--surface-1);border:1px solid var(--line);font:600 13px/16px var(--sans);display:flex;flex-direction:column;align-items:center;justify-content:center}
 .ev-extra button small{font:500 11px var(--sans);color:var(--ink-muted)}
 .ev-nums{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -360,6 +355,75 @@ nav.tabs button.on .ac{fill:var(--mostarda);stroke:currentColor}
 [data-theme=evento] .stat b,[data-theme=evento] .wl,[data-theme=evento] .rs,[data-theme=evento] .pos,[data-theme=evento] .lado .pt,[data-theme=evento] .card-h .s{font-weight:700!important;font-variant-numeric:lining-nums tabular-nums}
 [data-theme=evento] .stat b{font-size:34px;line-height:38px}
 [data-theme=evento] .pos{font-size:16px}
+
+/* ===== cartas ===== */
+.pcard{position:relative;aspect-ratio:5/7;border-radius:12px;background:#FFFDF6;border:1.5px solid #1F1608;color:#1F1608;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16% 9% 14%;text-align:center;box-shadow:0 3px 0 rgba(0,0,0,.18)}
+.pcard .cn{position:absolute;display:flex;flex-direction:column;align-items:center;font:700 15px/14px "Cormorant Garamond",Georgia,serif}
+.pcard .cn b{font-size:17px;line-height:16px}
+.pcard .cn.tl{top:7px;left:8px}.pcard .cn.br{bottom:10px;right:8px;transform:rotate(180deg)}
+.pcard.red .cn,.pcard.red .suit{color:#C8402E}
+.pcard .art{width:46%;aspect-ratio:1;display:grid;place-items:center;border-radius:50%;background:var(--rs,#F3E6C8)}
+.pcard .art svg{width:70%;height:70%}
+.pcard .suit{font-size:34px;line-height:1}
+.pcard .tt{font:700 17px/18px "Cormorant Garamond",Georgia,serif;margin-top:8px}
+.pcard .ds{font:500 10px/13px var(--sans);color:#5A4A3A;margin-top:4px}
+.pcard .rr{position:absolute;left:0;right:0;bottom:0;height:7px;background:var(--rc,#C9B48A)}
+.pcard.comum{--rc:#C9A46A;--rs:#F6E8CC}
+.pcard.rara{--rc:#2E7FA8;--rs:#DCEBF4}
+.pcard.lendaria{--rc:linear-gradient(90deg,#C9A24B,#FFE29A,#C9A24B);--rs:#FFF1C9;border-color:#B08D3C;box-shadow:0 0 0 2px #C9A24B,0 4px 14px rgba(201,162,75,.45)}
+.pcard.lendaria::after{content:"";position:absolute;top:-25%;bottom:-25%;left:0;width:42%;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,248,220,.7) 50%,rgba(255,255,255,0));transform:translateX(-170%) skewX(-20deg);animation:brilho 4.2s cubic-bezier(.45,0,.25,1) infinite;pointer-events:none;will-change:transform;z-index:2}
+.pcard.lendaria{isolation:isolate;transform:translateZ(0)}
+.pcard.lock.lendaria::after{opacity:.45}
+.album button:nth-child(3n+2) .pcard.lendaria::after{animation-delay:1.1s}.album button:nth-child(3n) .pcard.lendaria::after{animation-delay:2.2s}
+@keyframes brilho{0%{transform:translateX(-170%) skewX(-20deg)}45%,100%{transform:translateX(340%) skewX(-20deg)}}
+@media (prefers-reduced-motion:reduce){.pcard.lendaria::after{animation:none;opacity:0}.revela{animation:none}.flip .in{transition:none}}
+.pcard.evento{background:#17121F;color:#F3EEFA;border-color:#C9A24B}
+.pcard.evento .ds{color:#CDBFE3}.pcard.evento .cn{color:#C9A24B}.pcard.evento .art{--rs:#2B1A44}
+.pcard.desafio{--rc:#8B3FE0;--rs:#EFE4FF}
+.pcard.desafio.peso{--rc:#C8402E}
+.flip .pcard .ds.grito{font:700 19px/23px var(--sans);color:#1F1608;letter-spacing:.01em}
+.monte.fechado{filter:grayscale(.85) brightness(.92);opacity:.7}
+.seg.off{opacity:.45;pointer-events:none}
+.trava{margin-top:16px;text-align:center;display:grid;gap:6px}
+.trava .bar{height:8px;border-radius:99px;background:var(--surface-2,#F3E6C8);overflow:hidden;border:1.5px solid var(--ink,#1F1A14)}
+.trava .bar i{display:block;height:100%;background:var(--brand,#E8A400);transition:width .4s}
+.trava b{font:700 15px var(--sans)}.trava span{font:500 13px var(--sans);color:var(--ink-muted)}
+.pcard .pena{display:block;margin-top:8px;padding-top:6px;border-top:1px dashed rgba(0,0,0,.18);font:700 10.5px/13px var(--sans);letter-spacing:.04em;text-transform:uppercase;color:#B0302A}
+.flip .pcard .pena{font-size:11.5px}
+.pcard.lock{background:repeating-linear-gradient(45deg,#C8402E 0 8px,#B3361F 8px 16px);border-color:#1F1608}
+.pcard.lock>*{visibility:hidden}
+.pcard.lock.rara{box-shadow:0 0 0 2.5px #2F6FD6,0 3px 0 rgba(0,0,0,.18)}
+[data-theme=evento] .pcard.lock{background:repeating-linear-gradient(45deg,#8B3FE0 0 8px,#6E2BC0 8px 16px)}
+.pcard.lock::before{content:"?";position:absolute;inset:0;display:grid;place-items:center;font:700 40px "Cormorant Garamond",Georgia,serif;color:#FFF3D4;visibility:visible}
+.pback{position:relative;aspect-ratio:5/7;border-radius:12px;border:1.5px solid #1F1608;background:repeating-linear-gradient(45deg,#C8402E 0 9px,#A92F1C 9px 18px);display:grid;place-items:center;box-shadow:0 3px 0 rgba(0,0,0,.18)}
+.pback span{background:#FFC20E;color:#1F1608;font:400 20px var(--display, Anton);padding:6px 10px;border-radius:6px;border:1.5px solid #1F1608;transform:rotate(-6deg);font-family:Anton,Impact,sans-serif}
+[data-theme=evento] .pback{background:repeating-linear-gradient(45deg,#8B3FE0 0 9px,#6E2BC0 9px 18px)}
+.album{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.album .pcard .tt{font-size:13px;line-height:14px}.album .pcard .ds{display:none}.album .pcard .cn{font-size:11px;line-height:11px}.album .pcard .cn b{font-size:13px;line-height:12px}.album .pcard .suit{font-size:24px}
+.album button{padding:0;background:none;border:0;text-align:center}
+.album .leg{display:block;margin-top:6px;font:600 11px/14px var(--sans);color:var(--ink-muted)}
+.mesa{display:flex;align-items:center;justify-content:center;gap:14px;padding:10px 0 4px}
+.flip{width:min(230px,62vw);perspective:1100px}
+.flip .in{position:relative;transition:transform .7s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.flip .f,.flip .b{backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.flip .f{position:absolute;inset:0;transform:rotateY(180deg)}
+.flip .pcard .tt{font-size:24px;line-height:25px}.flip .pcard .ds{font-size:13px;line-height:17px;color:#3E3226}
+.monte{position:relative;width:min(230px,62vw)}
+.monte::before,.monte::after{content:"";position:absolute;inset:0;border-radius:12px;border:1.5px solid #1F1608;background:#A92F1C}
+.monte::before{transform:translate(6px,6px) rotate(3deg)}.monte::after{transform:translate(3px,3px) rotate(1.5deg)}
+.monte .pback{z-index:1}
+[data-theme=evento] .monte::before,[data-theme=evento] .monte::after{background:#6E2BC0}
+.progresso{display:flex;align-items:center;gap:10px;margin:6px 0 12px}
+.progresso .bar{flex:1}
+.cat-chip.peso{background:#FFE1DA;color:#B0302A}
+.cat-chip{display:inline-block;font:600 11px var(--sans);text-transform:uppercase;letter-spacing:.08em;padding:3px 10px;border-radius:999px;background:#EFE4FF;color:#5B23A8;margin-bottom:6px}
+.revela .pcard{width:min(220px,58vw);margin:0 auto}
+.revela .pcard .tt{font-size:24px;line-height:25px}.revela .pcard .ds{font-size:12.5px;line-height:16px}
+.revela{animation:aparece .6s cubic-bezier(.2,.8,.2,1)}
+@keyframes aparece{0%{transform:scale(.6) rotate(-8deg);opacity:0}100%{transform:none;opacity:1}}
+html{font-synthesis:none}
+html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -367,8 +431,6 @@ nav.tabs button.on .ac{fill:var(--mostarda);stroke:currentColor}
 <div class="wrap">
   <header class="top">
     <div class="logo"><span class="badge">CZP</span><span class="ev-tag" id="evTag"></span></div>
-    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="serigrafia"><feTurbulence type="fractalNoise" baseFrequency="1.2" numOctaves="1" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="1.6"/></filter></svg>
-    <div class="spray" aria-hidden="true"></div>
     <svg class="ficha" viewBox="0 0 62 62" aria-hidden="true">
       <circle cx="31" cy="31" r="29" fill="var(--tijolo)" stroke="var(--ink)" stroke-width="2"/><rect x="28" y="1" width="6" height="9" rx="1" fill="#FFF8E7" transform="rotate(0 31 31)"/><rect x="28" y="1" width="6" height="9" rx="1" fill="#FFF8E7" transform="rotate(45 31 31)"/><rect x="28" y="1" width="6" height="9" rx="1" fill="#FFF8E7" transform="rotate(90 31 31)"/><rect x="28" y="1" width="6" height="9" rx="1" fill="#FFF8E7" transform="rotate(135 31 31)"/><rect x="28" y="1" width="6" height="9" rx="1" fill="#FFF8E7" transform="rotate(180 31 31)"/><rect x="28" y="1" width="6" height="9" rx="1" fill="#FFF8E7" transform="rotate(225 31 31)"/><rect x="28" y="1" width="6" height="9" rx="1" fill="#FFF8E7" transform="rotate(270 31 31)"/><rect x="28" y="1" width="6" height="9" rx="1" fill="#FFF8E7" transform="rotate(315 31 31)"/>
       <circle cx="31" cy="31" r="18" fill="none" stroke="#FFF8E7" stroke-width="1.6" stroke-dasharray="3 3"/>
@@ -406,6 +468,9 @@ nav.tabs button.on .ac{fill:var(--mostarda);stroke:currentColor}
   <!-- EVENTO -->
   <section class="view" id="v-evento"><div id="evBox"></div></section>
 
+  <!-- CARTAS -->
+  <section class="view" id="v-cartas"><div id="cartasBox"></div></section>
+
   <!-- RANKING -->
   <section class="view" id="v-role"><h2>Ranking da casa</h2><div id="roleBox"></div></section>
 
@@ -414,6 +479,7 @@ nav.tabs button.on .ac{fill:var(--mostarda);stroke:currentColor}
 
   <!-- HISTÓRICO (com números) -->
   <section class="view" id="v-hist">
+    <button class="linkbtn" id="histVolta" style="margin:12px 0 0;text-align:left">← Ajustes</button>
     <h2>Histórico</h2>
     <div class="stats">
       <div class="stat"><b id="sWeek">0</b><span>nos últimos 7 dias</span></div>
@@ -430,6 +496,7 @@ nav.tabs button.on .ac{fill:var(--mostarda);stroke:currentColor}
   <!-- AJUSTES -->
   <section class="view" id="v-aj">
     <h2>Ajustes</h2>
+    <button class="more-btn" id="ajHist" style="margin:0 0 var(--space-4)"><span class="sm"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/><path d="M9 4h2v16H9z" fill="var(--mostarda)"/></svg>Histórico e números</span><span>→</span></button>
     <div class="field"><label>Tema</label><div class="seg" id="themeSeg"><button data-t="light">Claro</button><button data-t="dark">Escuro</button></div></div>
     <div class="field"><label for="meta">Meta semanal (litros)</label><input type="number" inputmode="decimal" step="0.5" min="0" id="meta" placeholder="Sem meta"><div class="hint">Com meta, aparece uma barra na tela inicial.</div></div>
     <div class="field"><label for="agua">Lembrete de água a cada</label><select id="agua"><option value="0">Nunca</option><option value="2">2 bebidas</option><option value="3">3 bebidas</option><option value="4">4 bebidas</option></select></div>
@@ -457,7 +524,7 @@ nav.tabs button.on .ac{fill:var(--mostarda);stroke:currentColor}
   <button class="on" data-v="hoje"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path class="ac" d="M6.7 9h10.6l-1.1 12H7.8z"/><path d="M6 4h12l-1.6 17H7.6z"/><path d="M5.6 5.2C5.2 3.2 7.4 2 9 3c.9-1.5 3.6-1.6 4.6-.2 1.2-1.2 3.8-.8 4.3.8 1.2.1 1.4 2 .2 2.4H6.4" fill="var(--surface-1)"/></svg>Hoje</button>
   <button data-v="role" style="order:2"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="ac" d="M9 9h6v12H9z"/><path d="M3 14h6v7H3zM15 12h6v9h-6z"/><path d="M12 2.5l1 2 2.2.3-1.6 1.5.4 2.2-2-1-2 1 .4-2.2-1.6-1.5 2.2-.3z"/></svg>Ranking</button>
   <button data-v="truco" style="order:3"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path class="ac" d="M12 3C8 7.5 4 10 4 13.5a4 4 0 0 0 7 2.6V17l-1.5 4h5L13 17v-.9a4 4 0 0 0 7-2.6C20 10 16 7.5 12 3z"/></svg>Jogos</button>
-  <button data-v="hist" style="order:4"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path class="ac" d="M9 4h2v16H9z"/><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Histórico</button>
+  <button data-v="cartas" style="order:4"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><rect x="3.5" y="5" width="11" height="15" rx="2" transform="rotate(-10 9 12.5)"/><rect class="ac" x="9.5" y="4" width="11" height="15" rx="2" transform="rotate(8 15 11.5)"/><path d="M15 9.5l1 2 2 .3-1.5 1.4.4 2-1.9-1-1.9 1 .4-2-1.5-1.4 2-.3z" stroke-width="1.4"/></svg>Cartas</button>
   <button data-v="aj" style="order:5"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Ajustes</button>
 </div></nav>
 
@@ -715,7 +782,7 @@ function renderCounter(bump){
   renderAgain();
   const tg = $("todayToggle"), tl = $("todayList");
   if(es.length){
-    tg.hidden = false; $("todayCount").textContent = `${es.length} ${todayOpen?"▲":"▼"}`;
+    tg.hidden = false; $("todayCount").innerHTML = `${es.length}<i class="tg">${todayOpen?"–":"+"}</i>`;
     tl.hidden = !todayOpen; if(todayOpen) tl.innerHTML = rowsHTML(es.slice().sort((a,b)=>b.t-a.t));
   } else { tg.hidden = true; tl.hidden = true; }
 }
@@ -774,6 +841,7 @@ function renderRetro(){
 }
 function renderAj(){
   [...$("themeSeg").children].forEach(b=>b.classList.toggle("on", b.dataset.t===S.settings.theme));
+  { const ev = modoEvento(); $("themeSeg").classList.toggle("off", ev); let n = $("themeEvNote"); if (!n) { n = document.createElement("div"); n.id="themeEvNote"; n.className="hint"; n.style.marginTop="6px"; $("themeSeg").after(n); } n.hidden = !ev; n.textContent = "No modo evento o app fica roxo e preto. O tema volta quando você sair."; }
   $("meta").value = S.settings.metaL ?? "";
   $("agua").value = String(S.settings.agua);
   [...$("gpdSeg").children].forEach(b=>b.classList.toggle("on", +b.dataset.g===S.settings.gpd));
@@ -783,7 +851,7 @@ function renderAj(){
   $("abvList").innerHTML = CATS.filter(c=>c.id!=="agua").map(c=>`<div class="inline"><span>${c.nome}</span><input type="number" inputmode="decimal" step="0.1" min="0" max="100" data-abv="${c.id}" value="${S.settings.abv[c.id]}"></div>`).join("");
   $("volList").innerHTML = RECIPS.map(r=>`<div class="inline"><span>${esc(r.nome)}</span><input type="number" inputmode="numeric" min="1" max="5000" data-ml="${r.id}" value="${mlDe(r.id)}"></div>`).join("");
 }
-function renderAll(){ renderChips(); renderGrid(); renderCounter(); if (typeof renderEvHoje==="function") renderEvHoje(); if(view==="evento") renderEvento(); if(view==="hist")renderHist(); if(view==="role" && typeof renderRole==="function") renderRole(); }
+var renderAll = function(){ renderChips(); renderGrid(); renderCounter(); if (typeof renderEvHoje==="function") renderEvHoje(); if(view==="evento") renderEvento(); if(view==="hist")renderHist(); if(view==="role" && typeof renderRole==="function") renderRole(); }
 
 // ---------- ações ----------
 function makeEntry(rid, vol, extra){
@@ -814,6 +882,7 @@ function add(rid){
   if(rest!=null && rest<=3) msg += rest>0 ? ` · Estoque: restam ${nf1.format(rest)}` : " · Estoque acabou";
   frac = 1; split = null; syncFrac(); renderGrid();
   renderCounter(true); showToast(msg, true);
+  setTimeout(()=>checarConquistas(), 600);
 }
 function del(id){
   const i = S.entries.findIndex(e=>e.id===id); if(i<0) return;
@@ -840,7 +909,7 @@ function sheet(title, text, okLabel, onOk, bodyHTML){
   $("shBody").innerHTML = bodyHTML || "";
   $("shNo").hidden = false; $("shT").hidden = false;
   $("scrim").classList.add("on"); $("sheet").classList.add("on");
-  const close = ()=>{ $("scrim").classList.remove("on"); $("sheet").classList.remove("on"); };
+  const close = ()=>{ $("scrim").classList.remove("on"); $("sheet").classList.remove("on"); setTimeout(()=>{ if (typeof revelaFila!=="undefined" && revelaFila.length) mostrarRevela(); }, 400); };
   $("shOk").onclick = ()=>{ if(onOk() !== false) close(); };
   $("shNo").onclick = close; $("scrim").onclick = close;
 }
@@ -872,8 +941,8 @@ function go(v){
   if (v==="evento" && !evVisivel()) v = "hoje";
   view = v;
   document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on", s.id==="v-"+v));
-  document.querySelectorAll("nav.tabs button").forEach(b=>b.classList.toggle("on", b.dataset.v===v));
-  if(v==="hist") renderHist(); if(v==="aj") renderAj(); if(v==="hoje") renderCounter(); if(v==="role") renderRole(); if(v==="truco") renderTruco(); if(v==="evento") renderEvento();
+  document.querySelectorAll("nav.tabs button").forEach(b=>b.classList.toggle("on", b.dataset.v===(v==="hist"?"aj":v)));
+  if(v==="hist") renderHist(); if(v==="aj") renderAj(); if(v==="hoje") renderCounter(); if(v==="role") renderRole(); if(v==="truco") renderTruco(); if(v==="evento") renderEvento(); if(v==="cartas") renderCartas();
   window.scrollTo(0,0);
 }
 
@@ -917,7 +986,7 @@ $("grpBtn").addEventListener("click", ()=>{ if (meusGrupos().length) grupoSheet(
 $("todayToggle").addEventListener("click", ()=>{ todayOpen=!todayOpen; renderCounter(); });
 document.addEventListener("click", e=>{ const b=e.target.closest("[data-del]"); if(b) del(b.dataset.del); });
 $("toastUndo").addEventListener("click", undo);
-$("themeSeg").addEventListener("click", e=>{ const b=e.target.closest("button"); if(!b) return; S.settings.theme=b.dataset.t; save(); applyTheme(); renderAj(); });
+$("themeSeg").addEventListener("click", e=>{ const b=e.target.closest("button"); if(!b || modoEvento()) return; S.settings.theme=b.dataset.t; save(); applyTheme(); renderAj(); });
 $("meta").addEventListener("change", e=>{ const v=parseFloat(String(e.target.value).replace(",",".")); S.settings.metaL = v>0 ? v : null; save(); renderCounter(); });
 $("agua").addEventListener("change", e=>{ S.settings.agua=+e.target.value; save(); });
 $("gpdSeg").addEventListener("click", e=>{ const b=e.target.closest("button"); if(!b) return; S.settings.gpd=+b.dataset.g; save(); renderAj(); renderCounter(); });
@@ -1261,7 +1330,7 @@ function novoGrupoSheet(){
     <div class="field"><label for="ngCod">Código de convite</label><input id="ngCod" maxlength="10" autocapitalize="characters" placeholder="CZP-XXXXXX"></div>
     <button class="btn" type="button" id="ngEntrar">Entrar no grupo</button><div class="err" id="ngErr"></div>`);
   $("shNo").hidden = true;
-  const fecha = ()=>{ $("scrim").classList.remove("on"); $("sheet").classList.remove("on"); };
+  const fecha = ()=>{ $("scrim").classList.remove("on"); $("sheet").classList.remove("on"); setTimeout(()=>{ if (revelaFila.length) mostrarRevela(); }, 400); };
   $("ngCriar").onclick = async()=>{ const n=$("ngNome").value.trim(); if(!n){ $("ngErr").textContent="Dê um nome ao grupo."; return; } try{ await criarGrupo(n); fecha(); showToast(`Grupo ${n} criado`); lastAdded=lastDeleted=null; }catch(e){ $("ngErr").textContent="Não foi possível criar. Verifique a conexão."; } };
   $("ngEntrar").onclick = async()=>{ const c=$("ngCod").value; try{ await entrarGrupo(c); fecha(); showToast(`Você entrou em ${nomeGrupo(S.settings.grupo)}`); lastAdded=lastDeleted=null; }catch(e){ $("ngErr").textContent="Código não encontrado."; } };
 }
@@ -1555,6 +1624,7 @@ function placarNoite(parts){
 }
 function renderTruco(){
   const box = $("trucoBox"); if (!box) return;
+  setTimeout(()=>checarConquistas(), 0);
   const jogo = S.settings.jogo === "sinuca" ? "sinuca" : "truco";
   [...$("jogoSeg").children].forEach(b=>b.classList.toggle("on", b.dataset.j===jogo));
   document.querySelector("#v-truco .manilhas").style.display = jogo==="truco" ? "" : "none";
@@ -1687,15 +1757,17 @@ const DRINKS_EV = [
   { id:"tropical", nome:"Surpresa Tropical", ing:"Melancia, limão, xarope de maçã verde e vodka", vol:300, g:gDe(50,37.5), ic:"copo" }
 ];
 const EXTRAS_EV = [
-  { id:"lata", nome:"Cerveja lata", cat:"cerveja", vol:350, abv:5, rid:"lata" },
-  { id:"copo", nome:"Cerveja copo", cat:"cerveja", vol:300, abv:5, rid:"copodrink" },
+  { id:"taca", nome:"Cerveja na taça", cat:"cerveja", vol:300, abv:5, rid:"ev_cerveja_taca" },
   { id:"agua", nome:"Água", cat:"agua", vol:300, abv:0, rid:"copoagua" }
 ];
 const evVisivel = () => Date.now() < EVENTO.fim;
 const evAcontecendo = () => Date.now() >= EVENTO.ini && Date.now() < EVENTO.fim;
 const evEntrou = () => S.settings.evEntrou === EVENTO.id;
 const modoEvento = () => evVisivel() && evEntrou() && S.settings.evModo === EVENTO.id;
-const naJanela = t => t >= EVENTO.ini && t < EVENTO.fim;
+const naJanela = t => !CLOUD_OK || (t >= EVENTO.ini && t < EVENTO.fim);
+const evPrevia = () => !CLOUD_OK;
+function regsEvento(){ return evPrevia() ? S.entries.filter(e=>e.evento===EVENTO.id).map(e=>({uid:"eu", t:e.t, did:e.did, nome:e.nome, cat:e.cat, vol:e.vol, g:e.g})) : evRegs; }
+function partsEvento(){ return evPrevia() ? (evEntrou() ? { eu:{ nome:S.settings.apelido||"Você" } } : {}) : evParts; }
 function meusRegsEvento(){ return S.entries.filter(e=>e.evento===EVENTO.id && naJanela(e.t)); }
 function minhaCartela(){ const c = {}; meusRegsEvento().forEach(e=>{ if (e.did) c[e.did]=(c[e.did]||0)+1; }); return c; }
 let evParts = {}, evRegs = [], unsubEvP = null, unsubEvR = null, evOuvindo = false;
@@ -1727,7 +1799,9 @@ function addEvento(item, drink){
   const e = { id:uidGen(), t:Date.now(), cat, rid: drink ? "ev_"+item.id : item.rid, nome:item.nome, mid:"", marca:"", ml:vol, frac:1, vol, abv, g,
               price:null, evento:EVENTO.id, did: drink ? item.id : "" };
   const antes = drink ? (minhaCartela()[item.id]||0) : 0;
-  S.entries.push(e); save();
+  S.entries.push(e);
+  { const k = dayKey(e.t); if (!S.nights[k]) S.nights[k] = EVENTO.nome; }
+  save();
   lastAdded = { mine:e.id, others:[] }; lastDeleted = null;
   cloudAdd(e);
   if (S.settings.uid) fbInit().then(()=>{ if (user) fs.doc(`eventos/${EVENTO.id}/registros/${e.id}`).set({ uid:user.uid, t:e.t, did:e.did, nome:e.nome, cat, vol, g }).catch(()=>{}); }).catch(()=>{});
@@ -1739,6 +1813,7 @@ function addEvento(item, drink){
     if (n===DRINKS_EV.length) buzz([60,40,60,40,160]);
   }
   renderCounter(true); renderEvHoje(); showToast(msg, true);
+  setTimeout(()=>checarConquistas(), 600);
   const b = document.querySelector(`[data-ev="${item.id}"]`); if (b){ b.classList.add("flash"); setTimeout(()=>b.classList.remove("flash"),300); }
 }
 function renderEvHoje(){
@@ -1750,11 +1825,11 @@ function renderEvHoje(){
   const c = minhaCartela(), n = Object.keys(c).length;
   box.innerHTML = `
     <div class="ev-sair"><span>Modo evento ligado</span><button id="evSair">Sair</button></div>
-    ${!evAcontecendo()?`<div class="note" style="margin-top:10px">${Date.now()<EVENTO.ini?"O evento começa sábado, 12/12. Registros antes disso não entram na noite.":"O evento terminou."}</div>`:""}
+    ${!evAcontecendo() && !evPrevia()?`<div class="note" style="margin-top:10px">${Date.now()<EVENTO.ini?"O evento começa sábado, 12/12. Registros antes disso não entram na noite.":"O evento terminou."}</div>`:""}
     <div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:16px"><span class="ev-kick">Carta de drinks</span><span class="ev-quando">${n} de ${DRINKS_EV.length}${n===DRINKS_EV.length?" · carta fechada!":""}</span></div>
     <div class="cartela">${DRINKS_EV.map(d=>`<i class="${c[d.id]?"on":""}"></i>`).join("")}</div>
     <div class="carta" style="margin-top:10px">${DRINKS_EV.map((d,i)=>`<button class="drink ${c[d.id]?"ok":""}" data-ev="${d.id}" aria-label="${esc(d.nome)}"><span class="ck"></span><span class="dn">${esc(d.nome)}</span><span class="di">${esc(d.ing)}</span><span class="dq">${c[d.id]?`${c[d.id]}× · `:""}${d.vol} ml</span></button>`).join("")}</div>
-    ${(()=>{ const t={}; evRegs.filter(r=>naJanela(r.t)&&r.did).forEach(r=>t[r.nome]=(t[r.nome]||0)+1); const top=Object.entries(t).sort((a,b)=>b[1]-a[1]).slice(0,3);
+    ${(()=>{ const t={}; regsEvento().filter(r=>naJanela(r.t)&&r.did).forEach(r=>t[r.nome]=(t[r.nome]||0)+1); const top=Object.entries(t).sort((a,b)=>b[1]-a[1]).slice(0,3);
       return top.length?`<div class="card" style="margin-top:14px"><div class="ev-kick" style="margin-bottom:6px">Mais pedidos da noite</div>${top.map(([k,n],i)=>`<div class="dupla-l" style="min-height:40px"><span class="pos ${i===0?"p1":""}" style="width:28px;height:28px;font-size:12px">${i+1}</span><span class="what ev-serif" style="font-size:18px">${esc(k)}</span><span class="wl">${n}</span></div>`).join("")}</div>`:""; })()}
     <div class="ev-kick" style="margin-top:18px">Também no baile</div>
     <div class="ev-extra">${EXTRAS_EV.map(x=>`<button data-evx="${x.id}">${esc(x.nome)}<small>${x.vol} ml</small></button>`).join("")}</div>`;
@@ -1767,8 +1842,12 @@ function renderEvento(){
   const quando = "Sáb 12/12 até dom 13/12, 12h";
   const st = evAcontecendo() ? `<span class="ev-status live"><i></i>Acontecendo agora</span>` : Date.now()<EVENTO.ini ? `<span class="ev-status"><i></i>Começa sábado</span>` : `<span class="ev-status"><i></i>Encerrado</span>`;
   let h = `<div style="padding-top:12px"><div class="ev-kick">Evento especial</div><div class="ev-title">${esc(EVENTO.nome)}</div><div class="ev-quando">${quando}</div>${st}</div>`;
-  if (!CLOUD_OK) { box.innerHTML = h + `<div class="note">O evento funciona no app publicado, com internet.</div>`; return; }
-  if (!S.settings.uid) {
+  if (evPrevia() && !evEntrou()) {
+    box.innerHTML = h + `<div class="card" style="margin-top:16px"><p class="lead" style="margin:0 0 12px">Prévia: aqui o evento roda só neste aparelho, para ver o visual. No app publicado ele fica ao vivo para todo mundo.</p><button class="btn primary" id="evPrev" style="margin:0">Ver prévia do modo evento</button></div>`;
+    $("evPrev").onclick = ()=>{ S.settings.evEntrou = EVENTO.id; S.settings.evModo = EVENTO.id; save(); applyTheme(); renderAll(); go("hoje"); };
+    return;
+  }
+  if (!evPrevia() && !S.settings.uid) {
     box.innerHTML = h + `<div class="card" style="margin-top:16px"><p class="lead" style="margin:0 0 12px">Para entrar no evento, entre na sua conta primeiro (é a mesma do Ranking).</p><button class="btn primary" id="evLogin" style="margin:0">Entrar na conta</button></div>`;
     $("evLogin").onclick = ()=>go("role"); return;
   }
@@ -1782,8 +1861,9 @@ function renderEvento(){
       try { await entrarEvento(); } catch(e){ $("evErr").textContent = e.message==="login" ? "Entre na sua conta primeiro." : "Não foi possível entrar. Verifique a conexão."; } };
     return;
   }
-  evListen();
-  const regs = evRegs.filter(r=>naJanela(r.t));
+  if (!evPrevia()) evListen();
+  const evParts = partsEvento();
+  const regs = regsEvento().filter(r=>naJanela(r.t));
   const alc = regs.filter(r=>r.cat!=="agua"), drinks = regs.filter(r=>r.did);
   const pessoas = new Set(regs.map(r=>r.uid)).size, part = Object.keys(evParts).length;
   const porDrink = {}; alc.forEach(r=>{ const k = r.nome; porDrink[k]=(porDrink[k]||0)+1; });
@@ -1795,12 +1875,13 @@ function renderEvento(){
   const pp = {}; alc.forEach(r=>{ (pp[r.uid] ||= {ml:0,n:0}); pp[r.uid].ml+=r.vol||0; pp[r.uid].n++; });
   const rank = Object.entries(pp).sort((a,b)=>b[1].ml-a[1].ml);
   h += `
+    ${evPrevia()?`<div class="note" style="margin-top:16px">Prévia: os números abaixo usam só os seus registros deste aparelho.</div>`:""}
     ${modoEvento()?"":`<button class="btn primary" id="evModo" style="margin-top:16px">Ativar modo evento</button>`}
     <h2>Números da noite</h2>
     <div class="ev-nums">
       <div class="stat"><b>${nf0.format(alc.length)}</b><span>bebidas registradas</span></div>
       <div class="stat"><b>${fmtL(sum(alc,"vol"))}</b><span>no total</span></div>
-      <div class="stat"><b>${part}</b><span>no evento · ${pessoas} registraram</span></div>
+      <div class="stat"><b>${part}</b><span>${part===1?"pessoa":"pessoas"} no evento${pessoas&&pessoas!==part?` · ${pessoas} já ${pessoas===1?"registrou":"registraram"}`:""}</span></div>
       <div class="stat"><b>${fecharam.length}</b><span>fecharam a carta${quase?` · ${quase} quase lá`:""}</span></div>
     </div>
     <h2>Mais pedidos da noite</h2>
@@ -1837,6 +1918,169 @@ async function mostrarQR(url, nome, dica){
 // mostra/esconde a aba do evento
 function navEvento(){ const b = $("navEvento"); if (b) b.hidden = !evVisivel(); }
 navEvento(); setInterval(()=>{ navEvento(); if (!evVisivel() && document.documentElement.dataset.theme==="evento") { applyTheme(); renderAll(); } }, 60000);
+
+// ================= CARTAS: desafios e conquistas =================
+const NAIPE_VERM = s => s==="♥" || s==="♦";
+function artIcon(ic){ return ic && ICONS[ic] ? iconSVG(ic, .7, "var(--rc-art,#F5A800)", "c"+Math.random().toString(36).slice(2,7), "drink") : ""; }
+const CONQ = [
+  { id:"primeiro", nome:"Primeiro Gole", desc:"Registrou a primeira bebida.", rar:"comum", naipe:"♥", rank:"A", ic:"americano", ok:()=>S.entries.some(isAlc) },
+  { id:"hidratado", nome:"Hidratado", desc:"Tomou 3 copos d'água na mesma noite.", rar:"comum", naipe:"♠", rank:"3", ic:"copo", ok:()=>{ const c={}; S.entries.filter(e=>e.cat==="agua").forEach(e=>{ const k=dayKey(e.t); c[k]=(c[k]||0)+1; }); return Object.values(c).some(n=>n>=3); } },
+  { id:"racha", nome:"Racha a Conta", desc:"Dividiu uma bebida com a galera.", rar:"comum", naipe:"♦", rank:"2", ic:"litrao", ok:()=>S.entries.some(e=>(e.div||1)>1) },
+  { id:"noite", nome:"Noite Histórica", desc:"Deu nome a uma noite.", rar:"comum", naipe:"♣", rank:"7", ic:"taca", ok:()=>Object.values(S.nights||{}).some(n=>n && n!==EVENTO.nome) },
+  { id:"turma", nome:"A Turma", desc:"Criou ou entrou num grupo.", rar:"comum", naipe:"♥", rank:"K", ic:"caneca", ok:()=>meusGrupos().length>0 },
+  { id:"rotulos", nome:"Colecionador de Rótulos", desc:"Provou 5 marcas diferentes.", rar:"rara", naipe:"♠", rank:"5", ic:"longneck", ok:()=>new Set(S.entries.map(e=>e.marca).filter(Boolean)).size>=5 },
+  { id:"boteco", nome:"Clássico de Boteco", desc:"Copo americano e truco na mesma noite.", rar:"rara", naipe:"♣", rank:"Q", ic:"americano", ok:()=>{ const dias=new Set(S.entries.filter(e=>e.rid==="americano").map(e=>dayKey(e.t))); return Object.values(TT().partidas||{}).some(p=>dias.has(p.dia)); } },
+  { id:"espadilha", nome:"Espadilha", desc:"Venceu 3 partidas de truco.", rar:"rara", naipe:"♠", rank:"A", ic:null, ok:()=>vitoriasMinhas("partidas")>=3 },
+  { id:"sinuca", nome:"Bola 8", desc:"Venceu 3 partidas de sinuca.", rar:"rara", naipe:"♣", rank:"8", ic:null, ok:()=>vitoriasMinhas("sinuca")>=3 },
+  { id:"desafiante", nome:"Desafiante", desc:"Cumpriu 5 desafios.", rar:"rara", naipe:"♦", rank:"J", ic:null, ok:()=>desafiosCumpridos()>=5 },
+  { id:"zap", nome:"Zap", desc:"Venceu 10 partidas de truco. A carta mais forte do baralho.", rar:"lendaria", naipe:"♣", rank:"4", ic:null, ok:()=>vitoriasMinhas("partidas")>=10 },
+  { id:"coringa", nome:"Coringa", desc:"Cumpriu 20 desafios.", rar:"lendaria", naipe:"★", rank:"J", ic:null, ok:()=>desafiosCumpridos()>=20 },
+  { id:"sommelier", nome:"Sommelier da Formatura", desc:"Fechou a carta de drinks da Formatura da Engenharia.", rar:"lendaria", evento:true, naipe:"♦", rank:"A", ic:"taca", ok:()=>Object.keys(minhaCartela()).length>=DRINKS_EV.length }
+];
+const DESAFIOS = [
+  { id:"regra", cat:"Regra", t:"Regra da casa", d:"Crie uma regra que vale até o próximo sorteio. Quem quebrar bebe um gole.", pena:"1 gole" },
+  { id:"nome", cat:"Regra", t:"Proibido nome", d:"Até o próximo sorteio ninguém fala o nome de ninguém. Escapou, bebeu.", pena:"1 gole" },
+  { id:"canhoto", cat:"Regra", t:"Mão trocada", d:"Até o próximo sorteio, só bebe com a mão que não escreve. Quem esquecer bebe de novo.", pena:"1 gole" },
+  { id:"dedao", cat:"Regra", t:"Dedão na mesa", d:"Você é o dono do dedão. Quando colocar o dedo na mesa, o último a copiar bebe. Vale até o próximo sorteio.", pena:"1 gole" },
+  { id:"sotaque", cat:"Regra", t:"Sotaque", d:"Fale com sotaque de outro estado até o próximo sorteio. Quem rir da sua cara bebe.", pena:"2 goles" },
+  { id:"rei", cat:"Mando", t:"Rei da mesa", d:"Escolha duas pessoas para beber um gole agora. Ordem do rei não se discute.", pena:"Você bebe no lugar delas" },
+  { id:"parceiro", cat:"Mando", t:"Parceiro de copo", d:"Escolha um parceiro. Até o próximo sorteio, toda vez que um beber, o outro acompanha.", pena:"1 gole" },
+  { id:"bomba", cat:"Mando", t:"Passa a bomba", d:"Você escolhe quem da roda cumpre o próximo desafio. Sem direito a passar.", pena:"Você cumpre os dois" },
+  { id:"jokenpo", cat:"Disputa", t:"Jokenpô da morte", d:"Desafie alguém para melhor de três. Quem perder vira o resto do copo.", pena:"Vira o copo" },
+  { id:"parimpar", cat:"Disputa", t:"Par ou ímpar", d:"Chame alguém no par ou ímpar. Quem perder busca a próxima bebida do outro.", pena:"Busca a sua e a dele" },
+  { id:"truco", cat:"Disputa", t:"Truco valendo", d:"Desafie uma dupla agora. A dupla que perder bebe um gole a cada ponto de diferença no placar da mão.", pena:"2 goles" },
+  { id:"sinuca", cat:"Disputa", t:"Sinuca valendo", d:"Partida de sinuca agora. Cada bola que você deixar na mesa no fim vale um gole.", pena:"2 goles" },
+  { id:"mira", cat:"Disputa", t:"Quem é mais provável", d:"Pergunte à roda 'quem aqui é mais provável de…'. Todo mundo aponta junto. O mais apontado bebe.", pena:"1 gole" },
+  { id:"verdade", cat:"Mico", t:"Verdade ou gole", d:"A roda faz uma pergunta. Responda com sinceridade ou beba.", pena:"2 goles" },
+  { id:"eununca", cat:"Mico", t:"Eu nunca", d:"Três rodadas de 'eu nunca' começando por você. Quem já fez bebe.", pena:"1 gole" },
+  { id:"audio", cat:"Mico", t:"Áudio no grupo", d:"Mande um áudio cantando o refrão de qualquer música no grupo da família ou da sala.", pena:"3 goles" },
+  { id:"imita", cat:"Mico", t:"Imitação", d:"Imite alguém da roda. Se adivinharem em 3 tentativas, você escapa. Se não, bebe.", pena:"1 gole" },
+  { id:"discurso", cat:"Mico", t:"Discurso de padrinho", d:"Trinta segundos de discurso emocionado em homenagem ao seu copo.", pena:"2 goles" },
+  { id:"dosecoletiva", cat:"Roda", t:"Dose coletiva", d:"Juntem 5 pessoas para uma dose ao mesmo tempo.", pena:"Paga a próxima dose" },
+  { id:"brinde5", cat:"Roda", t:"Brinde secreto", d:"Levante o copo em silêncio, sem avisar ninguém. Quem perceber levanta junto. O último a perceber bebe.", pena:"2 goles" },
+  { id:"garcom", cat:"Roda", t:"Garçom da noite", d:"Você busca a próxima rodada para a roda inteira.", pena:"Busca duas" },
+  { id:"destino", cat:"Roda", t:"Drink do destino", d:"Peça uma bebida que você ainda não tomou hoje.", dyn:true, pena:"1 gole do copo de quem você escolher" },
+  { id:"mazza", cat:"Pesada", t:"Mazza", d:"TODO MUNDO BEBE UMA DOSE.", pena:"Você paga a rodada de doses", peso:true },
+  { id:"cascata", cat:"Pesada", t:"Cascata", d:"Todo mundo começa a beber junto, você primeiro. Ninguém para antes de quem está à sua esquerda. Você para quando quiser. Se o copo acabar, você está liberado.", pena:"Vira o copo", peso:true },
+  { id:"roleta", cat:"Pesada", t:"Roleta de doses", d:"Monte cinco copinhos: quatro de água e um de dose. Embaralhe, cada um da roda escolhe um e vira junto.", pena:"Você toma a dose", peso:true },
+  { id:"ligacao", cat:"Pesada", t:"Ligação surpresa", d:"Ligue (ligação, não áudio) para o último contato com quem você conversou e cante parabéns até a pessoa atender ou cair na caixa.", pena:"3 goles", peso:true },
+  { id:"agua", cat:"Castigo", t:"Castigo da água", d:"Um copo d'água inteiro, agora, sem reclamar. Registre no app.", pena:"Dois copos" },
+  { id:"formando", cat:"Roda", t:"Brinde ao formando", d:"Um minuto de discurso para um formando, sem parar. No fim, ele escolhe quem bebe com ele.", ev:true, pena:"2 goles" },
+  { id:"cartev", cat:"Roda", t:"Da carta", d:"Peça um drink da carta que você ainda não provou.", ev:true, dyn:true, pena:"1 gole" },
+  { id:"pista", cat:"Mico", t:"Abre a pista", d:"Puxe um formando para dançar uma música inteira.", ev:true, pena:"2 goles" }
+];
+const CAT_NAIPE = { Regra:"♠", Mando:"♦", Disputa:"♣", Mico:"♥", Roda:"♦", Castigo:"♠", Pesada:"★" };
+function desafiosCumpridos(){ return (S.desafios||[]).filter(d=>d.ok).length; }
+function vitoriasMinhas(col){
+  const ap = (S.settings.apelido||"").trim().toLowerCase(); if (!ap) return 0;
+  const T = TT(), D = T.duplas||{};
+  const minha = id => { const d = D[id]; return d && [d.j1,d.j2,d.nome].some(x=>(x||"").trim().toLowerCase()===ap); };
+  return Object.values(T[col]||{}).filter(p=>p.venc && minha(p.venc)).length;
+}
+function cartaHTML(c, extra){
+  const red = NAIPE_VERM(c.naipe) ? " red" : "";
+  const art = c.ic ? artIcon(c.ic) : `<span class="suit">${c.naipe}</span>`;
+  return `<div class="pcard ${c.rar||""}${c.evento?" evento":""}${red}${extra||""}">
+    <span class="cn tl"><b>${c.rank||""}</b>${c.naipe}</span><span class="cn br"><b>${c.rank||""}</b>${c.naipe}</span>
+    <span class="art">${art}</span><span class="tt">${esc(c.nome)}</span><span class="ds">${esc(c.desc||"")}</span><span class="rr"></span></div>`;
+}
+function desafioHTML(d){
+  const naipe = CAT_NAIPE[d.cat] || "♦";
+  let txt = d.d;
+  if (d.dyn) {
+    if (d.id==="cartev" || (modoEvento() && d.id==="destino")) { const falta = DRINKS_EV.filter(x=>!minhaCartela()[x.id]); if (falta.length) txt = `Peça o drink ${falta[Math.floor((d._r||0)*falta.length)].nome}. Ele ainda falta na sua carta.`; }
+  }
+  return `<div class="pcard desafio${d.peso?" peso":""}${NAIPE_VERM(naipe)?" red":""}"><span class="cn tl"><b>★</b>${naipe}</span><span class="cn br"><b>★</b>${naipe}</span>
+    <span class="cat-chip${d.peso?" peso":""}">${esc(d.cat)}</span><span class="tt">${esc(d.t)}</span><span class="ds${d.id==="mazza"?" grito":""}">${esc(txt)}</span>${d.pena?`<span class="pena">Se passar: ${esc(d.pena)}</span>`:""}<span class="rr"></span></div>`;
+}
+let revelaFila = [], cartaVirada = true;
+function checarConquistas(silencioso){
+  S.cartas = S.cartas || {};
+  const novas = CONQ.filter(c=>!S.cartas[c.id] && (!c.evento || evVisivel() || S.cartas[c.id]) && (()=>{ try { return c.ok(); } catch(e){ return false; } })());
+  if (!novas.length) return;
+  novas.forEach(c=>S.cartas[c.id] = { t:Date.now() }); save();
+  if (silencioso) { if (novas.length) { showToast(`Você já ganhou ${novas.length} carta${novas.length>1?"s":""}. Veja na aba Cartas`); lastAdded=lastDeleted=null; } return; }
+  revelaFila.push(...novas); mostrarRevela();
+  if (view==="cartas") renderCartas();
+}
+function mostrarRevela(){
+  if (!revelaFila.length || $("sheet").classList.contains("on")) return;
+  const c = revelaFila.shift();
+  buzz(c.rar==="lendaria" ? [60,40,60,40,200] : [40,30,90]);
+  sheet("", "", revelaFila.length ? "Próxima" : "Guardar no álbum", ()=>{ setTimeout(mostrarRevela, 350); return true; },
+    `<div class="ev-kick" style="text-align:center;margin-bottom:10px">${c.rar==="lendaria"?"Carta lendária!":c.rar==="rara"?"Carta rara!":"Nova carta!"}</div><div class="revela">${cartaHTML(c)}</div>`);
+  $("shT").hidden = true; $("shNo").hidden = true;
+}
+const LIB_MIN = 30, LIB_ML = 600;
+function liberacao(){
+  const hoje = dayKey(Date.now()), agora = Date.now();
+  const alc = S.entries.filter(e=>isAlc(e) && dayKey(e.t)===hoje).sort((a,b)=>a.t-b.t);
+  const sorteios = (S.desafios||[]).filter(d=>dayKey(d.t)===hoje).map(d=>d.t);
+  const ultimo = sorteios.length ? Math.max(...sorteios) : null;
+  if (!ultimo && !alc.length) return { ok:false, vazio:true, ml:0, min:0, pct:0 };
+  const base = ultimo || alc[0].t;
+  const ml = Math.round(alc.filter(e=>!ultimo || e.t>ultimo).reduce((s,e)=>s+(+e.vol||0),0));
+  const min = (agora-base)/60e3;
+  const ok = ml>=LIB_ML || min>=LIB_MIN;
+  return { ok, vazio:false, ml, min, primeira:!ultimo, falta:{ ml:Math.max(0,LIB_ML-ml), min:Math.max(0,Math.ceil(LIB_MIN-min)) }, pct:Math.min(1, Math.max(ml/LIB_ML, min/LIB_MIN)) };
+}
+let cartasTimer = null;
+function sortearDesafio(){
+  if (!liberacao().ok) { renderCartas(); return; }
+  const pool = DESAFIOS.filter(d=>!d.ev || modoEvento());
+  const ult = (S.desafios||[]).slice(-3).map(x=>x.id);
+  const op = pool.filter(d=>!ult.includes(d.id));
+  const d = op[Math.floor(Math.random()*op.length)];
+  S.desafioAtual = { id:d.id, t:Date.now(), r:Math.random() }; save();
+  cartaVirada = false; renderCartas();
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{ const f = document.querySelector("#cartasBox .flip"); if (f) f.classList.add("on"); cartaVirada = true; }));
+  buzz(20);
+}
+function fecharDesafio(ok){
+  const a = S.desafioAtual; if (!a) return;
+  S.desafios = (S.desafios||[]).concat([{ id:a.id, t:Date.now(), ok }]).slice(-300);
+  S.desafioAtual = null; save();
+  const dd = DESAFIOS.find(x=>x.id===a.id);
+  showToast(ok ? "Desafio cumprido!" : `Passou. Pena: ${(dd&&dd.pena)||"1 gole"}`); lastAdded=lastDeleted=null;
+  renderCartas(); checarConquistas();
+}
+function renderCartas(){
+  const box = $("cartasBox"); if (!box) return;
+  S.cartas = S.cartas || {};
+  const a = S.desafioAtual, d = a && DESAFIOS.find(x=>x.id===a.id);
+  const L = liberacao();
+  if (!cartasTimer) cartasTimer = setInterval(()=>{ if (view==="cartas" && !S.desafioAtual && document.querySelector("#cartasBox .trava")) renderCartas(); }, 30000);
+  const ganhas = CONQ.filter(c=>S.cartas[c.id]).length;
+  const visiveis = CONQ.filter(c=>!c.evento || evVisivel() || S.cartas[c.id]);
+  let h = `<h2>Cartas</h2>
+    <div class="ev-kick" style="margin:-4px 0 12px">Desafio da rodada</div>
+    <div class="mesa">${d
+      ? `<div class="flip ${cartaVirada?"on":""}"><div class="in"><div class="b"><div class="pback"><span>CZP</span></div></div><div class="f">${desafioHTML({...d,_r:a.r})}</div></div></div>`
+      : `<div class="monte${L.ok?"":" fechado"}"><div class="pback"><span>CZP</span></div></div>`}</div>
+    ${d ? `<div class="pts" style="grid-template-columns:1fr 1fr;margin-top:14px"><button class="tr" id="dOk" style="min-height:52px">Cumpri!</button><button id="dPassa" style="min-height:52px">Passar e pagar</button></div>`
+        : (L.ok ? `<button class="btn primary" id="dSorteia" style="margin-top:16px">Sortear um desafio</button>`
+          : `<div class="trava"><div class="bar"><i style="width:${Math.round(L.pct*100)}%"></i></div>
+              <b>${L.vazio ? "Registre a primeira bebida da noite" : (L.primeira ? "O monte abre em breve" : "Próxima carta em breve")}</b>
+              <span>${L.vazio ? `A primeira carta libera ${LIB_MIN} min depois do primeiro registro ou com ${LIB_ML} ml na noite.` : `Faltam ${L.falta.ml} ml ou ${L.falta.min} min, o que vier primeiro.`}</span></div>`)}
+    <div class="hint" style="text-align:center;margin-top:6px">${desafiosCumpridos()} desafio${desafiosCumpridos()===1?"":"s"} cumprido${desafiosCumpridos()===1?"":"s"}</div>
+    <h2>Álbum</h2>
+    <div class="progresso"><div class="bar"><i style="width:${ganhas/CONQ.length*100}%"></i></div><b style="font:600 13px var(--sans);color:var(--ink-muted)">${ganhas} de ${CONQ.length}</b></div>
+    <div class="album">${visiveis.map(c=>`<button data-carta="${c.id}" aria-label="${esc(c.nome)}">${cartaHTML(c, S.cartas[c.id]?"":" lock")}<span class="leg">${S.cartas[c.id]?esc(c.nome):(c.evento?"Evento":c.rar==="lendaria"?"Lendária":c.rar==="rara"?"Rara":"Comum")}</span></button>`).join("")}</div>
+    <p class="hint" style="margin-top:12px">Toque numa carta para ver como ganhar. As lendárias brilham.</p>`;
+  box.innerHTML = h;
+  const on = (id,f)=>{ const el=$(id); if(el) el.onclick=f; };
+  on("dSorteia", sortearDesafio); on("dOk", ()=>fecharDesafio(true)); on("dPassa", ()=>fecharDesafio(false));
+  box.querySelectorAll("[data-carta]").forEach(b=>b.onclick=()=>{ const c = CONQ.find(x=>x.id===b.dataset.carta); const tem = !!S.cartas[c.id];
+    sheet("", "", "Fechar", ()=>true, `<div class="revela">${cartaHTML(c)}</div><p class="hint" style="text-align:center;margin:12px 0 4px">${tem?`Ganhou em ${new Date(S.cartas[c.id].t).toLocaleDateString("pt-BR",{day:"numeric",month:"short"}).replace(/\./g,"")}`:"Ainda bloqueada. "+esc(c.desc)}</p>`);
+    $("shT").hidden = true; $("shNo").hidden = true; });
+}
+// conquistas são conferidas depois das ações
+const _renderAll = renderAll;
+renderAll = function(){ _renderAll(); setTimeout(()=>checarConquistas(), 0); };
+
+if (!S.cartasInit) { S.cartasInit = true; S.cartas = S.cartas || {}; setTimeout(()=>checarConquistas(true), 1200); }
+$("ajHist").onclick = ()=>go("hist");
+$("histVolta").onclick = ()=>go("aj");
 
 applyTheme(); syncFrac(); save(); renderAll();
 if (S.convite) go("role"); else if (S.evConvite && evVisivel()) go("evento");
