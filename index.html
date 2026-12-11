@@ -1098,6 +1098,8 @@ async function afterLogin(){
     const me = await fs.doc(`users/${user.uid}`).get();
     const d = me.exists ? me.data() : {};
     if (d.apelido && !S.settings.apelido) S.settings.apelido = d.apelido;
+    if (d.cartas && typeof d.cartas==="object") { S.cartas = S.cartas || {}; Object.entries(d.cartas).forEach(([k,v])=>{ if (!S.cartas[k]) S.cartas[k]=v; }); }
+    if (Object.keys(S.cartas||{}).some(k=>!(d.cartas||{})[k])) userRef().set({ cartas:S.cartas }, {merge:true}).catch(()=>{});
     let codes = Array.isArray(d.grupos) ? d.grupos.slice() : [];
     if (d.grupo && !codes.includes(d.grupo)) codes.push(d.grupo);
     meusGrupos().forEach(g=>{ if (!codes.includes(g.code)) codes.push(g.code); });
@@ -1114,7 +1116,7 @@ async function afterLogin(){
       ...(S.settings.apelido && !d.apelido ? { apelido: S.settings.apelido } : {}),
       instalado: !!((window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone),
       plataforma: /iphone|ipad|ipod/i.test(ua) ? "iPhone" : /android/i.test(ua) ? "Android" : "Computador",
-      versao: "v6"
+      versao: "v7"
     }, {merge:true}).catch(()=>{});
   } catch(e){}
   evListen();
@@ -1122,8 +1124,8 @@ async function afterLogin(){
   listenGroup();
 }
 const userRef = () => fs.doc(`users/${user.uid}`);
-const cloudData = e => ({ t:e.t, dia:dayKey(e.t), cat:e.cat, rid:e.rid||"", nome:e.nome, mid:e.mid||"", marca:e.marca||"", frac:e.frac, vol:e.vol, abv:e.abv, g:e.g, div:e.div||1, price:e.price==null?null:e.price });
-const fromCloud = (id,d) => ({ id, t:d.t, cat:d.cat, rid:d.rid, nome:d.nome, mid:d.mid||"", marca:d.marca||"", ml:d.vol, frac:d.frac, vol:d.vol, abv:d.abv, g:d.g, div:d.div||1, price:d.price==null?null:d.price, porNome:d.porNome||"" });
+const cloudData = e => ({ t:e.t, dia:dayKey(e.t), cat:e.cat, rid:e.rid||"", nome:e.nome, mid:e.mid||"", marca:e.marca||"", frac:e.frac, vol:e.vol, abv:e.abv, g:e.g, div:e.div||1, price:e.price==null?null:e.price, ...(e.evento?{ evento:e.evento, did:e.did||"" }:{}) });
+const fromCloud = (id,d) => ({ id, t:d.t, cat:d.cat, rid:d.rid, nome:d.nome, mid:d.mid||"", marca:d.marca||"", ml:d.vol, frac:d.frac, vol:d.vol, abv:d.abv, g:d.g, div:d.div||1, price:d.price==null?null:d.price, porNome:d.porNome||"", ...(d.evento?{ evento:d.evento, did:d.did||"" }:{}) });
 
 async function syncPessoal(){
   if (!user) return;
@@ -1147,6 +1149,7 @@ async function cloudAdd(e){
   try {
     await fbInit(); if (!user) return;
     fs.doc(`users/${user.uid}/registros/${e.id}`).set(cloudData(e)).catch(()=>{});
+    if (e.evento) fs.doc(`eventos/${e.evento}/registros/${e.id}`).set({ uid:user.uid, t:e.t, did:e.did||"", nome:e.nome, cat:e.cat, vol:e.vol, g:e.g }).catch(()=>{});
     const alvos = (e.pubGs || e.pubG) ? gruposDe(e) : (S.settings.compartilhar ? destinos() : []);
     if (alvos.length) {
       e.pub = true; e.pubGs = alvos; delete e.pubG; save();
@@ -1800,11 +1803,10 @@ function addEvento(item, drink){
               price:null, evento:EVENTO.id, did: drink ? item.id : "" };
   const antes = drink ? (minhaCartela()[item.id]||0) : 0;
   S.entries.push(e);
-  { const k = dayKey(e.t); if (!S.nights[k]) S.nights[k] = EVENTO.nome; }
+  if (naJanela(e.t)) { const k = dayKey(e.t); if (!S.nights[k]) S.nights[k] = EVENTO.nome; }
   save();
   lastAdded = { mine:e.id, others:[] }; lastDeleted = null;
   cloudAdd(e);
-  if (S.settings.uid) fbInit().then(()=>{ if (user) fs.doc(`eventos/${EVENTO.id}/registros/${e.id}`).set({ uid:user.uid, t:e.t, did:e.did, nome:e.nome, cat, vol, g }).catch(()=>{}); }).catch(()=>{});
   buzz(15);
   let msg = `${item.nome} · ${vol} ml`;
   if (drink && antes===0 && naJanela(e.t)) {
@@ -1999,6 +2001,7 @@ function checarConquistas(silencioso){
   const novas = CONQ.filter(c=>!S.cartas[c.id] && (!c.evento || evVisivel() || S.cartas[c.id]) && (()=>{ try { return c.ok(); } catch(e){ return false; } })());
   if (!novas.length) return;
   novas.forEach(c=>S.cartas[c.id] = { t:Date.now() }); save();
+  if (user && fs) userRef().set({ cartas:S.cartas }, {merge:true}).catch(()=>{});
   if (silencioso) { if (novas.length) { showToast(`Você já ganhou ${novas.length} carta${novas.length>1?"s":""}. Veja na aba Cartas`); lastAdded=lastDeleted=null; } return; }
   revelaFila.push(...novas); mostrarRevela();
   if (view==="cartas") renderCartas();
@@ -2050,8 +2053,8 @@ function renderCartas(){
   const a = S.desafioAtual, d = a && DESAFIOS.find(x=>x.id===a.id);
   const L = liberacao();
   if (!cartasTimer) cartasTimer = setInterval(()=>{ if (view==="cartas" && !S.desafioAtual && document.querySelector("#cartasBox .trava")) renderCartas(); }, 30000);
-  const ganhas = CONQ.filter(c=>S.cartas[c.id]).length;
   const visiveis = CONQ.filter(c=>!c.evento || evVisivel() || S.cartas[c.id]);
+  const ganhas = visiveis.filter(c=>S.cartas[c.id]).length;
   let h = `<h2>Cartas</h2>
     <div class="ev-kick" style="margin:-4px 0 12px">Desafio da rodada</div>
     <div class="mesa">${d
@@ -2064,7 +2067,7 @@ function renderCartas(){
               <span>${L.vazio ? `A primeira carta libera ${LIB_MIN} min depois do primeiro registro ou com ${LIB_ML} ml na noite.` : `Faltam ${L.falta.ml} ml ou ${L.falta.min} min, o que vier primeiro.`}</span></div>`)}
     <div class="hint" style="text-align:center;margin-top:6px">${desafiosCumpridos()} desafio${desafiosCumpridos()===1?"":"s"} cumprido${desafiosCumpridos()===1?"":"s"}</div>
     <h2>Álbum</h2>
-    <div class="progresso"><div class="bar"><i style="width:${ganhas/CONQ.length*100}%"></i></div><b style="font:600 13px var(--sans);color:var(--ink-muted)">${ganhas} de ${CONQ.length}</b></div>
+    <div class="progresso"><div class="bar"><i style="width:${ganhas/visiveis.length*100}%"></i></div><b style="font:600 13px var(--sans);color:var(--ink-muted)">${ganhas} de ${visiveis.length}</b></div>
     <div class="album">${visiveis.map(c=>`<button data-carta="${c.id}" aria-label="${esc(c.nome)}">${cartaHTML(c, S.cartas[c.id]?"":" lock")}<span class="leg">${S.cartas[c.id]?esc(c.nome):(c.evento?"Evento":c.rar==="lendaria"?"Lendária":c.rar==="rara"?"Rara":"Comum")}</span></button>`).join("")}</div>
     <p class="hint" style="margin-top:12px">Toque numa carta para ver como ganhar. As lendárias brilham.</p>`;
   box.innerHTML = h;
