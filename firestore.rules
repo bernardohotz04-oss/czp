@@ -12,6 +12,9 @@ service cloud.firestore {
       return existsAfter(/databases/$(database)/documents/grupos/$(g));
     }
     // painel do fundador: troque pelo seu ID (aparece no /painel)
+    function participaEvento(e) {
+      return signed() && exists(/databases/$(database)/documents/eventos/$(e)/participantes/$(request.auth.uid));
+    }
     function isAdmin() {
       return signed() && request.auth.uid == 'KBDjaVyTcXbZkHKJsmpwGdrQVg93';
     }
@@ -22,6 +25,24 @@ service cloud.firestore {
     match /{path=**}/partidas/{id} { allow read: if isAdmin(); }
     match /{path=**}/duplas/{id} { allow read: if isAdmin(); }
     match /{path=**}/sinuca/{id} { allow read: if isAdmin(); }
+
+    // eventos especiais (ex.: formatura): quem entra registra e vê os números da noite
+    match /eventos/{e} {
+      match /participantes/{uid} {
+        allow read: if signed();
+        allow create, update: if signed() && request.auth.uid == uid
+          && request.resource.data.nome is string
+          && request.resource.data.nome.size() > 0 && request.resource.data.nome.size() <= 20;
+        allow delete: if signed() && request.auth.uid == uid;
+      }
+      match /registros/{id} {
+        allow read: if participaEvento(e) || isAdmin();
+        allow create: if participaEvento(e) && request.resource.data.uid == request.auth.uid
+          && request.resource.data.vol is number && request.resource.data.vol <= 2000
+          && request.resource.data.g is number && request.resource.data.g <= 200;
+        allow delete: if signed() && resource.data.uid == request.auth.uid;
+      }
+    }
 
     // dados de cada pessoa: só ela lê e escreve
     match /users/{uid} {

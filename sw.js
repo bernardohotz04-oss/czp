@@ -1,6 +1,6 @@
 // CZP — service worker: abre e funciona sem internet
-const CACHE = "czp-v23";
-const SHELL = ["./", "index.html", "manifest.webmanifest", "icon.svg", "icon-180.png", "icon-192.png", "icon-512.png"];
+const CACHE = "czp-v24";
+const SHELL = ["./", "index.html", "manifest.webmanifest", "icon.svg", "icon-180.png", "icon-192.png", "icon-512.png", "qr.js"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
@@ -14,7 +14,7 @@ self.addEventListener("fetch", e => {
   const url = new URL(req.url);
   const proprio = url.origin === self.location.origin;
   // Firebase (login e banco) e qualquer outro serviço: sempre direto pela rede
-  const estatico = proprio || /^(fonts\.googleapis\.com|fonts\.gstatic\.com|www\.gstatic\.com|cdn\.jsdelivr\.net)$/.test(url.hostname);
+  const estatico = proprio || /^(fonts\.googleapis\.com|fonts\.gstatic\.com|www\.gstatic\.com|cdn\.jsdelivr\.net|cdnjs\.cloudflare\.com)$/.test(url.hostname);
   if (!estatico) return;
   if (req.mode === "navigate") {
     // só a página principal vai para o cache; outras (ex.: /painel) vêm da rede
