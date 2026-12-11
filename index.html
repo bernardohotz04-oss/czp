@@ -471,13 +471,36 @@ const defaults = () => ({
     ml: Object.fromEntries(RECIPS.map(r=>[r.id,r.ml])),
     marcas: MARCAS0.map(m=>({...m})) }
 });
+function mlDoNome(rid, nome){
+  const r = RECIPS.find(x=>x.id===rid);
+  if (r && r.ml>0) return r.ml;
+  const t = String(nome || (r&&r.nome) || "");
+  let m = t.match(/(\d+(?:[.,]\d+)?)\s*ml/i); if (m) return Math.round(parseFloat(m[1].replace(",",".")));
+  m = t.match(/(\d+(?:[.,]\d+)?)\s*(l|litro)/i); if (m) return Math.round(parseFloat(m[1].replace(",","."))*1000);
+  return 0;
+}
+const mlDe = rid => (+S.settings.ml[rid] > 0) ? +S.settings.ml[rid] : mlDoNome(rid);
 function normalize(){
   const d = defaults();
   S.entries = Array.isArray(S.entries) ? S.entries : [];
   S.deleted = Array.isArray(S.deleted) ? S.deleted : [];
-  S.settings = Object.assign(d.settings, S.settings||{});
-  S.settings.abv = Object.assign(d.settings.abv, S.settings.abv||{});
-  S.settings.ml = Object.assign(d.settings.ml, S.settings.ml||{});
+  const dAbv = Object.fromEntries(CATS.map(c=>[c.id,c.abv])), dMl = Object.fromEntries(RECIPS.map(r=>[r.id,r.ml]));
+  const salvo = S.settings||{};
+  S.settings = Object.assign(d.settings, salvo);
+  S.settings.abv = Object.assign(dAbv, salvo.abv||{});
+  S.settings.ml = Object.assign(dMl, salvo.ml||{});
+  Object.keys(S.settings.abv).forEach(k=>{ const v=S.settings.abv[k]; if(typeof v!=="number" || !isFinite(v)) S.settings.abv[k] = dAbv[k] ?? 5; });
+  Object.keys(S.settings.ml).forEach(k=>{ if(!(+S.settings.ml[k]>0)) S.settings.ml[k] = mlDoNome(k); });
+  // conserta registros antigos que ficaram sem volume/teor (ex.: chopp)
+  S.entries.forEach(e=>{
+    let mexeu = false;
+    const num = v => typeof v === "number" && isFinite(v);
+    if (!(num(e.ml) && e.ml>0)) { e.ml = mlDoNome(e.rid, e.nome); mexeu = true; }
+    if (!(num(e.vol) && e.vol>0)) { e.vol = Math.round(e.ml*(+e.frac||1)/(+e.div||1)); mexeu = true; }
+    if (!num(e.abv)) { e.abv = e.cat==="agua" ? 0 : (+S.settings.abv[e.cat] || 5); mexeu = true; }
+    if (!num(e.g) || mexeu) { e.g = Math.round(e.vol*(e.abv/100)*ETHANOL*10)/10; mexeu = true; }
+    if (mexeu) e._fix = true;
+  });
   if(!Array.isArray(S.settings.marcas) || !S.settings.marcas.length) S.settings.marcas = d.settings.marcas;
   S.settings.precos = S.settings.precos || {};
   S.nights = (S.nights && typeof S.nights==="object") ? S.nights : {};
@@ -569,7 +592,7 @@ function temMarca(c){ return c==="cerveja" || c==="chopp"; }
 function curAbv(){
   const c = S.settings.cat;
   if(temMarca(c)){ const m = marcaOf(S.settings.marca); if(m) return +m.abv; }
-  return c==="agua" ? 0 : +S.settings.abv[c];
+  if (c==="agua") return 0; const v = +S.settings.abv[c]; return isFinite(v) ? v : ((CATS.find(x=>x.id===c)||{}).abv ?? 5);
 }
 function renderChips(){
   $("chips").innerHTML = CATS.map(c=>`<button class="chip ${c.id===S.settings.cat?"on":""}" role="tab" aria-selected="${c.id===S.settings.cat}" data-c="${c.id}" style="--c:${cssCat(c.id)}"><span class="dot" style="background:${cssCat(c.id)}"></span>${c.nome}</button>`).join("");
@@ -585,7 +608,7 @@ function renderGrid(){
   const list = RECIPS.filter(r=>r.cats.includes(cat)).sort((a,b)=>(u[b.id]||0)-(u[a.id]||0));
   const n = split ? split.n : 1;
   $("grid").innerHTML = list.map((r,i)=>{
-    const vol = Math.round(S.settings.ml[r.id]*frac);
+    const vol = Math.round(mlDe(r.id)*frac);
     const each = Math.round(vol/n);
     return `<button class="cont" data-r="${r.id}" aria-label="${esc(r.nome)}, ${vol} mililitros">${iconSVG(r.ic, frac, cssCat(cat), "g"+i, cat)}<span class="n">${esc(r.nome)}</span><span class="v">${frac<1?FRAC_TXT[frac]+" · ":""}${cat==="chopp"&&frac===1&&n===1?"inteiro":vol+" ml"}${n>1?` · ${each} cada`:""}</span></button>`;
   }).join("");
@@ -689,7 +712,7 @@ function renderAj(){
   const P = S.settings.precos, pk = Object.keys(P);
   $("precoList").innerHTML = pk.length ? pk.map(k=>{ const [c,mid,rid]=k.split("|"); const r=recOf(rid), m=mid?marcaOf(mid):null; return `<div class="inline"><span>${esc((r?r.nome:rid)+(m?" · "+m.nome:"")+(c!=="cerveja"?" · "+catOf(c).nome:""))}</span><input type="number" inputmode="decimal" step="0.5" min="0" data-preco="${esc(k)}" value="${P[k]}"></div>`; }).join("") : `<div class="hint">Nenhum preço salvo ainda.</div>`;
   $("abvList").innerHTML = CATS.filter(c=>c.id!=="agua").map(c=>`<div class="inline"><span>${c.nome}</span><input type="number" inputmode="decimal" step="0.1" min="0" max="100" data-abv="${c.id}" value="${S.settings.abv[c.id]}"></div>`).join("");
-  $("volList").innerHTML = RECIPS.map(r=>`<div class="inline"><span>${esc(r.nome)}</span><input type="number" inputmode="numeric" min="1" max="5000" data-ml="${r.id}" value="${S.settings.ml[r.id]}"></div>`).join("");
+  $("volList").innerHTML = RECIPS.map(r=>`<div class="inline"><span>${esc(r.nome)}</span><input type="number" inputmode="numeric" min="1" max="5000" data-ml="${r.id}" value="${mlDe(r.id)}"></div>`).join("");
 }
 function renderAll(){ renderChips(); renderGrid(); renderCounter(); if(view==="hist")renderHist(); if(view==="role" && typeof renderRole==="function") renderRole(); }
 
@@ -698,10 +721,10 @@ function makeEntry(rid, vol, extra){
   const r = recOf(rid), cat = S.settings.cat, abv = curAbv();
   const m = temMarca(cat) ? marcaOf(S.settings.marca) : null;
   const div = (extra&&extra.div)||1;
-  return Object.assign({ id: uidGen(), t: Date.now(), cat, rid, nome:r.nome, mid: m ? m.id : "", marca: m ? m.nome : "", ml:S.settings.ml[rid], frac, vol, abv, g: Math.round(vol*(abv/100)*ETHANOL*10)/10, price: shareOf(precoDe(cat, m?m.id:"", rid), frac, div) }, extra||{});
+  return Object.assign({ id: uidGen(), t: Date.now(), cat, rid, nome:r.nome, mid: m ? m.id : "", marca: m ? m.nome : "", ml:mlDe(rid), frac, vol, abv, g: Math.round(vol*(abv/100)*ETHANOL*10)/10, price: shareOf(precoDe(cat, m?m.id:"", rid), frac, div) }, extra||{});
 }
 function add(rid){
-  const r = recOf(rid); const total = Math.round(S.settings.ml[rid]*frac);
+  const r = recOf(rid); const total = Math.round(mlDe(rid)*frac);
   const n = split ? split.n : 1; const each = Math.round(total/n);
   let mine = null;
   if(!split || split.eu){ mine = makeEntry(rid, each, n>1?{div:n}:null); S.entries.push(mine); save(); }
@@ -955,7 +978,7 @@ async function afterLogin(){
       versao: "v6"
     }, {merge:true}).catch(()=>{});
   } catch(e){}
-  syncPessoal();
+  syncPessoal().then(()=>{ S.entries.filter(e=>e._fix).forEach(e=>{ delete e._fix; cloudAdd(e); }); save(); });
   listenGroup();
 }
 const userRef = () => fs.doc(`users/${user.uid}`);

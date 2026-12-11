@@ -1,5 +1,5 @@
 // CZP — service worker: abre e funciona sem internet
-const CACHE = "czp-v22";
+const CACHE = "czp-v23";
 const SHELL = ["./", "index.html", "manifest.webmanifest", "icon.svg", "icon-180.png", "icon-192.png", "icon-512.png"];
 
 self.addEventListener("install", e => {
