@@ -317,7 +317,8 @@ nav.tabs button.on .ac{fill:var(--mostarda);stroke:currentColor}
 [data-theme=evento] .again .tk{color:#fff}
 [data-theme=evento] .again .tk::before{border-color:rgba(255,255,255,.35)}
 .ev-tag{display:none}
-[data-theme=evento] .ev-tag{display:block;margin-left:12px;font:700 17px/18px "Cormorant Garamond",Georgia,serif;color:var(--ouro);max-width:150px}
+[data-theme=evento] .logo{display:flex;align-items:center}
+[data-theme=evento] .ev-tag{display:block;margin-left:14px;padding-left:12px;border-left:1px solid var(--line);font:700 10.5px/14px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--ouro);white-space:nowrap}
 .ev-serif{font-family:"Cormorant Garamond",Georgia,serif!important;font-weight:700!important;text-transform:none!important;letter-spacing:0!important}
 .ev-kick{font:700 11px/14px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--ouro,#B08D3C)}
 .ev-title{font:700 38px/40px "Cormorant Garamond",Georgia,serif;margin:4px 0 6px}
@@ -701,7 +702,7 @@ function renderCounter(bump){
     const first = Math.min(...alc.map(e=>e.t));
     const gasto = sum(es,"price");
     $("cSub").textContent = `≈ ${fmtDose(doses(g))} doses · ${since(first)}` + (gasto?` · ${fmtR(gasto)}`:"") + (water?` · água ${nf0.format(water)} ml`:"");
-  } else $("cSub").textContent = water ? `Água: ${nf0.format(water)} ml` : "Nada registrado hoje";
+  } else $("cSub").textContent = water ? `Água: ${nf0.format(water)} ml` : (ev ? "Nada registrado na festa ainda" : "Nada registrado hoje");
   if(bump){ const b=$("cMl"); b.classList.remove("bump"); void b.offsetWidth; b.classList.add("bump"); setTimeout(()=>b.classList.remove("bump"),200); }
   const meta = S.settings.metaL;
   if(meta){
@@ -1748,7 +1749,7 @@ function renderEvHoje(){
   const box = $("evCarta"); box.hidden = !on; if (!on) { box.innerHTML = ""; return; }
   const c = minhaCartela(), n = Object.keys(c).length;
   box.innerHTML = `
-    <div class="ev-sair"><span>${esc(EVENTO.nome)}</span><button id="evSair">Sair do modo evento</button></div>
+    <div class="ev-sair"><span>Modo evento ligado</span><button id="evSair">Sair</button></div>
     ${!evAcontecendo()?`<div class="note" style="margin-top:10px">${Date.now()<EVENTO.ini?"O evento começa sábado, 12/12. Registros antes disso não entram na noite.":"O evento terminou."}</div>`:""}
     <div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:16px"><span class="ev-kick">Carta de drinks</span><span class="ev-quando">${n} de ${DRINKS_EV.length}${n===DRINKS_EV.length?" · carta fechada!":""}</span></div>
     <div class="cartela">${DRINKS_EV.map(d=>`<i class="${c[d.id]?"on":""}"></i>`).join("")}</div>
