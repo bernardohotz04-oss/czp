@@ -348,6 +348,17 @@ nav.tabs button.on .ac{fill:var(--mostarda);stroke:currentColor}
 .ev-hb b{font:600 13px var(--sans);color:var(--ink-muted)}
 .ev-sair{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:10px 0 0;padding:10px 12px;border-radius:12px;background:var(--brand-soft);font:600 13px var(--sans);color:var(--brand-ink)}
 .ev-sair button{font:600 13px var(--sans);color:var(--ink);text-decoration:underline;min-height:32px}
+
+/* modo evento: uma família só para títulos e números (a da carta) */
+[data-theme=evento]{--display:"Cormorant Garamond",Georgia,serif}
+[data-theme=evento] .logo .badge{font-family:"Anton",Impact,sans-serif}
+[data-theme=evento] h2,[data-theme=evento] .card-h .t,[data-theme=evento] .sheet h3,[data-theme=evento] .retro h3,[data-theme=evento] .qr-nome,[data-theme=evento] .lado .nm,[data-theme=evento] .evt,[data-theme=evento] .code{font-weight:700!important;text-transform:none!important;letter-spacing:0!important}
+[data-theme=evento] h2{font-size:28px;line-height:32px;padding-bottom:6px}
+[data-theme=evento] .counter .big{font-weight:700!important;font-variant-numeric:lining-nums tabular-nums;letter-spacing:-.01em!important}
+[data-theme=evento] .counter .unit{text-transform:none;font-weight:600!important;font-size:30px}
+[data-theme=evento] .stat b,[data-theme=evento] .wl,[data-theme=evento] .rs,[data-theme=evento] .pos,[data-theme=evento] .lado .pt,[data-theme=evento] .card-h .s{font-weight:700!important;font-variant-numeric:lining-nums tabular-nums}
+[data-theme=evento] .stat b{font-size:34px;line-height:38px}
+[data-theme=evento] .pos{font-size:16px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
