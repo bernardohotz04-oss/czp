@@ -58,6 +58,12 @@ service cloud.firestore {
       allow create: if signed() && g.size() == 6
         && request.resource.data.criadoPor == request.auth.uid
         && request.resource.data.nome is string && request.resource.data.nome.size() <= 30;
+      // fundador: pode juntar grupos repetidos (copiar dados e marcar fundidoEm)
+      allow update: if isAdmin();
+      match /{sub}/{id} {
+        allow read, write: if isAdmin();
+      }
+
       // membros podem renomear o grupo (só o nome)
       allow update: if member(g)
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['nome'])

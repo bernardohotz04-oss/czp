@@ -283,7 +283,9 @@ nav.tabs button.on .ac{fill:var(--mostarda);stroke:currentColor}
 .grp b{color:var(--ink);font-weight:600}
 .grp .gdot{width:8px;height:8px;border-radius:50%;background:var(--verde)}
 .gchips{margin-bottom:var(--space-2)}
-.gchips .chip{max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gchips .chip{max-width:240px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ghint{font:500 12px/16px var(--sans);color:var(--ink-muted);margin:-6px 0 12px}
+.gchips .gcode{font:600 11px var(--sans);letter-spacing:.06em;opacity:.65;margin-left:4px}
 #gMais{color:var(--ink-muted);border:1px dashed var(--line);background:transparent}
 
 /* ===== sinuca ===== */
@@ -1104,11 +1106,13 @@ async function afterLogin(){
     if (d.grupo && !codes.includes(d.grupo)) codes.push(d.grupo);
     meusGrupos().forEach(g=>{ if (!codes.includes(g.code)) codes.push(g.code); });
     const ok = [];
-    await Promise.all(codes.map(async c=>{ try { const gd = await fs.doc(`grupos/${c}`).get(); if (gd.exists) { ok.push(c); lembrarGrupo(c, gd.data().nome||""); } } catch(e){} }));
+    const fus = {};
+    await Promise.all(codes.map(async c=>{ try { const gd = await fs.doc(`grupos/${c}`).get(); if (gd.exists) { const f = gd.data().fundidoEm; if (f && f!==c) fus[c] = f; else { ok.push(c); lembrarGrupo(c, gd.data().nome||""); } } } catch(e){} }));
+    for (const [de,para] of Object.entries(fus)) { await migrarGrupo(de, para, true); if (!ok.includes(para)) ok.push(para); }
     S.settings.grupos = meusGrupos().filter(x=>ok.includes(x.code));
     if (!S.settings.grupos.find(x=>x.code===S.settings.grupo)) S.settings.grupo = d.grupo && ok.includes(d.grupo) ? d.grupo : ((S.settings.grupos[0]||{}).code || null);
     save();
-    if (!Array.isArray(d.grupos) || d.grupos.length !== ok.length) userRef().set({ grupos: ok, grupo: S.settings.grupo }, {merge:true}).catch(()=>{});
+    if (!Array.isArray(d.grupos) || d.grupos.length !== ok.length || d.grupos.some(c=>!ok.includes(c))) userRef().set({ grupos: ok, grupo: S.settings.grupo }, {merge:true}).catch(()=>{});
     const ua = navigator.userAgent || "";
     userRef().set({
       ultimoAcesso: firebase.firestore.FieldValue.serverTimestamp(),
@@ -1207,7 +1211,7 @@ function listenGroup(){
   unsubTD = fs.collection(`grupos/${g}/duplas`).onSnapshot(s=>{ TG.duplas={}; s.forEach(d=>TG.duplas[d.id]=d.data()); if (view==="truco") renderTruco(); }, ()=>{});
   unsubTS = fs.collection(`grupos/${g}/sinuca`).where("dia",">=",subDay.slice(0,7)+"-01").onSnapshot(s=>{ TG.sinuca={}; s.forEach(d=>TG.sinuca[d.id]=d.data()); if (view==="truco") renderTruco(); }, ()=>{});
   unsubTP = fs.collection(`grupos/${g}/partidas`).where("dia",">=",subDay.slice(0,7)+"-01").onSnapshot(s=>{ TG.partidas={}; s.forEach(d=>TG.partidas[d.id]=d.data()); if (view==="truco") renderTruco(); }, ()=>{});
-  unsubG = fs.doc(`grupos/${g}`).onSnapshot(d=>{ const item = meusGrupos().find(x=>x.code===g); if (item && d.exists && d.data().nome && item.nome!==d.data().nome) { item.nome = d.data().nome; save(); renderCounter(); if (view==="role") renderRole(); } }, ()=>{});
+  unsubG = fs.doc(`grupos/${g}`).onSnapshot(d=>{ if (S.settings.grupo!==g) return; if (d.exists && d.data().fundidoEm && d.data().fundidoEm!==g) { migrarGrupo(g, d.data().fundidoEm).then(()=>{ listenGroup(); renderCounter(); if (view==="role") renderRole(); }); return; } const item = meusGrupos().find(x=>x.code===g); if (item && d.exists && d.data().nome && item.nome!==d.data().nome) { item.nome = d.data().nome; save(); renderCounter(); if (view==="role") renderRole(); } }, ()=>{});
   unsubE = fs.collection(`grupos/${g}/estoque`).onSnapshot(s=>{ estoque={}; s.forEach(d=>estoque[d.id]=d.data()); if (view==="role") renderRole(); }, ()=>{});
   unsubD = fs.doc(`grupos/${g}/noites/${subDay}`).onSnapshot(d=>{
     nomeHoje = (d.exists && d.data().nome) || "";
@@ -1270,6 +1274,23 @@ async function criarGrupo(nome){
     } catch(e){ if (tent===4) throw e; }
   }
 }
+// grupos repetidos juntados pelo fundador: o grupo antigo aponta para o novo (fundidoEm)
+const migrados = new Set();
+async function migrarGrupo(de, para, quieto){
+  if (!para || de===para || migrados.has(de)) return;
+  migrados.add(de);
+  try { if (S.settings.apelido) await fs.doc(`grupos/${para}/membros/${user.uid}`).set({ nome:S.settings.apelido, entrou:firebase.firestore.FieldValue.serverTimestamp() }, {merge:true}); } catch(e){}
+  let nome = ""; try { const gd = await fs.doc(`grupos/${para}`).get(); nome = gd.exists ? (gd.data().nome||"") : ""; } catch(e){}
+  const L = meusGrupos(), i = L.findIndex(x=>x.code===de);
+  if (i>=0) L.splice(i,1);
+  lembrarGrupo(para, nome);
+  if (S.settings.grupo===de || !S.settings.grupo) S.settings.grupo = para;
+  S.settings.destinos = [...new Set((S.settings.destinos||[]).map(x=>x===de?para:x))];
+  S.entries.forEach(e=>{ if (Array.isArray(e.pubGs) && e.pubGs.includes(de)) e.pubGs = [...new Set(e.pubGs.map(x=>x===de?para:x))]; if (e.pubG===de) e.pubG = para; });
+  save();
+  userRef().set({ grupo:S.settings.grupo, grupos:meusGrupos().map(x=>x.code) }, {merge:true}).catch(()=>{});
+  if (!quieto) { showToast(`Grupos repetidos juntados: agora é ${nome||"CZP"} (CZP-${para})`); lastAdded=lastDeleted=null; }
+}
 async function entrarGrupo(c){
   c = c.toUpperCase().replace(/[^A-Z0-9]/g,"").replace(/^CZP/,"");
   if (c.length !== 6) throw new Error("codigo");
@@ -1277,6 +1298,7 @@ async function entrarGrupo(c){
   await entrouNoGrupo(c);
 }
 async function entrouNoGrupo(c){
+  try { const gd = await fs.doc(`grupos/${c}`).get(); const f = gd.exists && gd.data().fundidoEm; if (f && f!==c) { fs.doc(`grupos/${c}/membros/${user.uid}`).delete().catch(()=>{}); await migrarGrupo(c, f, true); c = f; } } catch(e){}
   const primeiro = meusGrupos().filter(x=>x.code!==c).length === 0;
   try { const gd = await fs.doc(`grupos/${c}`).get(); lembrarGrupo(c, gd.exists ? (gd.data().nome||"") : ""); } catch(e){ lembrarGrupo(c, ""); }
   if (destinos().length<=1) S.settings.destinos = [c];
@@ -1327,7 +1349,7 @@ function renomearGrupo(){
 }
 function novoGrupoSheet(){
   sheet("Outro grupo", "", "Fechar", ()=>true, `
-    <div class="field"><label for="ngNome">Nome do novo grupo</label><input id="ngNome" maxlength="30" placeholder="Ex.: Atlética"></div>
+    <div class="field"><label for="ngNome">Nome do novo grupo</label><input id="ngNome" maxlength="30" placeholder="Ex.: Atlética"></div><div class="ghint">Se alguém da casa já criou o grupo, peça o código e entre nele, em vez de criar outro.</div>
     <button class="btn primary" type="button" id="ngCriar">Criar grupo</button>
     <div class="or">ou</div>
     <div class="field"><label for="ngCod">Código de convite</label><input id="ngCod" maxlength="10" autocapitalize="characters" placeholder="CZP-XXXXXX"></div>
@@ -1422,7 +1444,7 @@ function renderRole(){
       ${roleMsg?`<div class="note">${esc(roleMsg)}</div>`:""}
       <div class="field"><label for="gNome">Seu apelido</label><input id="gNome" maxlength="20" value="${esc(S.settings.apelido||"")}" placeholder="Ex.: Bernardo"></div>
       <div class="err" id="gErr"></div>
-      <div class="field"><label for="gGrupo">Nome do grupo</label><input id="gGrupo" maxlength="30" placeholder="Ex.: Casa CZP"></div>
+      <div class="field"><label for="gGrupo">Nome do grupo</label><input id="gGrupo" maxlength="30" placeholder="Ex.: Casa CZP"></div><div class="ghint">Se alguém da casa já criou o grupo, peça o código e entre nele, em vez de criar outro.</div>
       <button class="btn primary" id="gCriar">Criar grupo</button>
       <div class="or">ou</div>
       <div class="field"><label for="gCod">Código de convite</label><input id="gCod" maxlength="10" autocapitalize="characters" placeholder="CZP-XXXXXX"></div>
@@ -1436,7 +1458,7 @@ function renderRole(){
   }
   if (subDay !== dayKey(Date.now())) listenGroup();
   const D = rankingData();
-  const seletor = `<div class="chips gchips">${meusGrupos().map(g=>`<button class="chip ${g.code===S.settings.grupo?"on":""}" data-g="${esc(g.code)}" style="--c:var(--mostarda)">${esc(g.nome||"CZP-"+g.code)}</button>`).join("")}<button class="chip" id="gMais" aria-label="Criar ou entrar em outro grupo">+ Grupo</button></div>`;
+  const seletor = `<div class="chips gchips">${meusGrupos().map(g=>`<button class="chip ${g.code===S.settings.grupo?"on":""}" data-g="${esc(g.code)}" style="--c:var(--mostarda)">${esc(g.nome||"CZP")} <span class="gcode">${esc(g.code)}</span></button>`).join("")}<button class="chip" id="gMais" aria-label="Criar ou entrar em outro grupo">+ Grupo</button></div>`;
   const est = Object.entries(estoque).sort((a,b)=>estoqueNome(a[1]).localeCompare(estoqueNome(b[1]),"pt-BR"));
   box.innerHTML = seletor + `
     <div class="counter" style="padding-top:var(--space-2)">

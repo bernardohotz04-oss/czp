@@ -123,6 +123,23 @@ $("bOut").onclick = ()=>auth.signOut();
 $("bRefresh").onclick = ()=>carregar();
 $("bCopy").onclick = async ()=>{ try{ await navigator.clipboard.writeText(resumo); $("bCopy").textContent="Copiado!"; setTimeout(()=>$("bCopy").textContent="Copiar resumo",1500); }catch(e){ prompt("Copie o resumo:", resumo); } };
 
+let repetidos = [];
+async function juntarGrupos(dest, fontes, prog){
+  const SUBS = ["membros","registros","estoque","noites","duplas","partidas","sinuca"];
+  let feitos = 0;
+  for (const sub of SUBS) {
+    const ja = new Set((await fs.collection(`grupos/${dest}/${sub}`).get()).docs.map(d=>d.id));
+    for (const src of fontes) {
+      const docs = (await fs.collection(`grupos/${src}/${sub}`).get()).docs.filter(d=>!ja.has(d.id));
+      for (let i=0; i<docs.length; i+=400) {
+        const b = fs.batch();
+        docs.slice(i,i+400).forEach(d=>{ b.set(fs.doc(`grupos/${dest}/${sub}/${d.id}`), d.data()); ja.add(d.id); });
+        await b.commit(); feitos += Math.min(400, docs.length-i); prog(`Copiando ${sub}… ${feitos} itens`);
+      }
+    }
+  }
+  for (const src of fontes) await fs.doc(`grupos/${src}`).update({ fundidoEm:dest, fundidoEmData:firebase.firestore.FieldValue.serverTimestamp() });
+}
 async function carregar(){
   $("fLogin").classList.add("hidden"); $("acts").classList.remove("hidden");
   $("bRefresh").disabled = true; $("stamp").textContent = "Carregando dados…";
@@ -162,6 +179,13 @@ function montar({us, gs, ms:mbs, rs, ps, ds, ss}){
   const grupos = gs.docs.map(d=>({ id:d.id, ...d.data() }));
   const nomeG = Object.fromEntries(grupos.map(g=>[g.id, g.nome && g.nome!=="CZP" ? g.nome : "CZP-"+g.id]));
   const partidas = ps.docs.map(d=>({ g:d.ref.parent.parent.id, ...d.data() }));
+  const regsG = {}; rs.docs.forEach(d=>{ if (d.ref.path.startsWith("grupos/")) { const g = d.ref.parent.parent.id; regsG[g] = (regsG[g]||0)+1; } });
+  const ativosG = grupos.filter(g=>!g.fundidoEm);
+  const chave = n => (n||"CZP").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]/g,"") || "czp";
+  const porNome = {}; ativosG.forEach(g=>{ (porNome[chave(g.nome)] = porNome[chave(g.nome)] || []).push(g); });
+  repetidos = Object.values(porNome).filter(l=>l.length>1).map(l=>l.map(g=>{ const mem = membros.filter(m=>m.g===g.id); return { id:g.id, nome:g.nome||"CZP", membros:mem.length, nomes:mem.map(m=>m.nome).join(", "), regs:regsG[g.id]||0, criado:ms(g.criadoEm) }; })
+    .sort((a,b)=>b.membros-a.membros || b.regs-a.regs || (a.criado||9e15)-(b.criado||9e15)));
+  const jaFundidos = grupos.filter(g=>g.fundidoEm).length;
   const duplas = ds.docs.length;
 
   // pessoas conhecidas = contas com documento + quem tem registro
@@ -199,7 +223,7 @@ function montar({us, gs, ms:mbs, rs, ps, ds, ss}){
   const recs = conta(alc, r=>r.nome).slice(0,8);
 
   // grupos
-  const gInfo = grupos.map(g=>{ const mem = membros.filter(m=>m.g===g.id); const uids = new Set(mem.map(m=>m.uid));
+  const gInfo = ativosG.map(g=>{ const mem = membros.filter(m=>m.g===g.id); const uids = new Set(mem.map(m=>m.uid));
     return { id:g.id, nome:g.nome||"", membros:mem.length, nomes:mem.map(m=>m.nome).join(", "), r7: regs.filter(r=>uids.has(r.uid) && now-r.t<7*DAY).length, partidas: partidas.filter(p=>p.g===g.id).length, criado:ms(g.criadoEm) }; })
     .sort((a,b)=>b.membros-a.membros);
 
@@ -238,7 +262,13 @@ function montar({us, gs, ms:mbs, rs, ps, ds, ss}){
       <div class="card"><h3>Recipientes</h3><p class="desc">Os 8 mais usados (sem água).</p>${hbars(recs.map(([k,n])=>({l:k, v:n})))}</div>
     </div>
 
-    <h2>Grupos</h2>
+    ${repetidos.length?`<h2>Grupos repetidos</h2>
+    <p style="margin:0 0 12px;font:500 13px/18px var(--sans);color:var(--muted)">Grupos com o mesmo nome. Marque os que são o mesmo grupo e escolha em qual juntar. Todos os registros, membros, partidas, estoque e nomes de noite vão para o escolhido. Quem estava nos outros passa para ele sozinho na próxima vez que abrir o app. Nada é apagado.</p>
+    ${repetidos.map((l,i)=>`<div class="card tw" style="margin-bottom:12px" data-rep="${i}"><h3>${esc(l[0].nome)} · ${l.length} grupos</h3>
+      <table><thead><tr><th>Juntar</th><th>Ficar neste</th><th>Código</th><th>Membros</th><th>Registros</th><th>Criado</th></tr></thead><tbody>
+      ${l.map((g,j)=>`<tr><td><input type="checkbox" class="jIn" value="${esc(g.id)}" checked></td><td><input type="radio" name="dest${i}" class="jDest" value="${esc(g.id)}" ${j===0?"checked":""}></td><td><b>CZP-${esc(g.id)}</b></td><td>${g.membros}<div style="font-size:12px;color:var(--muted)">${esc(g.nomes)}</div></td><td>${g.regs}</td><td>${dataCurta(g.criado)}</td></tr>`).join("")}
+      </tbody></table><button class="primary jBtn" style="margin-top:12px">Juntar os marcados</button> <span class="jMsg" style="font:600 13px var(--sans);color:var(--muted)"></span></div>`).join("")}`:""}
+    <h2>Grupos</h2>${jaFundidos?`<p style="margin:0 0 12px;font:500 13px/18px var(--sans);color:var(--muted)">${jaFundidos} ${jaFundidos===1?"grupo já foi juntado":"grupos já foram juntados"} a outro e não aparece${jaFundidos===1?"":"m"} aqui.</p>`:""}
     <div class="card tw">${gInfo.length?`<table><thead><tr><th>Grupo</th><th>Membros</th><th>Registros 7 dias</th><th>Partidas</th><th>Criado</th></tr></thead><tbody>
       ${gInfo.map(g=>`<tr><td><b>${esc(g.nome&&g.nome!=="CZP"?g.nome:"CZP-"+g.id)}</b><div style="font-size:12px;color:var(--muted)">CZP-${esc(g.id)}</div><div style="font-size:12px;color:var(--muted)">${esc(g.nomes)}</div></td><td>${g.membros}</td><td>${g.r7}</td><td>${g.partidas}</td><td>${dataCurta(g.criado)}</td></tr>`).join("")}</tbody></table>`:`<div class="empty">Nenhum grupo ainda.</div>`}</div>
 
@@ -248,6 +278,18 @@ function montar({us, gs, ms:mbs, rs, ps, ds, ss}){
     <p style="color:var(--muted);font-size:12px;margin-top:16px">Só entra aqui quem tem conta. Quem usa o app sem login conta só no próprio celular e não aparece.</p>`;
   $("dash").classList.remove("hidden");
   ligarTips();
+  document.querySelectorAll("[data-rep]").forEach(card=>{
+    const btn = card.querySelector(".jBtn"), msg = card.querySelector(".jMsg");
+    btn.onclick = async ()=>{
+      const dest = (card.querySelector(".jDest:checked")||{}).value;
+      const fontes = [...card.querySelectorAll(".jIn:checked")].map(x=>x.value).filter(x=>x!==dest);
+      if (!dest || !fontes.length) { msg.textContent = "Marque pelo menos dois grupos."; return; }
+      if (!confirm(`Juntar ${fontes.map(x=>"CZP-"+x).join(", ")} em CZP-${dest}?\n\nOs dados são copiados para CZP-${dest} e os outros códigos passam a levar para ele.`)) return;
+      btn.disabled = true;
+      try { await juntarGrupos(dest, fontes, t=>msg.textContent=t); msg.textContent = "Pronto!"; setTimeout(carregar, 800); }
+      catch(e){ msg.textContent = "Erro: " + (e.code||e.message||e) + (/permission/.test(e.code||e.message||"") ? " (cole as regras novas no Firebase)" : ""); btn.disabled = false; }
+    };
+  });
 }
 
 function vbars(data, unidade){
