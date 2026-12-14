@@ -340,6 +340,38 @@ nav.tabs button.on .ac{fill:var(--mostarda);stroke:currentColor}
 .ev-extra button{min-height:52px;border-radius:12px;background:var(--surface-1);border:1px solid var(--line);font:600 13px/16px var(--sans);display:flex;flex-direction:column;align-items:center;justify-content:center}
 .ev-extra button small{font:500 11px var(--sans);color:var(--ink-muted)}
 .ev-nums{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gcodbar{display:flex;align-items:center;gap:8px;background:var(--surface-1);border:1px solid var(--line);border-radius:14px;padding:10px 10px 10px 14px;margin:10px 0 4px}
+.gcodbar>div{flex:1;min-width:0}.gcodbar span{display:block;font:600 11px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-muted)}
+.gcodbar b{font:400 22px/26px var(--display);letter-spacing:.04em}
+.gcodbar button{min-height:40px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface-2);font:600 13px var(--sans);color:var(--ink)}
+.gcodbar button.pri{background:var(--brand);border-color:var(--brand);color:var(--on-brand,#1F1A14)}
+.grp .gcode{font:600 11px var(--sans);letter-spacing:.06em;opacity:.65;margin-left:2px}
+.auth{padding-top:8px}
+.auth-t{font:400 30px/34px var(--display);text-transform:uppercase;margin:6px 0 8px}
+.passo{display:flex;align-items:center;gap:6px;font:600 11px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-muted)}
+.passo span{width:22px;height:5px;border-radius:3px;background:var(--surface-2)}.passo span.on{background:var(--brand)}
+.passo span:nth-child(2){margin-right:6px}
+.senha{position:relative}.senha input{padding-right:52px}
+.senha button{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:44px;height:44px;display:grid;place-items:center;background:none;border:0;color:var(--ink-muted)}
+.senha button.on{color:var(--ink)}
+.linkbtn.inline{display:inline;width:auto;margin:0;padding:0;min-height:0;font:inherit;font-weight:700;text-decoration:underline}
+.dianav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:10px 0 0;font:600 13px var(--sans)}
+.dianav button{background:none;border:0;padding:8px 0;font:600 13px var(--sans);color:var(--brand-ink,var(--ink))}
+.dianav b{font:700 13px var(--sans);text-transform:uppercase;letter-spacing:.06em;color:var(--ink-muted)}
+.ontem{position:relative;display:flex;align-items:center;gap:12px;background:var(--surface-1);border:1px solid var(--line);border-radius:14px;padding:12px 40px 12px 14px;margin:4px 0 12px}
+.ontem>div{flex:1;min-width:0}.ontem .k{display:block;font:600 11px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-muted)}
+.ontem b{font:700 16px var(--sans)}.ontem .btn{width:auto;margin:0;padding:0 14px;min-height:40px;font-size:14px}
+.ontem .x{position:absolute;right:6px;top:4px;background:none;border:0;font:400 22px var(--sans);color:var(--ink-muted);padding:4px 8px}
+.carta .drink.add{border-style:dashed;background:transparent;justify-content:center}
+.carta .drink.add .dn{color:var(--brand-ink,var(--brand))}
+.carta .drink .novo{font:700 9px var(--sans);letter-spacing:.08em;text-transform:uppercase;font-style:normal;color:var(--ouro,#C9A24B);vertical-align:middle}
+.ndck{display:flex;gap:10px;align-items:flex-start;font:500 14px/19px var(--sans);margin:4px 0 8px}.ndck input{width:20px;height:20px;margin-top:0;flex:none}
+.ev-horas{display:flex;align-items:flex-end;gap:4px;height:130px}
+.ev-horas .hcol{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;min-width:0}
+.ev-horas .hcol i{display:block;width:100%;max-width:22px;background:var(--surface-2);border-radius:4px 4px 0 0}
+.ev-horas .hcol.pico i{background:var(--brand)}
+.ev-horas .n{font:600 10px var(--sans);color:var(--ink-muted);margin-bottom:2px}
+.ev-horas .l{font:500 10px var(--sans);color:var(--ink-muted);margin-top:4px}
 .ev-nums .stat b{font-size:30px;line-height:34px}
 .ev-hb{display:grid;grid-template-columns:minmax(96px,130px) 1fr auto;gap:10px;align-items:center;margin:8px 0;font-size:14px}
 .ev-hb .t{height:10px;background:var(--surface-2);border-radius:4px;overflow:hidden}.ev-hb .t i{display:block;height:100%;background:var(--brand);border-radius:0 4px 4px 0}
@@ -452,6 +484,7 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;t
       <button class="grp" id="grpBtn" hidden></button>
       <div class="meta" id="metaBox" hidden><div class="bar"><i id="metaBar"></i></div><div class="lbl" id="metaLbl"></div></div>
     </div>
+    <div id="ontemBox"></div>
     <button class="again" id="againBtn" hidden></button>
     <div class="chips" id="chips" role="tablist" aria-label="Bebida"></div>
     <div class="marca" id="marcaBox" hidden>Marca <select id="marcaSel" aria-label="Marca da cerveja"></select></div>
@@ -665,7 +698,9 @@ const cssCat = id => `var(--cat-${id})`;
 const doses = g => g / S.settings.gpd;
 const isAlc = e => e.cat !== "agua";
 const sum = (es,k) => es.reduce((a,e)=>a+(e[k]||0),0);
-function dayKey(t){ const d = new Date(t - DAY_CUTOFF_H*3600e3); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+// noites de evento: tudo entre o início da noite e o fim do evento conta como a mesma noite
+const NOITES_ESPECIAIS = [{ ini:+new Date("2026-12-12T06:00:00-03:00"), fim:+new Date("2026-12-13T12:00:00-03:00"), dia:"2026-12-12" }];
+function dayKey(t){ for (const n of NOITES_ESPECIAIS) if (t>=n.ini && t<n.fim) return n.dia; const d = new Date(t - DAY_CUTOFF_H*3600e3); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
 function dayLabel(k){
   const [y,m,d] = k.split("-").map(Number); const dt = new Date(y,m-1,d);
   if(k===dayKey(Date.now())) return "Hoje"; if(k===dayKey(Date.now()-864e5)) return "Ontem";
@@ -759,9 +794,23 @@ function renderGrupoBtn(){
   b.hidden = false;
   const d = destinos();
   b.innerHTML = !S.settings.compartilhar ? `<span class="gdot" style="background:var(--ink-muted)"></span>Só pra você${meusGrupos().length?" ▾":""}`
-    : `<span class="gdot"></span>${d.length>1?"Nos grupos":"No grupo"} <b>${d.map(c=>esc(nomeGrupo(c))).join(" + ")}</b>${meusGrupos().length>1?" ▾":""}`;
+    : `<span class="gdot"></span>${d.length>1?"Nos grupos":"No grupo"} <b>${d.map(c=>esc(nomeGrupo(c))).join(" + ")}</b>${d.length===1?` <span class="gcode">${esc(d[0])}</span>`:""}${meusGrupos().length>1?" ▾":""}`;
+}
+function renderOntem(){
+  const box = $("ontemBox"); if (!box) return;
+  const hoje = dayKey(Date.now()), k = keyAdd(hoje, -1);
+  const es = S.entries.filter(e=>dayKey(e.t)===k), alc = es.filter(isAlc);
+  const horasDesdeVirada = (Date.now() - new Date(hoje+"T06:00:00").getTime())/3600e3;
+  if (!alc.length || S.settings.ontemVisto===k || horasDesdeVirada > 14) { box.innerHTML = ""; return; }
+  const nome = S.nights[k];
+  box.innerHTML = `<div class="ontem"><div><span class="k">Resumo da noite passada${nome?` · ${esc(nome)}`:""}</span><b>${alc.length} ${alc.length===1?"bebida":"bebidas"} · ${fmtL(sum(alc,"vol"))}</b></div>
+    <button class="btn primary" id="ontemVer">Ver resumo</button><button class="x" id="ontemX" aria-label="Fechar">×</button></div>`;
+  $("ontemX").onclick = ()=>{ S.settings.ontemVisto = k; save(); renderOntem(); };
+  $("ontemVer").onclick = ()=>{ S.settings.ontemVisto = k; save(); renderOntem();
+    if (S.settings.uid && S.settings.grupo) { verDia = k; go.manterDia = true; if (user) listenGroup(); go("role"); } else go("hist"); };
 }
 function renderCounter(bump){
+  renderOntem();
   renderGrupoBtn();
   const ev = typeof modoEvento==="function" && modoEvento();
   const es = ev ? meusRegsEvento() : todayEntries(); const alc = es.filter(isAlc);
@@ -940,7 +989,9 @@ function openSplit(){
 
 // ---------- navegação ----------
 function go(v){
-  if (v==="evento" && !evVisivel()) v = "hoje";
+  if (v==="evento" && !evMostra()) v = "hoje";
+  if (v==="role" && view!=="role" && !go.manterDia && verDia) { verDia = null; if (typeof listenGroup==="function" && user) listenGroup(); }
+  go.manterDia = false;
   view = v;
   document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on", s.id==="v-"+v));
   document.querySelectorAll("nav.tabs button").forEach(b=>b.classList.toggle("on", b.dataset.v===(v==="hist"?"aj":v)));
@@ -1056,7 +1107,8 @@ const FB_CONFIG = {
 const FB_V = "10.12.2";
 const CLOUD_OK = location.protocol === "https:" && !/claude/.test(location.hostname);
 let fs = null, auth = null, user = null, fbP = null;
-let membros = {}, noite = [], unsubM = null, unsubN = null, subDay = null, roleMsg = "";
+let membros = {}, noite = [], unsubM = null, unsubN = null, subDay = null, roleMsg = "", verDia = null;
+function keyAdd(k, n){ const [y,m,d] = k.split("-").map(Number); const dt = new Date(y, m-1, d+n, 12); return dt.getFullYear()+"-"+String(dt.getMonth()+1).padStart(2,"0")+"-"+String(dt.getDate()).padStart(2,"0"); }
 let TG = {duplas:{},partidas:{},sinuca:{}}, unsubTD = null, unsubTP = null, unsubTS = null, tUndo = null, sUndo = null;
 let unsubG = null;
 const destinos = () => { const ok = meusGrupos().map(g=>g.code); let d = (Array.isArray(S.settings.destinos)?S.settings.destinos:[]).filter(c=>ok.includes(c)); if (!d.length && S.settings.grupo) d = [S.settings.grupo]; return d; };
@@ -1092,7 +1144,7 @@ function onUser(u){
   const was = user && user.uid; user = u;
   if (u && u.uid !== was) afterLogin();
   if (!u) stopListeners();
-  if (view==="role") renderRole();
+  if (view==="role" && ((u && u.uid) || null) !== (was || null)) renderRole();
 }
 async function afterLogin(){
   S.settings.uid = user.uid; save();
@@ -1194,7 +1246,7 @@ function stopListeners(){ [unsubM,unsubN,unsubE,unsubD,unsubTD,unsubTP,unsubTS,u
 function listenGroup(){
   stopListeners();
   const g = S.settings.grupo; if (!g || !user) { if(view==="role") renderRole(); return; }
-  subDay = dayKey(Date.now());
+  subDay = verDia || dayKey(Date.now());
   unsubM = fs.collection(`grupos/${g}/membros`).onSnapshot(s=>{
     membros = {}; s.forEach(d=>membros[d.id]=d.data());
     if (!membros[user.uid] && !s.metadata.fromCache) { roleMsg = `Você não está mais em ${nomeGrupo(g)}.`; S.settings.grupos = meusGrupos().filter(x=>x.code!==g); S.settings.grupo = (S.settings.grupos[0]||{}).code || null; save(); listenGroup(); }
@@ -1292,7 +1344,8 @@ async function migrarGrupo(de, para, quieto){
   if (!quieto) { showToast(`Grupos repetidos juntados: agora é ${nome||"CZP"} (CZP-${para})`); lastAdded=lastDeleted=null; }
 }
 async function entrarGrupo(c){
-  c = c.toUpperCase().replace(/[^A-Z0-9]/g,"").replace(/^CZP/,"");
+  const mLink = String(c).match(/convite=([A-Za-z0-9-]+)/);
+  c = (mLink ? mLink[1] : String(c)).toUpperCase().replace(/[^A-Z0-9]/g,"").replace(/^CZP/,"");
   if (c.length !== 6) throw new Error("codigo");
   await fs.doc(`grupos/${c}/membros/${user.uid}`).set({ nome:S.settings.apelido, entrou:firebase.firestore.FieldValue.serverTimestamp() });
   await entrouNoGrupo(c);
@@ -1396,28 +1449,89 @@ async function noitesAnteriores(){
     box.innerHTML = histCache;
   } catch(e){ box.innerHTML = `<div class="empty">Não foi possível carregar agora.</div>`; }
 }
+// ---------- conta e primeiro grupo ----------
+let authModo = null;
+const OLHO = `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>`;
+function renderLogin(box){
+  if (!authModo) authModo = S.settings.jaTeveConta ? "entrar" : "criar";
+  const criar = authModo==="criar", email = (box.querySelector("#lEmail")||{}).value || S.settings.ultimoEmail || "";
+  box.innerHTML = `<div class="auth">
+    <div class="passo"><span class="on"></span><span></span> Passo 1 de 2 · Sua conta</div>
+    <h3 class="auth-t">${criar?"Crie sua conta":"Entre na sua conta"}</h3>
+    <p class="lead">${S.convite?`Você foi convidado para o grupo <b>${esc(S.convite.nome||"CZP-"+S.convite.code)}</b>. `:""}${criar?"Com a conta você aparece no ranking dos amigos e seus registros ficam guardados, mesmo se trocar de celular.":"Use o e-mail e a senha que você cadastrou."}</p>
+    <div class="seg" id="aSeg" role="tablist"><button type="button" data-m="criar" class="${criar?"on":""}">Criar conta</button><button type="button" data-m="entrar" class="${criar?"":"on"}">Já tenho conta</button></div>
+    <form id="fLogin" novalidate style="margin-top:16px">
+      ${criar?`<div class="field"><label for="lApelido">Seu apelido</label><input id="lApelido" maxlength="20" autocomplete="nickname" value="${esc(S.settings.apelido||"")}" placeholder="Como os amigos te chamam"></div>`:""}
+      <div class="field"><label for="lEmail">E-mail</label><input id="lEmail" type="email" inputmode="email" autocomplete="email" autocapitalize="off" value="${esc(email)}" placeholder="voce@email.com"></div>
+      <div class="field"><label for="lSenha">Senha</label><div class="senha"><input id="lSenha" type="password" autocomplete="${criar?"new-password":"current-password"}" placeholder="${criar?"Mínimo de 6 caracteres":""}"><button type="button" id="lVer" aria-label="Mostrar senha">${OLHO}</button></div></div>
+      <div class="err" id="lErr" role="alert"></div>
+      <button class="btn primary" type="submit" id="lOk">${criar?"Criar conta":"Entrar"}</button>
+      ${criar?"":`<button class="linkbtn" type="button" id="lEsqueci">Esqueci a senha</button>`}
+    </form></div>`;
+  const err = (m, acao, fn) => { $("lErr").innerHTML = esc(m) + (acao?` <button type="button" class="linkbtn inline" id="lAcao">${esc(acao)}</button>`:""); if (acao) $("lAcao").onclick = fn; };
+  const troca = m => { const em = $("lEmail").value; authModo = m; renderLogin(box); $("lEmail").value = em; ($(m==="criar"?"lApelido":"lSenha")||$("lEmail")).focus(); };
+  box.querySelectorAll("#aSeg button").forEach(b=>b.onclick=()=>troca(b.dataset.m));
+  $("lVer").onclick = ()=>{ const i=$("lSenha"); i.type = i.type==="password"?"text":"password"; $("lVer").classList.toggle("on", i.type==="text"); };
+  $("fLogin").onsubmit = async ev=>{
+    ev.preventDefault(); err("");
+    const em = $("lEmail").value.trim(), pw = $("lSenha").value, ap = criar ? $("lApelido").value.trim() : "";
+    if (criar && !ap) { err("Escolha um apelido. É o nome que aparece no ranking."); $("lApelido").focus(); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) { err("Confira o e-mail."); $("lEmail").focus(); return; }
+    if (pw.length < 6) { err("A senha precisa de pelo menos 6 caracteres."); $("lSenha").focus(); return; }
+    const bt = $("lOk"); bt.disabled = true; bt.textContent = criar ? "Criando conta…" : "Entrando…";
+    try {
+      await fbInit();
+      if (criar) { S.settings.apelido = ap; save(); const cred = await auth.createUserWithEmailAndPassword(em, pw); fs.doc(`users/${cred.user.uid}`).set({ apelido:ap }, {merge:true}).catch(()=>{}); }
+      else await auth.signInWithEmailAndPassword(em, pw);
+      S.settings.jaTeveConta = true; S.settings.ultimoEmail = em; save();
+      if (S.voltarEvento) { delete S.voltarEvento; save(); let n=0; const t=setInterval(()=>{ if (S.settings.uid || ++n>25) { clearInterval(t); go("evento"); } }, 200); }
+    } catch(e){
+      bt.disabled = false; bt.textContent = criar ? "Criar conta" : "Entrar";
+      const c = (e && e.code) || "";
+      if (!criar && /invalid-credential|wrong-password|user-not-found|invalid-login/.test(c)) err("E-mail ou senha incorretos.", "Ainda não tenho conta", ()=>troca("criar"));
+      else if (criar && /email-already-in-use/.test(c)) err("Esse e-mail já tem conta.", "Entrar com ele", ()=>troca("entrar"));
+      else err(authErro(e));
+    }
+  };
+  if ($("lEsqueci")) $("lEsqueci").onclick = async()=>{ const em=$("lEmail").value.trim(); if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){ err("Digite seu e-mail acima e toque de novo."); $("lEmail").focus(); return; }
+    try { await fbInit(); await auth.sendPasswordResetEmail(em); err("Enviamos um link para redefinir a senha. Confira também o spam."); } catch(e){ err(authErro(e)); } };
+}
+function renderPassoGrupo(box){
+  const temNome = !!S.settings.apelido;
+  box.innerHTML = `<div class="auth">
+    ${roleMsg?`<div class="note">${esc(roleMsg)}</div>`:""}
+    <div class="passo"><span class="on"></span><span class="on"></span> Passo 2 de 2 · Seu grupo</div>
+    <h3 class="auth-t">Entre no grupo dos amigos</h3>
+    ${temNome?`<p class="lead">Você aparece como <b>${esc(S.settings.apelido)}</b>. <button class="linkbtn inline" id="gTroca">Trocar</button></p>`:`<div class="field"><label for="gNome">Seu apelido</label><input id="gNome" maxlength="20" placeholder="Como os amigos te chamam"></div>`}
+    <div class="card">
+      <div class="field"><label for="gCod">Código ou link do convite</label><input id="gCod" autocapitalize="characters" autocomplete="off" placeholder="CZP-XXXXXX"></div>
+      <div class="ghint">Peça para quem já está no grupo: Ranking › Grupo e conta › Convidar amigos.</div>
+      <div class="err" id="gErr" role="alert"></div>
+      <button class="btn primary" id="gEntrar" style="margin-bottom:0">Entrar no grupo</button>
+    </div>
+    <details class="box" id="gNovoBox"><summary><span class="sm">Ninguém criou o grupo ainda? Criar um</span></summary><div class="in">
+      <div class="field"><label for="gGrupo">Nome do grupo</label><input id="gGrupo" maxlength="30" placeholder="Ex.: Casa CZP"></div>
+      <div class="ghint">Confira antes com os amigos: se alguém já criou, entre com o código em vez de criar outro.</div>
+      <div class="err" id="gErr2" role="alert"></div>
+      <button class="btn" id="gCriar" style="margin-bottom:0">Criar grupo</button></div></details>
+    <p class="hint" style="margin-top:12px">Dá para usar o app sem grupo: seus registros ficam na aba Hoje e no Histórico.</p>
+    <button class="linkbtn" id="gSair">Sair da conta (${esc(user.email||"")})</button></div>`;
+  const pega = (errId)=>{ if (temNome) return true; const n=$("gNome").value.trim(); if(!n){ $(errId).textContent="Escolha um apelido."; $("gNome").focus(); return false; } S.settings.apelido=n; save(); userRef().set({apelido:n},{merge:true}).catch(()=>{}); return true; };
+  if ($("gTroca")) $("gTroca").onclick = ()=>{ const n = prompt("Seu apelido", S.settings.apelido||""); if (n && n.trim()) { S.settings.apelido = n.trim().slice(0,20); save(); userRef().set({apelido:S.settings.apelido},{merge:true}).catch(()=>{}); renderPassoGrupo(box); } };
+  $("gEntrar").onclick = async()=>{ $("gErr").textContent=""; if(!pega("gErr")) return; const v=$("gCod").value.trim(); if(!v){ $("gErr").textContent="Cole o código ou o link que te mandaram."; $("gCod").focus(); return; }
+    roleMsg=""; const bt=$("gEntrar"); bt.disabled=true; bt.textContent="Entrando…";
+    try{ await entrarGrupo(v); }catch(e){ bt.disabled=false; bt.textContent="Entrar no grupo"; $("gErr").textContent = e.message==="codigo" ? "Esse código não parece certo. Ele tem 6 letras ou números, como CZP-AB12CD." : "Código não encontrado. Confira com quem te mandou."; } };
+  $("gCriar").onclick = async()=>{ $("gErr2").textContent=""; if(!pega("gErr2")) return; const nm=$("gGrupo").value.trim(); if(!nm){ $("gErr2").textContent="Dê um nome ao grupo."; $("gGrupo").focus(); return; }
+    roleMsg=""; const bt=$("gCriar"); bt.disabled=true; bt.textContent="Criando…";
+    try{ await criarGrupo(nm); }catch(e){ bt.disabled=false; bt.textContent="Criar grupo"; $("gErr2").textContent="Não foi possível criar o grupo. Verifique a conexão."; } };
+  $("gSair").onclick = ()=>{ auth.signOut(); S.settings.uid=null; save(); };
+}
 function renderRole(){
   const box = $("roleBox"); if (!box) return;
   if (!CLOUD_OK) { box.innerHTML = `<div class="note">O ranking funciona no app publicado na Vercel, com internet. Nesta prévia ele está desativado.</div>`; return; }
   if (!user) {
     if (!fbP && S.settings.uid) { box.innerHTML = `<div class="empty">Conectando…</div>`; fbInit().then(renderRole, ()=>{ box.innerHTML = `<div class="note">Sem conexão. Os registros continuam salvos neste aparelho.</div>`; }); return; }
-    box.innerHTML = `
-      <div class="vazio"><svg class="ilu" viewBox="0 0 80 64" aria-hidden="true"><g transform="rotate(-14 26 36)"><path d="M14 18h22l-2.6 36H16.6z" fill="var(--mostarda)" stroke="var(--ink)" stroke-width="2.2" stroke-linejoin="round"/><path d="M12.5 19c-.6-4 3.5-6.4 6.4-4.6 1.6-3 6.8-3.2 8.6-.4 2-2.4 7.2-1.6 8.2 1.6 2 .2 2.4 3.6.6 4.4H13.6" fill="#FFFDF5" stroke="var(--ink)" stroke-width="2.2" stroke-linejoin="round"/><path d="M19 30v16" stroke="#FFFDF5" stroke-width="2.2" stroke-linecap="round" opacity=".8"/></g><g transform="rotate(14 54 36)"><path d="M44 18h22l-2.6 36H46.6z" fill="var(--mostarda)" stroke="var(--ink)" stroke-width="2.2" stroke-linejoin="round"/><path d="M42.5 19c-.6-4 3.5-6.4 6.4-4.6 1.6-3 6.8-3.2 8.6-.4 2-2.4 7.2-1.6 8.2 1.6 2 .2 2.4 3.6.6 4.4H43.6" fill="#FFFDF5" stroke="var(--ink)" stroke-width="2.2" stroke-linejoin="round"/><path d="M49 30v16" stroke="#FFFDF5" stroke-width="2.2" stroke-linecap="round" opacity=".8"/></g><path d="M40 4v6M33 7l3 4M47 7l-3 4" stroke="var(--tijolo)" stroke-width="2.4" stroke-linecap="round"/></svg></div>
-      <p class="lead" style="text-align:center">${S.convite?`Você foi convidado para o grupo <b>${esc(S.convite.nome||"CZP-"+S.convite.code)}</b>. Crie sua conta ou entre para participar.`:"Entre para ver o ranking da casa e manter backup dos seus registros."}</p>
-      <form id="fLogin">
-        <div class="field"><label for="lEmail">E-mail</label><input id="lEmail" type="email" autocomplete="email" required></div>
-        <div class="field"><label for="lSenha">Senha</label><input id="lSenha" type="password" autocomplete="current-password" minlength="6" required></div>
-        <div class="err" id="lErr"></div>
-        <button class="btn primary" type="submit">Entrar</button>
-        <button class="btn" type="button" id="lCriar">Criar conta</button>
-        <button class="linkbtn" type="button" id="lEsqueci">Esqueci a senha</button>
-      </form>`;
-    const err = m => $("lErr").textContent = m;
-    const run = async (fn)=>{ err(""); try { await fbInit(); await fn($("lEmail").value.trim(), $("lSenha").value); } catch(e){ err(authErro(e)); } };
-    $("fLogin").onsubmit = ev=>{ ev.preventDefault(); run((em,pw)=>auth.signInWithEmailAndPassword(em,pw)); };
-    $("lCriar").onclick = ()=>{ if(!$("fLogin").reportValidity()) return; run((em,pw)=>auth.createUserWithEmailAndPassword(em,pw)); };
-    $("lEsqueci").onclick = ()=>{ const em=$("lEmail").value.trim(); if(!em){ err("Digite seu e-mail acima."); return; } run(()=>auth.sendPasswordResetEmail(em).then(()=>err("Enviamos um link para redefinir a senha."))); };
-    return;
+    renderLogin(box); return;
   }
   if (S.convite) {
     const cv = S.convite;
@@ -1439,39 +1553,25 @@ function renderRole(){
       return;
     }
   }
-  if (!S.settings.apelido || !S.settings.grupo) {
-    box.innerHTML = `
-      ${roleMsg?`<div class="note">${esc(roleMsg)}</div>`:""}
-      <div class="field"><label for="gNome">Seu apelido</label><input id="gNome" maxlength="20" value="${esc(S.settings.apelido||"")}" placeholder="Ex.: Bernardo"></div>
-      <div class="err" id="gErr"></div>
-      <div class="field"><label for="gGrupo">Nome do grupo</label><input id="gGrupo" maxlength="30" placeholder="Ex.: Casa CZP"></div><div class="ghint">Se alguém da casa já criou o grupo, peça o código e entre nele, em vez de criar outro.</div>
-      <button class="btn primary" id="gCriar">Criar grupo</button>
-      <div class="or">ou</div>
-      <div class="field"><label for="gCod">Código de convite</label><input id="gCod" maxlength="10" autocapitalize="characters" placeholder="CZP-XXXXXX"></div>
-      <button class="btn" id="gEntrar">Entrar no grupo</button>
-      <button class="linkbtn" id="gSair">Sair da conta (${esc(user.email||"")})</button>`;
-    const pega = ()=>{ const n=$("gNome").value.trim(); if(!n){ $("gErr").textContent="Escolha um apelido."; return false; } S.settings.apelido=n; save(); userRef().set({apelido:n},{merge:true}).catch(()=>{}); return true; };
-    $("gCriar").onclick = async()=>{ if(!pega()) return; roleMsg=""; try{ await criarGrupo($("gGrupo").value); }catch(e){ $("gErr").textContent="Não foi possível criar o grupo. Verifique a conexão."; } };
-    $("gEntrar").onclick = async()=>{ if(!pega()) return; roleMsg=""; try{ await entrarGrupo($("gCod").value); }catch(e){ $("gErr").textContent="Código não encontrado."; } };
-    $("gSair").onclick = ()=>{ auth.signOut(); S.settings.uid=null; save(); };
-    return;
-  }
-  if (subDay !== dayKey(Date.now())) listenGroup();
+  if (!S.settings.apelido || !S.settings.grupo) { renderPassoGrupo(box); return; }
+  if (subDay !== (verDia || dayKey(Date.now()))) listenGroup();
   const D = rankingData();
   const seletor = `<div class="chips gchips">${meusGrupos().map(g=>`<button class="chip ${g.code===S.settings.grupo?"on":""}" data-g="${esc(g.code)}" style="--c:var(--mostarda)">${esc(g.nome||"CZP")} <span class="gcode">${esc(g.code)}</span></button>`).join("")}<button class="chip" id="gMais" aria-label="Criar ou entrar em outro grupo">+ Grupo</button></div>`;
   const est = Object.entries(estoque).sort((a,b)=>estoqueNome(a[1]).localeCompare(estoqueNome(b[1]),"pt-BR"));
-  box.innerHTML = seletor + `
+  const codBar = `<div class="gcodbar"><div><span>Código do grupo</span><b>CZP-${esc(S.settings.grupo)}</b></div><button id="rCodCopia">Copiar</button><button id="rCodConv" class="pri">Convidar</button></div>`;
+  box.innerHTML = seletor + codBar + `
+    <div class="dianav"><button id="rAnt" aria-label="Noite anterior">‹ Noite anterior</button><b>${verDia?esc(dayLabel(subDay)):"Hoje"}</b>${verDia?`<button id="rProx" aria-label="Próxima noite">Próxima ›</button>`:"<span></span>"}</div>
     <div class="counter" style="padding-top:var(--space-2)">
       ${nomeHoje?`<div class="evt">${esc(nomeHoje)}</div>`:""}
       <div><span class="big">${nf0.format(D.totMl)}</span><span class="unit">ml na casa</span></div>
-      <div class="sub">${D.linhas.length} participante${D.linhas.length===1?"":"s"} hoje${D.totPreco?` · ${fmtR(D.totPreco)}`:""}${D.totAgua?` · água ${nf0.format(D.totAgua)} ml`:""}</div>
+      <div class="sub">${D.linhas.length} participante${D.linhas.length===1?"":"s"} ${verDia?"nesta noite":"hoje"}${D.totPreco?` · ${fmtR(D.totPreco)}`:""}${D.totAgua?` · água ${nf0.format(D.totAgua)} ml`:""}</div>
       <button class="linkbtn" id="rNome" style="margin:4px 0 0;text-align:left">${nomeHoje?"Editar nome da noite":"Dar nome à noite"}</button>
     </div>
     ${D.linhas.length?D.linhas.map((p,i)=>`<div class="card"><div class="card-h"><span class="t"><span class="pos ${i===0?"p1":""}">${String(i+1).padStart(2,"0")}</span> ${esc(p.nome)}${p.u===user.uid?' <small class="voce">você</small>':""}</span><span class="s">${nf0.format(p.ml)}<small>ml</small></span></div><div class="sub">Último: ${esc(label(p.ult))} ${since(p.ult.t)}${p.preco?` · ${fmtR(p.preco)}`:""}${p.agua?` · água ${nf0.format(p.agua)} ml`:""}</div></div>`).join("")
       :`<div class="empty"><div class="vazio"><svg class="ilu" viewBox="0 0 64 64" aria-hidden="true"><g transform="rotate(-12 32 32)"><polygon points="32,6 36,10.5 42,8.4 43.9,14.1 50,14.5 49.5,20.6 55,23.4 52,28.6 56,33 51.3,37 53.6,42.7 47.8,44.6 47.5,50.7 41.4,50.6 39,56.2 33.6,53.4 28.8,57.3 25.6,52 19.6,53.2 18.9,47.1 13.1,45.4 15,39.6 10,36.1 13.7,31.3 10.5,26 16.1,23.6 15.4,17.5 21.5,17.4 23.5,11.6 29.1,13.3" fill="var(--tijolo)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/><circle cx="32" cy="32" r="13" fill="var(--mostarda)" stroke="var(--ink)" stroke-width="2"/><text x="32" y="36.5" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="12" fill="#1F1A14">CZP</text></g><path d="M8 58h48" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 5" opacity=".5"/></svg></div>Nenhum registro hoje.</div>`}
     ${D.hidr||D.abriu||D.top?`<div class="hls">${D.top?`<span class="hl">Mais pedida: <b>${esc(D.top)}</b></span>`:""}${D.hidr?`<span class="hl">Mais hidratado: <b>${esc(D.hidr.nome)}</b> · ${nf0.format(D.hidr.agua)} ml</span>`:""}${D.abriu?`<span class="hl">Primeiro registro: <b>${esc(D.abriu.nome)}</b> às ${hhmm(D.abriu.primeiro)}</span>`:""}</div>`:""}
     ${D.linhas.length?`<button class="btn primary" id="rResumo">Compartilhar resumo da noite</button>`:""}
-    ${D.ausentes.length?`<div class="note">Sem registros hoje: ${D.ausentes.map(esc).join(", ")}</div>`:""}
+    ${D.ausentes.length?`<div class="note">Sem registros ${verDia?"nesta noite":"hoje"}: ${D.ausentes.map(esc).join(", ")}</div>`:""}
     <details class="box" data-k="est"><summary><span class="sm"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h18v12H3z" fill="var(--mostarda)"/><path d="M3 8l2.5-4h13L21 8M9 8v12M15 8v12M3 14h18"/></svg>Estoque da casa</span>${est.length?` <span style="color:var(--ink-muted);font-weight:500;margin-left:auto;margin-right:12px">${est.filter(([,it])=>it.qtd>0).length} ite${est.length===1?"m":"ns"}</span>`:""}</summary><div class="in">
       ${est.length?est.map(([id,it])=>`<div class="est ${it.qtd<=3?"low":""}"><span class="what">${esc(estoqueNome(it))}</span><button data-est="${id}" data-d="-1" aria-label="Menos um">−</button><b>${nf1.format(it.qtd)}</b><button data-est="${id}" data-d="1" aria-label="Mais um">+</button></div>`).join(""):`<div class="hint">Registre a compra da casa e o app desconta sozinho a cada bebida igual.</div>`}
       <button class="btn" id="rCompra" style="margin:12px 0 0">Adicionar compra</button>
@@ -1503,6 +1603,10 @@ function renderRole(){
   $("rRenome").onclick = renomearGrupo;
   $("rNome").onclick = ()=>nomearNoite(subDay);
   if ($("rResumo")) $("rResumo").onclick = ()=>compartilharResumo(D);
+  $("rAnt").onclick = ()=>{ verDia = keyAdd(subDay, -1); listenGroup(); renderRole(); };
+  if ($("rProx")) $("rProx").onclick = ()=>{ const k = keyAdd(subDay, 1); verDia = k >= dayKey(Date.now()) ? null : k; listenGroup(); renderRole(); };
+  $("rCodCopia").onclick = ()=>$("rCopia").onclick();
+  $("rCodConv").onclick = ()=>$("rConv").onclick();
   $("rCopia").onclick = async()=>{ try{ await navigator.clipboard.writeText(`CZP-${S.settings.grupo}`); showToast("Código copiado"); }catch(e){ showToast(`Código: CZP-${S.settings.grupo}`); } lastAdded=lastDeleted=null; };
   $("rComp").onchange = e=>{ S.settings.compartilhar = e.target.checked; save(); };
   $("rSairG").onclick = ()=>sheet(`Sair de ${nomeGrupo(S.settings.grupo)}?`,"Seus registros continuam no seu histórico. Você pode voltar com o código.","Sair do grupo",sairGrupo);
@@ -1786,6 +1890,8 @@ const EXTRAS_EV = [
   { id:"agua", nome:"Água", cat:"agua", vol:300, abv:0, rid:"copoagua" }
 ];
 const evVisivel = () => Date.now() < EVENTO.fim;
+const evRelatorio = () => CLOUD_OK && !evVisivel() && Date.now() < EVENTO.fim + 10*864e5;
+const evMostra = () => evVisivel() || evRelatorio();
 const evAcontecendo = () => Date.now() >= EVENTO.ini && Date.now() < EVENTO.fim;
 const evEntrou = () => S.settings.evEntrou === EVENTO.id;
 const modoEvento = () => evVisivel() && evEntrou() && S.settings.evModo === EVENTO.id;
@@ -1795,12 +1901,38 @@ function regsEvento(){ return evPrevia() ? S.entries.filter(e=>e.evento===EVENTO
 function partsEvento(){ return evPrevia() ? (evEntrou() ? { eu:{ nome:S.settings.apelido||"Você" } } : {}) : evParts; }
 function meusRegsEvento(){ return S.entries.filter(e=>e.evento===EVENTO.id && naJanela(e.t)); }
 function minhaCartela(){ const c = {}; meusRegsEvento().forEach(e=>{ if (e.did) c[e.did]=(c[e.did]||0)+1; }); return c; }
-let evParts = {}, evRegs = [], unsubEvP = null, unsubEvR = null, evOuvindo = false;
-function evStop(){ [unsubEvP,unsubEvR].forEach(f=>{ if(f) f(); }); unsubEvP=unsubEvR=null; evOuvindo=false; evParts={}; evRegs=[]; }
+let evParts = {}, evRegs = [], evDrinks = {}, unsubEvP = null, unsubEvR = null, unsubEvD = null, evOuvindo = false;
+const TIPOS_DRINK = { drink:{ nome:"Drink", vol:300, ml:50, abv:38 }, dose:{ nome:"Dose", vol:50, ml:50, abv:38 }, cerveja:{ nome:"Cerveja ou chopp", vol:300, ml:300, abv:5 }, vinho:{ nome:"Vinho ou espumante", vol:150, ml:150, abv:12 } };
+function evDrinksAll(){ return evPrevia() ? (S.evDrinksLocal||{}) : evDrinks; }
+function cartaDrinks(){ return DRINKS_EV.concat(Object.entries(evDrinksAll()).filter(([,d])=>d.carta).sort((a,b)=>(a[1].t||0)-(b[1].t||0)).map(([id,d])=>({ id:"x_"+id, nome:d.nome, ing:`Adicionado na noite${d.porNome?" por "+d.porNome:""}`, vol:d.vol, g:d.g, ic:"copo", novo:true, por:d.por }))); }
+function extrasEv(){ return EXTRAS_EV.concat(Object.entries(evDrinksAll()).filter(([,d])=>!d.carta).map(([id,d])=>({ id:"x_"+id, nome:d.nome, cat:d.tipo==="cerveja"?"cerveja":d.tipo==="vinho"?"vinho":d.tipo==="dose"?"destilado":"drink", vol:d.vol, abv:d.vol?Math.round(d.g/(d.vol*ETHANOL)*1000)/10:0, rid:"ev_extra", novo:true }))); }
+const normNome = n => (n||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]/g,"");
+function abrirNovoDrink(){
+  const meus = Object.entries(evDrinksAll()).filter(([,d])=>d.por===(evPrevia()?"eu":user&&user.uid));
+  sheet("Drink que faltou", "Adicione um drink que está sendo servido e não aparece aqui. Ele aparece para todo mundo do evento.", "Adicionar", ()=>{
+    const nome = $("ndNome").value.trim().slice(0,30), tipo = $("ndTipo").value, T = TIPOS_DRINK[tipo], carta = $("ndCarta").checked;
+    if (!nome) { $("ndErr").textContent = "Escreva o nome do drink."; return false; }
+    const ja = cartaDrinks().concat(extrasEv()).find(d=>normNome(d.nome)===normNome(nome));
+    if (ja) { $("ndErr").textContent = `"${ja.nome}" já está na lista.`; return false; }
+    const d = { nome, tipo, carta, vol:T.vol, g:Math.round(gDe(T.ml, T.abv)*10)/10, t:Date.now(), porNome:(S.settings.apelido||"").slice(0,20) };
+    if (evPrevia()) { const id = uidGen(); S.evDrinksLocal = S.evDrinksLocal||{}; S.evDrinksLocal[id] = { ...d, por:"eu" }; save(); renderEvHoje(); }
+    else if (user && fs) { fs.collection(`eventos/${EVENTO.id}/drinks`).add({ ...d, por:user.uid }).catch(()=>showToast("Não deu para adicionar. Confira a internet.")); }
+    showToast(`${nome} entrou ${carta?"na carta":"na lista"}`); lastAdded=lastDeleted=null;
+  }, `<div class="field"><label for="ndNome">Nome do drink</label><input id="ndNome" maxlength="30" placeholder="Ex.: Negroni"></div>
+     <div class="field"><label for="ndTipo">Tipo</label><select id="ndTipo">${Object.entries(TIPOS_DRINK).map(([k,v])=>`<option value="${k}">${v.nome} (${v.vol} ml)</option>`).join("")}</select></div>
+     <label class="ndck"><input type="checkbox" id="ndCarta" checked> Está no cardápio do evento (conta para fechar a carta)</label>
+     <div class="err" id="ndErr"></div>
+     ${meus.length?`<div class="ev-kick" style="margin:14px 0 6px">Adicionados por você</div>${meus.map(([id,d])=>`<div class="row" style="padding:6px 0"><span class="what">${esc(d.nome)}<small>${d.carta?"na carta":"fora da carta"}</small></span><button class="linkbtn" data-rmd="${id}">Remover</button></div>`).join("")}`:""}`);
+  document.querySelectorAll("[data-rmd]").forEach(b=>b.onclick=()=>{ const id=b.dataset.rmd;
+    if (evPrevia()) { delete S.evDrinksLocal[id]; save(); renderEvHoje(); } else fs.doc(`eventos/${EVENTO.id}/drinks/${id}`).delete().catch(()=>{});
+    b.closest(".row").remove(); showToast("Drink removido"); lastAdded=lastDeleted=null; });
+}
+function evStop(){ [unsubEvP,unsubEvR,unsubEvD].forEach(f=>{ if(f) f(); }); unsubEvP=unsubEvR=unsubEvD=null; evOuvindo=false; evParts={}; evRegs=[]; evDrinks={}; }
 function evListen(){
-  if (!user || !fs || !evVisivel() || !evEntrou() || evOuvindo) return;
+  if (!user || !fs || !evMostra() || !evEntrou() || evOuvindo) return;
   evOuvindo = true;
   unsubEvP = fs.collection(`eventos/${EVENTO.id}/participantes`).onSnapshot(s=>{ evParts={}; s.forEach(d=>evParts[d.id]=d.data()); if(view==="evento") renderEvento(); }, ()=>{});
+  unsubEvD = fs.collection(`eventos/${EVENTO.id}/drinks`).onSnapshot(s=>{ evDrinks={}; s.forEach(d=>evDrinks[d.id]=d.data()); if(view==="evento") renderEvento(); if(view==="hoje" && modoEvento()) renderEvHoje(); }, ()=>{});
   unsubEvR = fs.collection(`eventos/${EVENTO.id}/registros`).onSnapshot(s=>{ evRegs=s.docs.map(d=>({...d.data(), _id:d.id})); if(view==="evento") renderEvento(); if(view==="hoje" && modoEvento()) renderEvHoje(); }, ()=>{});
 }
 async function entrarEvento(){
@@ -1833,8 +1965,8 @@ function addEvento(item, drink){
   let msg = `${item.nome} · ${vol} ml`;
   if (drink && antes===0 && naJanela(e.t)) {
     const n = Object.keys(minhaCartela()).length;
-    msg = n===DRINKS_EV.length ? `${item.nome} · Carta fechada! Os ${n} drinks` : `${item.nome} · ${n} de ${DRINKS_EV.length} da carta`;
-    if (n===DRINKS_EV.length) buzz([60,40,60,40,160]);
+    msg = n===cartaDrinks().length ? `${item.nome} · Carta fechada! Os ${n} drinks` : `${item.nome} · ${n} de ${cartaDrinks().length} da carta`;
+    if (n===cartaDrinks().length) buzz([60,40,60,40,160]);
   }
   renderCounter(true); renderEvHoje(); showToast(msg, true);
   setTimeout(()=>checarConquistas(), 600);
@@ -1850,15 +1982,16 @@ function renderEvHoje(){
   box.innerHTML = `
     <div class="ev-sair"><span>Modo evento ligado</span><button id="evSair">Sair</button></div>
     ${!evAcontecendo() && !evPrevia()?`<div class="note" style="margin-top:10px">${Date.now()<EVENTO.ini?"O evento começa sábado, 12/12. Registros antes disso não entram na noite.":"O evento terminou."}</div>`:""}
-    <div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:16px"><span class="ev-kick">Carta de drinks</span><span class="ev-quando">${n} de ${DRINKS_EV.length}${n===DRINKS_EV.length?" · carta fechada!":""}</span></div>
-    <div class="cartela">${DRINKS_EV.map(d=>`<i class="${c[d.id]?"on":""}"></i>`).join("")}</div>
-    <div class="carta" style="margin-top:10px">${DRINKS_EV.map((d,i)=>`<button class="drink ${c[d.id]?"ok":""}" data-ev="${d.id}" aria-label="${esc(d.nome)}"><span class="ck"></span><span class="dn">${esc(d.nome)}</span><span class="di">${esc(d.ing)}</span><span class="dq">${c[d.id]?`${c[d.id]}× · `:""}${d.vol} ml</span></button>`).join("")}</div>
+    <div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:16px"><span class="ev-kick">Carta de drinks</span><span class="ev-quando">${n} de ${cartaDrinks().length}${n===cartaDrinks().length?" · carta fechada!":""}</span></div>
+    <div class="cartela" style="grid-template-columns:repeat(${cartaDrinks().length},1fr)">${cartaDrinks().map(d=>`<i class="${c[d.id]?"on":""}"></i>`).join("")}</div>
+    <div class="carta" style="margin-top:10px">${cartaDrinks().map((d,i)=>`<button class="drink ${c[d.id]?"ok":""}" data-ev="${d.id}" aria-label="${esc(d.nome)}"><span class="ck"></span><span class="dn">${esc(d.nome)}${d.novo?` <em class="novo">novo</em>`:""}</span><span class="di">${esc(d.ing)}</span><span class="dq">${c[d.id]?`${c[d.id]}× · `:""}${d.vol} ml</span></button>`).join("")}${evAcontecendo()||evPrevia()?`<button class="drink add" id="evAddDrink"><span class="dn">+ Drink que faltou</span><span class="di">Está no cardápio e não aparece aqui? Adicione.</span></button>`:""}</div>
     ${(()=>{ const t={}; regsEvento().filter(r=>naJanela(r.t)&&r.did).forEach(r=>t[r.nome]=(t[r.nome]||0)+1); const top=Object.entries(t).sort((a,b)=>b[1]-a[1]).slice(0,3);
       return top.length?`<div class="card" style="margin-top:14px"><div class="ev-kick" style="margin-bottom:6px">Mais pedidos da noite</div>${top.map(([k,n],i)=>`<div class="dupla-l" style="min-height:40px"><span class="pos ${i===0?"p1":""}" style="width:28px;height:28px;font-size:12px">${i+1}</span><span class="what ev-serif" style="font-size:18px">${esc(k)}</span><span class="wl">${n}</span></div>`).join("")}</div>`:""; })()}
     <div class="ev-kick" style="margin-top:18px">Também no baile</div>
-    <div class="ev-extra">${EXTRAS_EV.map(x=>`<button data-evx="${x.id}">${esc(x.nome)}<small>${x.vol} ml</small></button>`).join("")}</div>`;
-  box.querySelectorAll("[data-ev]").forEach(b=>b.onclick=()=>addEvento(DRINKS_EV.find(d=>d.id===b.dataset.ev), true));
-  box.querySelectorAll("[data-evx]").forEach(b=>b.onclick=()=>addEvento(EXTRAS_EV.find(d=>d.id===b.dataset.evx), false));
+    <div class="ev-extra">${extrasEv().map(x=>`<button data-evx="${x.id}">${esc(x.nome)}<small>${x.vol} ml</small></button>`).join("")}</div>`;
+  box.querySelectorAll("[data-ev]").forEach(b=>b.onclick=()=>addEvento(cartaDrinks().find(d=>d.id===b.dataset.ev), true));
+  box.querySelectorAll("[data-evx]").forEach(b=>b.onclick=()=>addEvento(extrasEv().find(d=>d.id===b.dataset.evx), false));
+  if ($("evAddDrink")) $("evAddDrink").onclick = abrirNovoDrink;
   $("evSair").onclick = ()=>setModoEvento(false);
 }
 function renderEvento(){
@@ -1873,8 +2006,9 @@ function renderEvento(){
   }
   if (!evPrevia() && !S.settings.uid) {
     box.innerHTML = h + `<div class="card" style="margin-top:16px"><p class="lead" style="margin:0 0 12px">Para entrar no evento, entre na sua conta primeiro (é a mesma do Ranking).</p><button class="btn primary" id="evLogin" style="margin:0">Entrar na conta</button></div>`;
-    $("evLogin").onclick = ()=>go("role"); return;
+    $("evLogin").onclick = ()=>{ S.voltarEvento = true; save(); go("role"); }; return;
   }
+  if (evRelatorio()) { renderRelatorio(box, h); return; }
   if (!evEntrou()) {
     box.innerHTML = h + `<div class="card" style="margin-top:16px">
       <div class="field"><label for="evNome">Seu apelido</label><input id="evNome" maxlength="20" value="${esc(S.settings.apelido||"")}"></div>
@@ -1893,8 +2027,8 @@ function renderEvento(){
   const porDrink = {}; alc.forEach(r=>{ const k = r.nome; porDrink[k]=(porDrink[k]||0)+1; });
   const top = Object.entries(porDrink).sort((a,b)=>b[1]-a[1]);
   const cart = {}; drinks.forEach(r=>{ (cart[r.uid] ||= new Set()).add(r.did); });
-  const fecharam = Object.entries(cart).filter(([,s])=>s.size>=DRINKS_EV.length).map(([u])=>(evParts[u]||{}).nome||"?");
-  const quase = Object.entries(cart).filter(([,s])=>s.size>=DRINKS_EV.length-2 && s.size<DRINKS_EV.length).length;
+  const fecharam = Object.entries(cart).filter(([,s])=>s.size>=cartaDrinks().length).map(([u])=>(evParts[u]||{}).nome||"?");
+  const quase = Object.entries(cart).filter(([,s])=>s.size>=cartaDrinks().length-2 && s.size<cartaDrinks().length).length;
   const max = Math.max(1, ...top.map(t=>t[1]));
   const pp = {}; alc.forEach(r=>{ (pp[r.uid] ||= {ml:0,n:0}); pp[r.uid].ml+=r.vol||0; pp[r.uid].n++; });
   const rank = Object.entries(pp).sort((a,b)=>b[1].ml-a[1].ml);
@@ -1910,8 +2044,8 @@ function renderEvento(){
     </div>
     <h2>Mais pedidos da noite</h2>
     <div class="card">${top.length?top.slice(0,10).map(([k,n])=>`<div class="ev-hb"><span>${esc(k)}</span><span class="t"><i style="width:${n/max*100}%"></i></span><b>${n}</b></div>`).join(""):`<div class="empty">Nenhum pedido ainda.</div>`}</div>
-    ${fecharam.length?`<h2>Fecharam a carta</h2><div class="card"><div class="ev-quando" style="margin-bottom:6px">Tomaram os ${DRINKS_EV.length} drinks</div><b class="ev-serif" style="font-size:20px">${fecharam.map(esc).join(", ")}</b></div>`:""}
-    <details class="box" data-k="evrank" style="margin-top:12px"><summary><span class="sm">Ranking por pessoa</span></summary><div class="in">${rank.length?rank.map(([u,r],i)=>`<div class="dupla-l"><span class="pos ${i===0?"p1":""}">${String(i+1).padStart(2,"0")}</span><span class="what">${esc((evParts[u]||{}).nome||"?")}${user&&u===user.uid?' <small class="voce">você</small>':""}<small style="display:block;color:var(--ink-muted)">${r.n} bebida${r.n===1?"":"s"} · ${cart[u]?cart[u].size:0}/${DRINKS_EV.length} da carta</small></span><span class="wl">${nf0.format(r.ml)}<small>ml</small></span></div>`).join(""):`<div class="hint">Ninguém registrou ainda.</div>`}</div></details>
+    ${fecharam.length?`<h2>Fecharam a carta</h2><div class="card"><div class="ev-quando" style="margin-bottom:6px">Tomaram os ${cartaDrinks().length} drinks</div><b class="ev-serif" style="font-size:20px">${fecharam.map(esc).join(", ")}</b></div>`:""}
+    <details class="box" data-k="evrank" style="margin-top:12px"><summary><span class="sm">Ranking por pessoa</span></summary><div class="in">${rank.length?rank.map(([u,r],i)=>`<div class="dupla-l"><span class="pos ${i===0?"p1":""}">${String(i+1).padStart(2,"0")}</span><span class="what">${esc((evParts[u]||{}).nome||"?")}${user&&u===user.uid?' <small class="voce">você</small>':""}<small style="display:block;color:var(--ink-muted)">${r.n} bebida${r.n===1?"":"s"} · ${cart[u]?cart[u].size:0}/${cartaDrinks().length} da carta</small></span><span class="wl">${nf0.format(r.ml)}<small>ml</small></span></div>`).join(""):`<div class="hint">Ninguém registrou ainda.</div>`}</div></details>
     <h2>Chame a galera</h2>
     <button class="btn primary" id="evConv">Convidar para o evento</button>
     <button class="btn" id="evQR">QR code da noite</button>
@@ -1925,6 +2059,75 @@ function renderEvento(){
   on("evConv", async()=>{ const t = `Bora registrar a ${EVENTO.nome} no CZP e tentar fechar a carta de drinks: `;
     try { if (navigator.share) { await navigator.share({ title:EVENTO.nome, text:t, url:link }); return; } } catch(e){ if (e && e.name==="AbortError") return; }
     try { await navigator.clipboard.writeText(t+link); showToast("Link do evento copiado"); } catch(e){ showToast(link); } lastAdded=lastDeleted=null; });
+}
+// ---------- relatório depois do evento ----------
+function renderRelatorio(box, h){
+  if (document.documentElement.dataset.theme==="evento") { applyTheme(); $("evTag").textContent = ""; }
+  if (!evEntrou()) { box.innerHTML = h + `<div class="card" style="margin-top:16px"><p class="lead" style="margin:0">O relatório fica com quem entrou no evento pelo app.</p></div>`; return; }
+  evListen();
+  const parts = partsEvento();
+  const regs = regsEvento().filter(r=>naJanela(r.t)).sort((a,b)=>a.t-b.t);
+  if (!regs.length) { box.innerHTML = h + `<div class="card" style="margin-top:16px"><div class="empty">Carregando o relatório… Se não aparecer, confira a internet.</div></div>`; return; }
+  const nomeDe = u => (parts[u]||{}).nome || "Alguém";
+  const hora = t => { const d = new Date(t); return `${d.getHours()}h${String(d.getMinutes()).padStart(2,"0")}`; };
+  const alc = regs.filter(r=>r.cat!=="agua"), aguas = regs.filter(r=>r.cat==="agua");
+  const pessoas = [...new Set(regs.map(r=>r.uid))];
+  const totMl = sum(alc,"vol"), totG = sum(alc,"g");
+  // por pessoa
+  const pp = {}; regs.forEach(r=>{ const p = (pp[r.uid] ||= { ml:0, n:0, agua:0, carta:new Set(), g:0 }); if (r.cat==="agua") p.agua++; else { p.ml += r.vol||0; p.n++; p.g += r.g||0; } if (r.did && cartaDrinks().some(d=>d.id===r.did)) p.carta.add(r.did); });
+  const rank = Object.entries(pp).filter(([,p])=>p.n).sort((a,b)=>b[1].ml-a[1].ml);
+  const fecharam = rank.filter(([,p])=>p.carta.size>=cartaDrinks().length).map(([u])=>nomeDe(u));
+  // mais pedidos e carta
+  const porNome = {}; alc.forEach(r=>{ porNome[r.nome]=(porNome[r.nome]||0)+1; });
+  const top = Object.entries(porNome).sort((a,b)=>b[1]-a[1]); const maxTop = Math.max(1, ...top.map(t=>t[1]));
+  const carta = cartaDrinks().map(d=>{ const rs = regs.filter(r=>r.did===d.id); return { nome:d.nome, n:rs.length, pessoas:new Set(rs.map(r=>r.uid)).size }; }).sort((a,b)=>b.n-a.n);
+  // linha do tempo por hora
+  const h0 = new Date(alc[0]?alc[0].t:regs[0].t); h0.setMinutes(0,0,0);
+  const fimT = regs[regs.length-1].t, horas = [];
+  for (let t=+h0; t<=fimT; t+=3600e3) horas.push({ t, n: alc.filter(r=>r.t>=t && r.t<t+3600e3).length });
+  const pico = horas.reduce((a,b)=>b.n>a.n?b:a, horas[0]||{n:0,t:0}); const maxH = Math.max(1, ...horas.map(x=>x.n));
+  // minha noite
+  const eu = user && user.uid, meu = eu && pp[eu], pos = eu ? rank.findIndex(([u])=>u===eu)+1 : 0;
+  const meusRegs = regs.filter(r=>r.uid===eu);
+  const prim = alc[0], ult = alc[alc.length-1];
+  h += `
+    <h2>Números da festa</h2>
+    <div class="ev-nums">
+      <div class="stat"><b>${nf0.format(alc.length)}</b><span>bebidas</span></div>
+      <div class="stat"><b>${fmtL(totMl)}</b><span>no total</span></div>
+      <div class="stat"><b>${pessoas.length}</b><span>${pessoas.length===1?"pessoa registrou":"pessoas registraram"}</span></div>
+      <div class="stat"><b>${fmtL(rank.length?totMl/rank.length:0)}</b><span>em média por pessoa</span></div>
+      <div class="stat"><b>${nf0.format(aguas.length)}</b><span>copos d'água</span></div>
+      <div class="stat"><b>${fecharam.length}</b><span>fecharam a carta</span></div>
+    </div>
+    ${meu?`<h2>Sua noite</h2><div class="card">
+      <div class="ev-nums" style="margin-bottom:10px">
+        <div class="stat"><b>${meu.n}</b><span>bebidas · ${fmtL(meu.ml)}</span></div>
+        <div class="stat"><b>${pos?pos+"º":"–"}</b><span>de ${rank.length} no ranking</span></div>
+        <div class="stat"><b>${meu.carta.size}/${cartaDrinks().length}</b><span>da carta de drinks</span></div>
+        <div class="stat"><b>${meu.agua}</b><span>${meu.agua===1?"copo":"copos"} d'água</span></div>
+      </div>
+      ${meusRegs.length?`<div class="ev-quando">Primeiro pedido às ${hora(meusRegs[0].t)} · último às ${hora(meusRegs[meusRegs.length-1].t)}</div>`:""}
+      ${meu.carta.size<cartaDrinks().length?`<div class="ev-quando" style="margin-top:4px">Faltaram: ${cartaDrinks().filter(d=>!meu.carta.has(d.id)).map(d=>esc(d.nome)).join(", ")}</div>`:`<div class="ev-quando" style="margin-top:4px">Você fechou a carta!</div>`}
+    </div>`:""}
+    <h2>A noite, hora a hora</h2>
+    <div class="card"><div class="ev-horas">${horas.map(x=>`<div class="hcol${x===pico?" pico":""}"><span class="n">${x.n||""}</span><i style="height:${Math.max(3,x.n/maxH*100)}%"></i><span class="l">${new Date(x.t).getHours()}h</span></div>`).join("")}</div>
+      <div class="ev-quando" style="margin-top:8px">Pico às ${new Date(pico.t).getHours()}h, com ${pico.n} bebidas.${prim?` Primeiro pedido: ${esc(prim.nome)}, às ${hora(prim.t)}, por ${esc(nomeDe(prim.uid))}.`:""}${ult?` Saideira: ${esc(ult.nome)}, às ${hora(ult.t)}, por ${esc(nomeDe(ult.uid))}.`:""}</div></div>
+    <h2>Mais pedidos</h2>
+    <div class="card">${top.slice(0,10).map(([k,n])=>`<div class="ev-hb"><span>${esc(k)}</span><span class="t"><i style="width:${n/maxTop*100}%"></i></span><b>${n}</b></div>`).join("")}</div>
+    <h2>Carta de drinks</h2>
+    <div class="card">${carta.map(c=>`<div class="row" style="padding:8px 0"><span class="what">${esc(c.nome)}<small>${c.pessoas} ${c.pessoas===1?"pessoa provou":"pessoas provaram"}</small></span><b>${c.n}</b></div>`).join("")}</div>
+    ${fecharam.length?`<h2>Fecharam a carta</h2><div class="card"><b class="ev-serif" style="font-size:20px">${fecharam.map(esc).join(", ")}</b></div>`:""}
+    <h2>Ranking por pessoa</h2>
+    <div class="card">${rank.map(([u,p],i)=>`<div class="dupla-l"><span class="pos ${i===0?"p1":""}">${String(i+1).padStart(2,"0")}</span><span class="nm">${esc(nomeDe(u))}${u===eu?" (você)":""}<small style="display:block;font:500 12px var(--sans);color:var(--ink-muted)">${p.n} bebidas · carta ${p.carta.size}/${cartaDrinks().length}${p.agua?` · ${p.agua} água`:""}</small></span><b>${fmtL(p.ml)}</b></div>`).join("")}</div>
+    <button class="btn primary" id="evRelShare" style="margin-top:16px">Compartilhar relatório</button>`;
+  box.innerHTML = h;
+  $("evRelShare").onclick = async()=>{
+    const t = [`${EVENTO.nome} · relatório do CZP`, `${nf0.format(alc.length)} bebidas · ${fmtL(totMl)} · ${pessoas.length} pessoas`, `Mais pedido: ${top[0]?top[0][0]+" ("+top[0][1]+")":"-"}`, `Pico às ${new Date(pico.t).getHours()}h`,
+      fecharam.length?`Fecharam a carta: ${fecharam.join(", ")}`:`Ninguém fechou a carta`, `Top 3: ${rank.slice(0,3).map(([u,p],i)=>`${i+1}º ${nomeDe(u)} (${fmtL(p.ml)})`).join(" · ")}`].join("\n");
+    try { if (navigator.share) { await navigator.share({ title:EVENTO.nome, text:t }); return; } } catch(e){ if (e && e.name==="AbortError") return; }
+    try { await navigator.clipboard.writeText(t); showToast("Relatório copiado"); } catch(e){ showToast("Não deu para copiar"); } lastAdded=lastDeleted=null;
+  };
 }
 // ---------- QR code (gerado no próprio celular, funciona offline) ----------
 let qrLib = null;
@@ -1940,7 +2143,7 @@ async function mostrarQR(url, nome, dica){
   $("shNo").hidden = true; $("shT").hidden = true;
 }
 // mostra/esconde a aba do evento
-function navEvento(){ const b = $("navEvento"); if (b) b.hidden = !evVisivel(); }
+function navEvento(){ const b = $("navEvento"); if (b) b.hidden = !evMostra(); }
 navEvento(); setInterval(()=>{ navEvento(); if (!evVisivel() && document.documentElement.dataset.theme==="evento") { applyTheme(); renderAll(); } }, 60000);
 
 // ================= CARTAS: desafios e conquistas =================
@@ -1959,7 +2162,7 @@ const CONQ = [
   { id:"desafiante", nome:"Desafiante", desc:"Cumpriu 5 desafios.", rar:"rara", naipe:"♦", rank:"J", ic:null, ok:()=>desafiosCumpridos()>=5 },
   { id:"zap", nome:"Zap", desc:"Venceu 10 partidas de truco. A carta mais forte do baralho.", rar:"lendaria", naipe:"♣", rank:"4", ic:null, ok:()=>vitoriasMinhas("partidas")>=10 },
   { id:"coringa", nome:"Coringa", desc:"Cumpriu 20 desafios.", rar:"lendaria", naipe:"★", rank:"J", ic:null, ok:()=>desafiosCumpridos()>=20 },
-  { id:"sommelier", nome:"Sommelier da Formatura", desc:"Fechou a carta de drinks da Formatura da Engenharia.", rar:"lendaria", evento:true, naipe:"♦", rank:"A", ic:"taca", ok:()=>Object.keys(minhaCartela()).length>=DRINKS_EV.length }
+  { id:"sommelier", nome:"Sommelier da Formatura", desc:"Fechou a carta de drinks da Formatura da Engenharia.", rar:"lendaria", evento:true, naipe:"♦", rank:"A", ic:"taca", ok:()=>Object.keys(minhaCartela()).length>=cartaDrinks().length }
 ];
 const DESAFIOS = [
   { id:"regra", cat:"Regra", t:"Regra da casa", d:"Crie uma regra que vale até o próximo sorteio. Quem quebrar bebe um gole.", pena:"1 gole" },
@@ -2012,7 +2215,7 @@ function desafioHTML(d){
   const naipe = CAT_NAIPE[d.cat] || "♦";
   let txt = d.d;
   if (d.dyn) {
-    if (d.id==="cartev" || (modoEvento() && d.id==="destino")) { const falta = DRINKS_EV.filter(x=>!minhaCartela()[x.id]); if (falta.length) txt = `Peça o drink ${falta[Math.floor((d._r||0)*falta.length)].nome}. Ele ainda falta na sua carta.`; }
+    if (d.id==="cartev" || (modoEvento() && d.id==="destino")) { const falta = cartaDrinks().filter(x=>!minhaCartela()[x.id]); if (falta.length) txt = `Peça o drink ${falta[Math.floor((d._r||0)*falta.length)].nome}. Ele ainda falta na sua carta.`; }
   }
   return `<div class="pcard desafio${d.peso?" peso":""}${NAIPE_VERM(naipe)?" red":""}"><span class="cn tl"><b>★</b>${naipe}</span><span class="cn br"><b>★</b>${naipe}</span>
     <span class="cat-chip${d.peso?" peso":""}">${esc(d.cat)}</span><span class="tt">${esc(d.t)}</span><span class="ds${d.id==="mazza"?" grito":""}">${esc(txt)}</span>${d.pena?`<span class="pena">Se passar: ${esc(d.pena)}</span>`:""}<span class="rr"></span></div>`;
