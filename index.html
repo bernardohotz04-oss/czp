@@ -340,6 +340,7 @@ nav.tabs button.on .ac{fill:var(--mostarda);stroke:currentColor}
 .ev-extra button{min-height:52px;border-radius:12px;background:var(--surface-1);border:1px solid var(--line);font:600 13px/16px var(--sans);display:flex;flex-direction:column;align-items:center;justify-content:center}
 .ev-extra button small{font:500 11px var(--sans);color:var(--ink-muted)}
 .ev-nums{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row.clic{cursor:pointer}.row.clic:active{background:var(--surface-2)}
 .gcodbar{display:flex;align-items:center;gap:8px;background:var(--surface-1);border:1px solid var(--line);border-radius:14px;padding:10px 10px 10px 14px;margin:10px 0 4px}
 .gcodbar>div{flex:1;min-width:0}.gcodbar span{display:block;font:600 11px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-muted)}
 .gcodbar b{font:400 22px/26px var(--display);letter-spacing:.04em}
@@ -650,8 +651,10 @@ function mlDoNome(rid, nome){
 const mlDe = rid => (+S.settings.ml[rid] > 0) ? +S.settings.ml[rid] : mlDoNome(rid);
 function normalize(){
   const d = defaults();
-  S.entries = Array.isArray(S.entries) ? S.entries : [];
+  S.entries = (Array.isArray(S.entries) ? S.entries : []).filter(e=>e && typeof e==="object" && e.id && isFinite(+e.t));
+  S.entries.forEach(e=>{ e.t = +e.t; if (!CATS.find(c=>c.id===e.cat)) e.cat = "cerveja"; if (typeof e.nome!=="string") e.nome = String(e.nome||"Bebida"); });
   S.deleted = Array.isArray(S.deleted) ? S.deleted : [];
+  if (!S.settings || typeof S.settings!=="object") S.settings = {};
   const dAbv = Object.fromEntries(CATS.map(c=>[c.id,c.abv])), dMl = Object.fromEntries(RECIPS.map(r=>[r.id,r.ml]));
   const salvo = S.settings||{};
   S.settings = Object.assign(d.settings, salvo);
@@ -669,8 +672,13 @@ function normalize(){
     if (!num(e.g) || mexeu) { e.g = Math.round(e.vol*(e.abv/100)*ETHANOL*10)/10; mexeu = true; }
     if (mexeu) e._fix = true;
   });
-  if(!Array.isArray(S.settings.marcas) || !S.settings.marcas.length) S.settings.marcas = d.settings.marcas;
-  S.settings.precos = S.settings.precos || {};
+  if(!Array.isArray(S.settings.marcas) || !S.settings.marcas.length) S.settings.marcas = defaults().settings.marcas;
+  S.settings.marcas = S.settings.marcas.filter(m=>m && typeof m==="object" && m.id);
+  if (!S.settings.precos || typeof S.settings.precos!=="object") S.settings.precos = {};
+  ["grupos","destinos"].forEach(k=>{ if (S.settings[k]!=null && !Array.isArray(S.settings[k])) delete S.settings[k]; });
+  if (S.cartas!=null && typeof S.cartas!=="object") S.cartas = {};
+  if (S.desafios!=null && !Array.isArray(S.desafios)) S.desafios = [];
+  if (!(+S.settings.gpd>0)) S.settings.gpd = 10;
   S.nights = (S.nights && typeof S.nights==="object") ? S.nights : {};
   if(!S.settings.v3){ S.settings.theme = "light"; S.settings.v3 = true; }
   if(S.settings.cat && !CATS.find(c=>c.id===S.settings.cat)) S.settings.cat = "cerveja";
@@ -1071,8 +1079,10 @@ $("impFile").addEventListener("change", e=>{
     try{
       const d = JSON.parse(rd.result);
       if(!d || !Array.isArray(d.entries)) throw 0;
-      sheet("Restaurar backup?", `${d.entries.length} registros. Isso substitui o que está no app agora.`, "Restaurar", ()=>{
-        S = { entries:d.entries, deleted:[], settings:d.settings||{} }; normalize();
+      sheet("Restaurar backup?", `${d.entries.length} registros. Isso substitui o que está neste aparelho (registros, noites, cartas e jogos).`, "Restaurar", ()=>{
+        const manter = {}; ["uid","grupo","grupos","destinos","apelido","jaTeveConta","ultimoEmail","evEntrou","evModo"].forEach(k=>{ if (S.settings && S.settings[k]!=null) manter[k]=S.settings[k]; });
+        const { app, v, exported, ...resto } = d;
+        S = { ...resto, entries:d.entries, deleted:[], settings:{ ...(d.settings||{}), ...manter } }; normalize();
         save(); applyTheme(); renderAll(); renderAj(); showToast("Backup restaurado"); lastAdded=lastDeleted=null;
         if(user) syncPessoal();
       });
@@ -1083,8 +1093,8 @@ $("impFile").addEventListener("change", e=>{
 });
 $("wipeBtn").addEventListener("click", ()=>{
   sheet("Apagar tudo?", "Todos os registros serão apagados. Não é possível desfazer.", "Apagar tudo", ()=>{
-    S.deleted = S.deleted.concat(S.entries.map(e=>e.id)); S.entries = []; save(); renderAll(); showToast("Tudo apagado"); lastAdded=lastDeleted=null;
-    if(user) syncPessoal();
+    const todos = S.entries.slice(); S.entries = []; save(); renderAll(); showToast("Tudo apagado"); lastAdded=lastDeleted=null;
+    if (S.settings.uid) todos.forEach(e=>cloudDel(e));
   });
 });
 setInterval(()=>{ if(view==="hoje") renderCounter(); }, 60000);
@@ -1426,7 +1436,8 @@ function grupoSheet(){
 }
 async function noitesAnteriores(){
   const g = S.settings.grupo; const box = $("roleHist"); if (!g||!box) return;
-  if (histCache) { box.innerHTML = histCache; return; }
+  const liga = ()=>box.querySelectorAll("[data-dia]").forEach(r=>r.onclick=()=>{ verDia = r.dataset.dia; listenGroup(); renderRole(); window.scrollTo({top:0,behavior:"smooth"}); });
+  if (histCache) { box.innerHTML = histCache; liga(); return; }
   box.innerHTML = `<div class="empty">Carregando…</div>`;
   try {
     const [s, ns] = await Promise.all([
@@ -1444,10 +1455,11 @@ async function noitesAnteriores(){
     histCache = (mes.ml?`<div class="retro" style="margin-top:0;margin-bottom:12px"><h3>${mesNome} na casa</h3>${L("Total",fmtL(mes.ml))}${L("Noites",mes.noites)}${L("Marca mais pedida",esc(mes.marca))}${mes.maior?L("Maior noite",`${fmtL(mes.maior[1])} · ${esc(nomes[mes.maior[0]]||dayLabel(mes.maior[0]))}`):""}${L("Gasto registrado",mes.gasto?fmtR(mes.gasto):"")}</div>`:"")
       + (ks.length ? ks.map(k=>{
         const alc = by[k].filter(isAlc); const pessoas = new Set(by[k].map(e=>e.uid)).size;
-        return `<div class="row"><span class="what">${nomes[k]?`<b>${esc(nomes[k])}</b> · `:""}${dayLabel(k)}<small>${pessoas} pessoa${pessoas===1?"":"s"} · ≈ ${fmtDose(doses(sum(alc,"g")))} doses</small></span><b class="rs">${fmtL(sum(alc,"vol"))}</b></div>`;
+        return `<div class="row clic" data-dia="${k}" role="button" tabindex="0"><span class="what">${nomes[k]?`<b>${esc(nomes[k])}</b> · `:""}${dayLabel(k)}<small>${pessoas} pessoa${pessoas===1?"":"s"} · ≈ ${fmtDose(doses(sum(alc,"g")))} doses</small></span><b class="rs">${fmtL(sum(alc,"vol"))}</b></div>`;
       }).join("") : `<div class="empty">Nenhuma noite anterior registrada.</div>`);
     box.innerHTML = histCache;
   } catch(e){ box.innerHTML = `<div class="empty">Não foi possível carregar agora.</div>`; }
+  liga();
 }
 // ---------- conta e primeiro grupo ----------
 let authModo = null;
@@ -1685,7 +1697,7 @@ function authErro(e){
   return "Ocorreu um erro (" + c + ").";
 }
 if (S.settings.uid && CLOUD_OK) window.addEventListener("load", ()=>{ fbInit().catch(()=>{}); });
-window.addEventListener("online", ()=>{ if (user) syncPessoal(); });
+window.addEventListener("online", ()=>{ if (user) syncPessoal(); else if (S.settings.uid && CLOUD_OK) fbInit().then(()=>{ renderAll(); if (view==="role") renderRole(); }).catch(()=>{}); });
 
 // ================= TRUCO =================
 const tGrupo = () => !!(user && S.settings.grupo && fs);
